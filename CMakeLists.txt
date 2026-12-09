@@ -14,26 +14,11 @@ set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
-# Local dependency locations. Override these cache variables from CLion or with
-# -D<variable>=<path> when dependencies are installed elsewhere.
-set(SDL3_DIR "C:/SDL3-3.1.6/x86_64-w64-mingw32/lib/cmake/SDL3" CACHE PATH "SDL3 CMake package directory")
-set(SDL3_image_DIR "C:/SDL3_image-3.1.0/x86_64-w64-mingw32/lib/cmake/SDL3_image" CACHE PATH "SDL3_image CMake package directory")
-set(spdlog_DIR "C:/spdlog-1.xx/build1" CACHE PATH "spdlog CMake package directory")
-set(MODWIN_TINYXML2_SOURCE_DIR "C:/TINYXML2_SRC" CACHE PATH "TinyXML2 source directory")
 
 find_package(SDL3 CONFIG REQUIRED)
 find_package(SDL3_image CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
-
-if (EXISTS "${MODWIN_TINYXML2_SOURCE_DIR}/CMakeLists.txt")
-    set(tinyxml2_BUILD_TESTING OFF CACHE BOOL "Build TinyXML2's own tests" FORCE)
-    add_subdirectory(
-            "${MODWIN_TINYXML2_SOURCE_DIR}"
-            "${CMAKE_BINARY_DIR}/external/tinyxml2"
-            EXCLUDE_FROM_ALL)
-else ()
-    find_package(tinyxml2 CONFIG REQUIRED)
-endif ()
+find_package(tinyxml2 CONFIG REQUIRED)
 
 add_library(modwin_imgui STATIC
         external/imgui/imgui.cpp
@@ -70,9 +55,9 @@ add_library(modwin_engine STATIC
         src/editor/EditorCamera.cpp
         src/editor/EditorController.cpp
         src/game/GameCamera.cpp
-        include/game/GameCamera.h
         src/physics/CollisionWorld.cpp
         src/camera/Camera2D.cpp
+        src/audio/AudioManager.cpp
 )
 
 add_library(modwin::engine ALIAS modwin_engine)
@@ -82,7 +67,7 @@ target_include_directories(modwin_engine PUBLIC include)
 target_link_libraries(modwin_engine
         PUBLIC
         SDL3::SDL3
-        SDL3_image::SDL3_image-shared
+        $<IF:$<TARGET_EXISTS:SDL3_image::SDL3_image-shared>,SDL3_image::SDL3_image-shared,SDL3_image::SDL3_image-static>
         spdlog::spdlog
         tinyxml2::tinyxml2
         modwin_imgui
@@ -159,7 +144,7 @@ if (WIN32)
             "$<TARGET_FILE:SDL3::SDL3>"
             "$<TARGET_FILE_DIR:modwin_game>"
             COMMAND "${CMAKE_COMMAND}" -E copy_if_different
-            "$<TARGET_FILE:SDL3_image::SDL3_image-shared>"
+            "$<TARGET_FILE:SDL3_image::SDL3_image>"
             "$<TARGET_FILE_DIR:modwin_game>"
             COMMAND "${CMAKE_COMMAND}" -E copy_directory
             "${CMAKE_SOURCE_DIR}/resources"
@@ -167,7 +152,21 @@ if (WIN32)
             VERBATIM
     )
 endif ()
-
+add_custom_command(TARGET modwin_game POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E copy_directory
+        "${CMAKE_SOURCE_DIR}/resources"
+        "$<TARGET_FILE_DIR:modwin_game>/resources"
+        VERBATIM
+)
+if (WIN32)
+    add_custom_command(TARGET modwin_game POST_BUILD
+            COMMAND "${CMAKE_COMMAND}" -E $<IF:$<BOOL:$<TARGET_RUNTIME_DLLS:modwin_game>>,copy_if_different,true>
+            $<TARGET_RUNTIME_DLLS:modwin_game>
+            "$<TARGET_FILE_DIR:modwin_game>"
+            COMMAND_EXPAND_LISTS
+            VERBATIM
+    )
+endif ()
 if (MINGW)
     get_filename_component(MODWIN_MINGW_RUNTIME_DIRECTORY "${CMAKE_CXX_COMPILER}" DIRECTORY)
     foreach (MODWIN_RUNTIME_DLL libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll)
