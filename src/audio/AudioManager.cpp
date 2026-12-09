@@ -2,52 +2,69 @@
 
 #include "Log.h"
 #include <algorithm>
+#include <cstdint>
 
 namespace Modwin
 {
 	bool AudioManager::Init()
 	{
 		m_DeviceId = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
-		bool error = m_DeviceId == 0;
-		if (error)
+		if (m_DeviceId == 0)
 		{
 			Log::GetCoreLogger()->error("Failed to open audio device: {}", SDL_GetError());
 			return false;
 		}
 
 		m_MusicStream = SDL_CreateAudioStream(nullptr, nullptr);
-		error = !SDL_BindAudioStream(m_DeviceId, m_MusicStream);
-
-		if (error)
+		if (!m_MusicStream || !SDL_BindAudioStream(m_DeviceId, m_MusicStream))
 		{
-			Log::GetCoreLogger()->error("Failed to bind audio device with ID {} : {}", m_DeviceId, SDL_GetError());
+			Log::GetCoreLogger()->error("Failed to bind music stream to device {}: {}", m_DeviceId, SDL_GetError());
 			return false;
 		}
 
 		for (std::size_t i = 0; i < MaxSfxChannels; ++i)
 		{
 			m_SfxChannels[i] = SDL_CreateAudioStream(nullptr, nullptr);
-			SDL_BindAudioStream(m_DeviceId, m_SfxChannels[i]);
+			if (!m_SfxChannels[i] || !SDL_BindAudioStream(m_DeviceId, m_SfxChannels[i]))
+			{
+				Log::GetCoreLogger()->error("Failed to bind SFX channel {} to device {}: {}", i, m_DeviceId, SDL_GetError());
+				return false;
+			}
 		}
 
-		error = !SDL_ResumeAudioDevice(m_DeviceId);
-		if (error)
+		if (!SDL_ResumeAudioDevice(m_DeviceId))
 		{
-			Log::GetCoreLogger()->error("Failed to resume playback on audio device with ID {} : {}", m_DeviceId, SDL_GetError());
+			Log::GetCoreLogger()->error("Failed to resume playback on audio device {}: {}", m_DeviceId, SDL_GetError());
 			return false;
 		}
+
+		const char* deviceName = SDL_GetAudioDeviceName(m_DeviceId);
+		Log::GetCoreLogger()->info(
+			"Audio driver: {}; device ID: {}; device name: {}; paused: {}; music stream device: {}",
+			SDL_GetCurrentAudioDriver(),
+			m_DeviceId,
+			deviceName ? deviceName : "(unknown)",
+			SDL_AudioDevicePaused(m_DeviceId),
+			SDL_GetAudioStreamDevice(m_MusicStream));
 
 		return true;
 	}
 
 	void AudioManager::Update()
 	{
-		// When SDL_GetAudioStreamAvailable returns low buffer, the SDLAudioStream for music is reassigned.
 		if (m_LoopMusic && m_MusicTrack && m_MusicStream)
 		{
-			if (SDL_GetAudioStreamAvailable(m_MusicStream) < static_cast<int>(m_MusicTrack->GetLength() / 2))
+			const int queuedBytes = SDL_GetAudioStreamQueued(m_MusicStream);
+			const int refillThreshold = static_cast<int>(m_MusicTrack->GetLength() / 2);
+			if (queuedBytes >= 0 && queuedBytes < refillThreshold)
 			{
-				SDL_PutAudioStreamData(m_MusicStream, m_MusicTrack->GetBuffer(), m_MusicTrack->GetLength());
+				if (!SDL_PutAudioStreamData(
+						m_MusicStream,
+						m_MusicTrack->GetBuffer(),
+						static_cast<int>(m_MusicTrack->GetLength())))
+				{
+					Log::GetCoreLogger()->error("Failed to loop music stream: {}", SDL_GetError());
+				}
 			}
 		}
 	}
@@ -60,7 +77,7 @@ namespace Modwin
 			m_MusicStream = nullptr;
 		}
 
-		for (SDL_AudioStream*& stream: m_SfxChannels)
+		for (SDL_AudioStream*& stream : m_SfxChannels)
 		{
 			if (stream)
 			{
@@ -80,44 +97,80 @@ namespace Modwin
 		}
 	}
 
-	/**
-	 *	Saves music track with @path if it isn't already saved to @m_MusicTrack and plays it.
-	 *	@param path path of music track to be played.
-	 *	@param loop
-	 */
 	bool AudioManager::PlayMusic(const std::string& path, bool loop)
 	{
-		m_LoopMusic = loop;
-		if (m_MusicPath != path || m_MusicTrack == nullptr)
+		if (!m_MusicStream)
 		{
-			m_MusicPath = path;
-			m_MusicTrack = std::make_unique<SoundClip>(path);
-			if (!m_MusicTrack->IsValid())
+			Log::GetCoreLogger()->error("Music audio stream is null.");
+			return false;
+		}
+
+		m_LoopMusic = loop;
+		const bool trackChanged = (m_MusicPath != path || m_MusicTrack == nullptr);
+		if (trackChanged)
+		{
+			auto newTrack = std::make_unique<SoundClip>(path);
+			if (!newTrack->IsValid())
 			{
-				m_MusicTrack.reset();
 				Log::GetCoreLogger()->error("Music track is invalid: {}", path);
 				return false;
 			}
+			m_MusicPath = path;
+			m_MusicTrack = std::move(newTrack);
+
 		}
 
-		if (SDL_GetAudioStreamQueued(m_MusicStream) == 0)
+		if (trackChanged || SDL_GetAudioStreamQueued(m_MusicStream) == 0)
 		{
-			bool error = !SDL_ClearAudioStream(m_MusicStream) &&
-			             !SDL_SetAudioStreamGain(m_MusicStream, m_MusicVolume) &&
-			             !SDL_SetAudioStreamFormat(m_MusicStream, &m_MusicTrack->GetSpec(), nullptr) &&
-			             !SDL_PutAudioStreamData(m_MusicStream, m_MusicTrack->GetBuffer(), m_MusicTrack->GetLength());
+			if (!SDL_ClearAudioStream(m_MusicStream))
+			{
+				Log::GetCoreLogger()->error("SDL_ClearAudioStream failed: {}", SDL_GetError());
+				return false;
+			}
+			if (!SDL_SetAudioStreamGain(m_MusicStream, m_MusicVolume))
+			{
+				Log::GetCoreLogger()->error("SDL_SetAudioStreamGain failed: {}", SDL_GetError());
+				return false;
+			}
+			if (!SDL_SetAudioStreamFormat(m_MusicStream, &m_MusicTrack->GetSpec(), nullptr))
+			{
+				Log::GetCoreLogger()->error("SDL_SetAudioStreamFormat failed: {}", SDL_GetError());
+				return false;
+			}
+			if (!SDL_PutAudioStreamData(
+					m_MusicStream,
+					m_MusicTrack->GetBuffer(),
+					static_cast<int>(m_MusicTrack->GetLength())))
+			{
+				Log::GetCoreLogger()->error("SDL_PutAudioStreamData failed: {}", SDL_GetError());
+				return false;
+			}
 
-			if (error) Log::GetCoreLogger()->error(SDL_GetError());
-			else Log::GetCoreLogger()->debug("Successfully loaded the music track with path: {}.", m_MusicPath);
+			const auto& spec = m_MusicTrack->GetSpec();
+			Log::GetCoreLogger()->info(
+				"Playing music '{}' (format={}, channels={}, freq={} Hz, bytes={})",
+				m_MusicPath,
+				static_cast<int>(spec.format),
+				spec.channels,
+				spec.freq,
+				SDL_GetAudioStreamQueued(m_MusicStream));
 		}
+		else
+		{
+			const auto& spec = m_MusicTrack->GetSpec();
+			SDL_ResumeAudioDevice(m_DeviceId);
+			Log::GetCoreLogger()->info(
+				"Playing music '{}' (format={}, channels={}, freq={} Hz, bytes={})",
+				m_MusicPath,
+				static_cast<int>(spec.format),
+				spec.channels,
+				spec.freq,
+				SDL_GetAudioStreamQueued(m_MusicStream));
+		}
+
 		return true;
 	}
 
-	/**
-	 * Sets music volume of the music track.
-	 *
-	 * @param volume float value from 0.0 to 1.0
-	 */
 	void AudioManager::SetMusicVolume(float volume)
 	{
 		m_MusicVolume = std::clamp(volume, 0.0F, 1.0F);
@@ -127,11 +180,6 @@ namespace Modwin
 		}
 	}
 
-	/**
-	 * Plays a SoundClip with the ID of @param soundId with volume @param volume
-	 * @param soundId plays audio effects clip with the ID of @soundId
-	 * @param volume float value 0.0 to 1.0 interpreted as a percentage.
-	 */
 	void AudioManager::PlaySfx(const std::string& soundId, float volume)
 	{
 		const auto iter = m_SoundClips.find(soundId);
@@ -142,29 +190,36 @@ namespace Modwin
 		}
 
 		const SoundClip& clip = iter->second;
-
 		SDL_AudioStream* allocStream = nullptr;
-		for (SDL_AudioStream* stream: m_SfxChannels)
+
+		for (SDL_AudioStream* stream : m_SfxChannels)
 		{
-			// Iterates over streams until it finds an available one.
-			if (SDL_GetAudioStreamAvailable(stream) == 0)
+			if (stream && SDL_GetAudioStreamQueued(stream) == 0)
 			{
 				allocStream = stream;
 				break;
 			}
 		}
-		// Forces allocation of a stream to the SoundClip if all are busy.
+
 		if (allocStream == nullptr)
 		{
 			allocStream = m_SfxChannels[m_NextChannelIndex];
 			m_NextChannelIndex = (m_NextChannelIndex + 1) % MaxSfxChannels;
-			SDL_ClearAudioStream(allocStream);
+		}
+
+		if (!allocStream || !SDL_ClearAudioStream(allocStream))
+		{
+			Log::GetCoreLogger()->error("Failed to clear SFX stream for '{}': {}", soundId, SDL_GetError());
+			return;
 		}
 
 		const float finalVolume = std::clamp(volume * m_SfxVolume, 0.0F, 1.0F);
-		SDL_SetAudioStreamGain(allocStream, finalVolume);
-		SDL_SetAudioStreamFormat(allocStream, &clip.GetSpec(), nullptr);
-		SDL_PutAudioStreamData(allocStream, clip.GetBuffer(), clip.GetLength());
+		if (!SDL_SetAudioStreamGain(allocStream, finalVolume) ||
+			!SDL_SetAudioStreamFormat(allocStream, &clip.GetSpec(), nullptr) ||
+			!SDL_PutAudioStreamData(allocStream, clip.GetBuffer(), static_cast<int>(clip.GetLength())))
+		{
+			Log::GetCoreLogger()->error("Failed to play SFX '{}': {}", soundId, SDL_GetError());
+		}
 	}
 
 	void AudioManager::SetSfxVolume(float volume)
@@ -177,11 +232,15 @@ namespace Modwin
 		SoundClip clip(path);
 		if (!clip.IsValid())
 		{
-			Log::GetCoreLogger()->error("Sound effect '{}' not found in audio path {}.", soundId, path.string());
+			Log::GetCoreLogger()->error("Unable to load sound effect '{}' at {}: {}", soundId, path.string(), SDL_GetError());
 			return false;
 		}
-		m_SoundClips.emplace(soundId, std::move(clip));
-		return clip.IsValid();
+		if (!m_SoundClips.emplace(soundId, std::move(clip)).second)
+		{
+			Log::GetCoreLogger()->error("Sound effect '{}' already loaded.", soundId);
+			return false;
+		}
+		return true;
 	}
 
 	bool AudioManager::LoadMusic(const std::string& path)
@@ -189,7 +248,7 @@ namespace Modwin
 		auto clip = std::make_unique<SoundClip>(path);
 		if (!clip->IsValid())
 		{
-			Log::GetCoreLogger()->error("Music track not found at: {}", path);
+			Log::GetCoreLogger()->error("Music track not found at {}: {}", path, SDL_GetError());
 			return false;
 		}
 		m_MusicPath = path;
