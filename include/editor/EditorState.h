@@ -20,7 +20,7 @@ namespace Modwin
 
 	struct EditorState
 	{
-		EditorMode mode = EditorMode::Edit;
+		EditorMode mode = EditorMode::Play;
 		EditorTool activeTool = EditorTool::Paint;
 
 		std::size_t activeLayerIndex = 0;
@@ -29,7 +29,7 @@ namespace Modwin
 
 		int hoveredColumn = -1;
 		int hoveredRow = -1;
-		EditorCamera camera;
+		Camera2D camera;
 
 	};
 }
