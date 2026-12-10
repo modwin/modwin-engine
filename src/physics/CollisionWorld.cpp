@@ -90,4 +90,9 @@ namespace Modwin
 		}
 		return false;
 	}
+
+	bool CollisionWorld::Intersects(const Aabb& entity) const noexcept
+	{
+		
+	}
 }
