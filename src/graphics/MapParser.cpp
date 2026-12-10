@@ -115,15 +115,11 @@ namespace Modwin
 		const tinyxml2::XMLElement* dataElement = rootElement->FirstChildElement("properties");
 		if (dataElement != nullptr)
 		{
-			for (const auto* props = dataElement->FirstChildElement("property");
-				props != nullptr;
-				props = props->NextSiblingElement("property"))
-			{
-				if (props != nullptr)
-				{
-					ParseMapMetaData(props, tileMap);
-				}
-			}
+			ParseMapMetaData(dataElement, tileMap);
+		}
+		else
+		{
+			Log::GetCoreLogger()->error("Unable to find tilemap property element.");
 		}
 
 		const tinyxml2::XMLElement* groupElem = rootElement->FirstChildElement("objectgroup");
@@ -327,12 +323,17 @@ namespace Modwin
 				if (std::string(name) == "music")
 				{
 					metaData.music = std::filesystem::path(value);
+					Log::GetCoreLogger()->info("Saved music path to tilemap metadata {}.", metaData.music.value().string());
 				}
 				else
 				{
 					metaData.properties[name] = name;
 					metaData.properties[value] = value;
 				}
+			}
+			else
+			{
+				Log::GetCoreLogger()->error("Unable to save metadata to tilemap.");
 			}
 		}
 		tileMap.SetMetaData(metaData);
