@@ -26,7 +26,7 @@ namespace Modwin
 			bool BuildFromMap(const TileMap& map);
 			[[nodiscard]] bool IsSolidTile(int column, int row) const noexcept;
 			[[nodiscard]] bool OverlapsSolidTiles(const Aabb& box) const noexcept;
-			[[nodiscard]] bool Intersects(const Aabb& entity) const noexcept;
+			[[nodiscard]] bool Intersects(const Aabb& a, const Aabb& b) const noexcept;
 		private:
 			int m_Width = 0;
 			int m_Height = 0;
