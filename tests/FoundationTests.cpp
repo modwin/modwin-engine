@@ -10,6 +10,7 @@
 #include <cmath>
 #include <iostream>
 #include <string>
+#include <SDL3/SDL.h>
 
 namespace
 {
@@ -120,6 +121,45 @@ int main()
 	passed &= Check(
 		replacementEntity != firstEntity && runtimeWorld.IsAlive(replacementEntity),
 		"Reused entity slots should receive a new generation handle.");
+
+	if (SDL_Init(SDL_INIT_AUDIO))
+	{
+		SDL_ClearError();
+		SDL_AudioDeviceID devId = SDL_OpenAudioDevice(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK, nullptr);
+		std::cout << "[Step1] OpenAudioDevice: devId=" << devId << " err=" << SDL_GetError() << '\n';
+
+		SDL_ClearError();
+		SDL_AudioStream* stream = SDL_CreateAudioStream(nullptr, nullptr);
+		std::cout << "[Step2] CreateAudioStream: " << stream << " err=" << SDL_GetError() << '\n';
+
+		SDL_ClearError();
+		bool bindOk = SDL_BindAudioStream(devId, stream);
+		std::cout << "[Step3] BindAudioStream: " << bindOk << " err=" << SDL_GetError() << '\n';
+
+		SDL_ClearError();
+		bool resumeOk = SDL_ResumeAudioDevice(devId);
+		std::cout << "[Step4] ResumeAudioDevice: " << resumeOk << " err=" << SDL_GetError() << '\n';
+
+		SDL_AudioSpec wavSpec{};
+		Uint8* wavBuf = nullptr;
+		Uint32 wavLen = 0;
+		if (SDL_LoadWAV("resources/audio/tracks/forest_ambient.wav", &wavSpec, &wavBuf, &wavLen))
+		{
+			SDL_ClearError();
+			bool setFmtOk = SDL_SetAudioStreamFormat(stream, &wavSpec, nullptr);
+			std::cout << "[Step5] SetAudioStreamFormat: " << setFmtOk << " err=" << SDL_GetError() << '\n';
+
+			SDL_ClearError();
+			bool putOk = SDL_PutAudioStreamData(stream, wavBuf, wavLen);
+			std::cout << "[Step6] PutAudioStreamData: " << putOk << " err=" << SDL_GetError() << '\n';
+
+			SDL_free(wavBuf);
+		}
+
+		SDL_DestroyAudioStream(stream);
+		SDL_CloseAudioDevice(devId);
+		SDL_Quit();
+	}
 
 	return passed ? 0 : 1;
 }

@@ -20,6 +20,10 @@ namespace
 		return condition;
 	}
 
+	constexpr bool contains(std::string_view str, std::string_view substr) noexcept {
+		return str.find(substr) != std::string_view::npos;
+	}
+
 	bool MapsAreEqual(const Modwin::TileMap& left, const Modwin::TileMap& right)
 	{
 		if (left.GetWidth() != right.GetWidth() ||
@@ -99,11 +103,11 @@ int main(const int argc, char** argv)
 		transformedCoordinate == Modwin::TileCoordinate{3, 3},
 		"Mouse conversion should account for camera position and zoom.");
 
-	Modwin::EditorCamera camera{9999.0F, 9999.0F, 8.0F};
-	Modwin::ClampEditorCamera(camera, viewport, 1920.0F, 1088.0F);
+	Modwin::Camera2D camera = {{9999.0F, 9999.0F}, 8.0F};
+	camera.ClampToMap(viewport, 1920.0F, 1088.0F);
 	passed &= Check(camera.zoom == 4.0F, "Camera zoom should be clamped to its supported maximum.");
 	passed &= Check(
-		camera.x == 1760.0F && camera.y == 968.0F,
+		camera.position.X == 1760.0F && camera.position.Y == 968.0F,
 		"Camera position should remain within the visible map bounds.");
 
 	const std::filesystem::path sourceMap = argv[1];
@@ -121,7 +125,10 @@ int main(const int argc, char** argv)
 	{
 		return 1;
 	}
+	auto metaData = original->GetMapMetaData();
+	passed &= Check(metaData.music.has_value(), "The map should TMX map should have music path");
 
+	passed &= Check(contains(metaData.music.value().string(), "../audio/tracks/") , "The map should contain a valid music path."); // contains("../audio/tracks/"
 	auto& layers = original->GetLayers();
 	passed &= Check(!layers.empty(), "The source map should contain layers.");
 	if (layers.empty())
