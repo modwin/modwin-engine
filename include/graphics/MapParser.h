@@ -7,11 +7,10 @@
 #include <map>
 #include <memory>
 #include <optional>
-#include <optional>
 #include <string>
 #include <tinyxml2.h>
 
-#include "MapObject.h"
+#include "MapMetaData.h"
 
 namespace Modwin
 {
@@ -31,7 +30,8 @@ namespace Modwin
 		static std::optional<TileLayer> ParseTileLayer(
 			const tinyxml2::XMLElement* layerElement, int mapTileWidth);
 
-		static void ParseMapObject(const tinyxml2::XMLElement* objElem, TileMap& tileMap);
+		static void ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap);
+		void static ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap);
 
 	private:
 		MapParser() = default;
