@@ -394,6 +394,7 @@ namespace Modwin
 		m_EngineApi.set_camera_target = &Engine::ApiSetCameraTarget;
 		m_EngineApi.set_camera_zoom = &Engine::ApiSetCameraZoom;
 		m_EngineApi.play_music = &Engine::ApiPlayMusic;
+		m_EngineApi.play_sfx = &Engine::ApiPlaySFX;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -648,6 +649,16 @@ namespace Modwin
 		auto* engine = static_cast<Engine*>(engine_context);
 		engine->m_AudioManager.PlayMusic(sound_id);
 		return MODWIN_RESULT_OK;
+	}
+
+	ModwinResult Engine::ApiPlaySFX(void* engine_context, const char* sound_id, float volume)
+	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		engine->m_AudioManager.PlaySfx(sound_id, volume);
 	}
 
 	void Engine::HandlePlayModeTransition()
