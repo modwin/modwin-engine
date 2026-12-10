@@ -67,7 +67,6 @@ namespace Modwin
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
 		m_AudioManager.Init();
-		m_AudioManager.PlayMusic(m_ProjectContext.musicPath.string());
 
 		SDL_SetRenderVSync(m_Renderer, 1);
 
@@ -98,7 +97,10 @@ namespace Modwin
 		m_GameInitialized = true;
 
 		m_IsRunning = true;
+		m_AudioManager.LoadMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
+		m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
 		Log::GetCoreLogger()->info("Modwin Engine initialized successfully.");
+		Log::GetCoreLogger()->info("SDL3 version = {}.", SDL_GetVersion());
 		return true;
 	}
 
@@ -190,7 +192,6 @@ namespace Modwin
 		{
 			UpdateEditMode(frameDeltaSeconds);
 		}
-		m_AudioManager.Update();
 	}
 
 	void Engine::RenderEditorHighlights(float x, float y)
@@ -304,6 +305,7 @@ namespace Modwin
 		TextureManager::GetInstance()->Clean();
 		TextureManager::GetInstance()->SetRenderer(nullptr);
 		m_ActiveDocument.reset();
+		m_AudioManager.Shutdown();
 
 		if (ImGui::GetCurrentContext() != nullptr)
 		{
@@ -655,8 +657,7 @@ namespace Modwin
 			return;
 		}
 
-		m_AudioManager.PlayMusic(m_ProjectContext.musicPath.string());
-
+		m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
 		m_FixedStepAccumulator = 0.0F;
 		if (m_EditorState.mode == EditorMode::Play && m_ActiveDocument.has_value())
 		{
