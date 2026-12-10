@@ -128,7 +128,7 @@ int main(const int argc, char** argv)
 	auto metaData = original->GetMapMetaData();
 	passed &= Check(metaData.music.has_value(), "The map should TMX map should have music path");
 
-	passed &= Check(contains(metaData.music.value().string(), "../audio/tracks/") , "The map should contain a valid music path."); // contains("../audio/tracks/"
+	passed &= Check(contains(metaData.music.value().string(), "resources/audio/tracks/") , "The map should contain a valid music path."); // contains("../audio/tracks/"
 	auto& layers = original->GetLayers();
 	passed &= Check(!layers.empty(), "The source map should contain layers.");
 	if (layers.empty())
