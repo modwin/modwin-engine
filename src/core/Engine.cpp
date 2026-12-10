@@ -67,6 +67,20 @@ namespace Modwin
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
 		m_AudioManager.Init();
+		for (const auto& file: std::filesystem::directory_iterator(m_ProjectContext.soundEffectsPath))
+		{
+			if (file.is_regular_file())
+			{
+				std::string soundId = file.path().stem().string();
+				std::string fullPath = file.path().string();
+				m_AudioManager.LoadSfx(soundId, fullPath);
+			}
+			else
+			{
+				Log::GetCoreLogger()->error("Unable to load sound file.");
+			}
+
+		}
 
 		SDL_SetRenderVSync(m_Renderer, 1);
 
