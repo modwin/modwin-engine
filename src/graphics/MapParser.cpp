@@ -13,6 +13,7 @@
 #include <utility>
 #include <vector>
 
+#include "graphics/MapMetaData.h"
 #include "graphics/MapObject.h"
 
 namespace Modwin
@@ -111,7 +112,21 @@ namespace Modwin
 
 			tileMap.AddLayer(std::move(*layer));
 		}
-		const tinyxml2::XMLElement* groupElem = rootElement->FirstChildElement("group");
+		const tinyxml2::XMLElement* dataElement = rootElement->FirstChildElement("properties");
+		if (dataElement != nullptr)
+		{
+			for (const auto* props = dataElement->FirstChildElement("property");
+				props != nullptr;
+				props = props->NextSiblingElement("property"))
+			{
+				if (props != nullptr)
+				{
+					ParseMapMetaData(props, tileMap);
+				}
+			}
+		}
+
+		const tinyxml2::XMLElement* groupElem = rootElement->FirstChildElement("objectgroup");
 		if (groupElem != nullptr)
 		{
 			for (const auto* objElem = groupElem->FirstChildElement("object");
@@ -120,6 +135,7 @@ namespace Modwin
 			{
 				ParseMapObject(objElem,tileMap);
 			}
+			Log::GetCoreLogger()->info("Parsing map objects." );
 		}
 
 		if (tileMap.GetLayers().empty())
@@ -266,7 +282,8 @@ namespace Modwin
 		if (tiles.size() != expectedCount)
 		{
 			Log::GetCoreLogger()->error(
-				"Layer '{}' contains {} tiles, but its dimensions require {}.",
+				"Layer '{}' contain"
+				"s {} tiles, but its dimensions require {}.",
 				name, tiles.size(), expectedCount);
 			return std::nullopt;
 		}
@@ -274,17 +291,17 @@ namespace Modwin
 		return TileLayer(name, width, height, mapTileWidth, shouldRender, std::move(tiles));
 	}
 
-	void MapParser::ParseMapObject(const tinyxml2::XMLElement* objElem, TileMap& tileMap)
+	void MapParser::ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap)
 	{
 		MapObject obj;
-		obj.name = objElem->Attribute("name") ? objElem->Attribute("name") : "";
-		obj.type = objElem->Attribute("type") ? objElem->Attribute("type") : "";
-		objElem->QueryFloatAttribute("x", &obj.position.X);
-		objElem->QueryFloatAttribute("y", &obj.position.Y);
-		objElem->QueryFloatAttribute("width", &obj.size.X);
-		objElem->QueryFloatAttribute("height", &obj.size.Y);
+		obj.name = objElement->Attribute("name") ? objElement->Attribute("name") : "";
+		obj.type = objElement->Attribute("type") ? objElement->Attribute("type") : "";
+		objElement->QueryFloatAttribute("x", &obj.position.X);
+		objElement->QueryFloatAttribute("y", &obj.position.Y);
+		objElement->QueryFloatAttribute("width", &obj.size.X);
+		objElement->QueryFloatAttribute("height", &obj.size.Y);
 
-		if (const auto* props = objElem->FirstChildElement("properties"))
+		if (const auto* props = objElement->FirstChildElement("properties"))
 		{
 			for (const auto* p = props->FirstChildElement("property"); p; p = p->NextSiblingElement("property"))
 			{
@@ -292,5 +309,32 @@ namespace Modwin
 			}
 		}
 		tileMap.AddObject(obj);
+	}
+
+	void MapParser::ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap)
+	{
+		MapMetaData metaData;
+		for (const auto* property = propertiesElement->FirstChildElement("property");property != nullptr; property = property->NextSiblingElement("property"))
+		{
+			if (property != nullptr)
+			{
+				const char* name = property->Attribute("name");
+				const char* value = property->Attribute("value");
+				if (name == nullptr || value == nullptr)
+				{
+					continue;
+				}
+				if (std::string(name) == "music")
+				{
+					metaData.music = std::filesystem::path(value);
+				}
+				else
+				{
+					metaData.properties[name] = name;
+					metaData.properties[value] = value;
+				}
+			}
+		}
+		tileMap.SetMetaData(metaData);
 	}
 }
