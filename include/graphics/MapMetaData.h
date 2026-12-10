@@ -1,5 +1,5 @@
-#ifndef MODWIN_ENGINE_MAPOBJECT_H
-#define MODWIN_ENGINE_MAPOBJECT_H
+#ifndef MODWIN_ENGINE_MAPMETADATA_H
+#define MODWIN_ENGINE_MAPMETADATA_H
 #include <filesystem>
 #include <string>
 #include <unordered_map>
@@ -17,4 +17,4 @@ namespace Modwin
 	};
 
 }
-#endif //MODWIN_ENGINE_MAPOBJECT_H
+#endif //MODWIN_ENGINE_MAPMETADATA_H

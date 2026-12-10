@@ -1,3 +1,4 @@
+#pragma once
 #ifndef MODWIN_ENGINE_MAPOBJECT_H
 #define MODWIN_ENGINE_MAPOBJECT_H
 #include <filesystem>
