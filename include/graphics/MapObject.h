@@ -10,6 +10,7 @@ namespace Modwin
 {
 	struct MapObject // Map specific objects for each level.
 {
+		uint8_t id;
 		std::string name; // Entity specific name Door_1/Player spawn etc.
 		std::string type; // Entity type etc.
 		std::optional<std::filesystem::path> path; // Path to resource, texture, script etc.
