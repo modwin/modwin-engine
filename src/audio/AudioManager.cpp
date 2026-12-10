@@ -54,17 +54,9 @@ namespace Modwin
 	{
 		if (m_LoopMusic && m_MusicTrack && m_MusicStream)
 		{
-			const int queuedBytes = SDL_GetAudioStreamQueued(m_MusicStream);
-			const int refillThreshold = static_cast<int>(m_MusicTrack->GetLength() / 2);
-			if (queuedBytes >= 0 && queuedBytes < refillThreshold)
+			if (SDL_GetAudioStreamAvailable(m_MusicStream) < static_cast<int>(m_MusicTrack->GetLength() / 2))
 			{
-				if (!SDL_PutAudioStreamData(
-						m_MusicStream,
-						m_MusicTrack->GetBuffer(),
-						static_cast<int>(m_MusicTrack->GetLength())))
-				{
-					Log::GetCoreLogger()->error("Failed to loop music stream: {}", SDL_GetError());
-				}
+				SDL_PutAudioStreamData(m_MusicStream, m_MusicTrack->GetBuffer(), m_MusicTrack->GetLength());
 			}
 		}
 	}
@@ -117,7 +109,6 @@ namespace Modwin
 			}
 			m_MusicPath = path;
 			m_MusicTrack = std::move(newTrack);
-
 		}
 
 		if (trackChanged || SDL_GetAudioStreamQueued(m_MusicStream) == 0)
