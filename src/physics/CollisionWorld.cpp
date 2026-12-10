@@ -91,8 +91,11 @@ namespace Modwin
 		return false;
 	}
 
-	bool CollisionWorld::Intersects(const Aabb& entity) const noexcept
+	bool CollisionWorld::Intersects(const Aabb& a, const Aabb& b) const noexcept
 	{
-		
+		return a.minimum.X < b.maximum.X &&
+			   a.maximum.X > b.minimum.X &&
+			   a.minimum.Y < b.maximum.Y &&
+			   a.maximum.Y > b.minimum.Y;
 	}
 }
