@@ -8,7 +8,6 @@
 
 #include "MapMetaData.h"
 #include "MapObject.h"
-#include "audio/SoundClip.h"
 
 namespace Modwin
 {
@@ -83,7 +82,8 @@ namespace Modwin
 		{
 			return m_Layers;
 		}
-		[[nodiscard]] std::vector<MapMetaData> GetMapMetaData() const noexcept { return m_MetaData;}
+		void SetMetaData(const MapMetaData& metaData) noexcept;
+		[[nodiscard]] const MapMetaData& GetMapMetaData() const noexcept { return m_MetaData;}
 		[[nodiscard]] const std::vector<MapObject>& GetMapObjects() const noexcept{return m_MapObjects;};
 		[[nodiscard]] int GetWidth() const noexcept { return m_Width; }
 		[[nodiscard]] int GetHeight() const noexcept { return m_Height; }
@@ -97,9 +97,12 @@ namespace Modwin
 		int m_TileHeight = 0;
 		TilesetVec m_Tilesets;
 		std::vector<TileLayer> m_Layers;
-		std::vector<MapMetaData> m_MetaData;
+		MapMetaData m_MetaData;
 		std::vector<MapObject> m_MapObjects;
 	};
+
+	inline void TileMap::SetMetaData(const MapMetaData& metaData) noexcept
+	{m_MetaData = metaData;}
 }
 
 #endif // MODWIN_ENGINE_TILEMAP_H
