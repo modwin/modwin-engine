@@ -3,6 +3,9 @@
  <editorsettings>
   <export format="tmx"/>
  </editorsettings>
+ <properties>
+  <property name="music" value="../audio/tracks/forest_ambient.wav"/>
+ </properties>
  <tileset firstgid="1" name="watergrass" tilewidth="32" tileheight="32" tilecount="18" columns="3">
   <image source="../tiles/watergrass.png" width="96" height="192"/>
  </tileset>
@@ -241,10 +244,7 @@
 </data>
  </layer>
  <objectgroup id="8" name="objects">
-  <object id="4" x="626" y="1320">
-   <properties>
-    <property name="name" value="player_spawn"/>
-   </properties>
+  <object id="4" name="player_spawn" type="player" x="626" y="1320">
    <point/>
   </object>
   <object id="8" name="door_1" x="239.333" y="285.667">
