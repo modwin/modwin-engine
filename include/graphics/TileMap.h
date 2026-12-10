@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "MapObject.h"
+#include "audio/SoundClip.h"
 
 namespace Modwin
 {
@@ -82,18 +83,7 @@ namespace Modwin
 			return m_Layers;
 		}
 
-		[[nodiscard]] const TileLayer* GetObjectLayer() const noexcept
-		{
-			for (auto& layer : m_Layers)
-			{
-				if (layer.IsObjectLayer())
-				{
-					return &layer;
-				}
-			}
-			return nullptr;
-		}
-
+		[[nodiscard]] const std::vector<MapObject>& GetMapObjects() const noexcept{return m_MapObjects;};
 		[[nodiscard]] int GetWidth() const noexcept { return m_Width; }
 		[[nodiscard]] int GetHeight() const noexcept { return m_Height; }
 		[[nodiscard]] int GetTileWidth() const noexcept { return m_TileWidth; }
