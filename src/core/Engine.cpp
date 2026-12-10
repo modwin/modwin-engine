@@ -177,7 +177,7 @@ namespace Modwin
 				m_EditorState, *m_ActiveDocument, *TextureManager::GetInstance());
 			m_ActiveDocument->map.Update();
 		}
-
+		m_AudioManager.Update();
 		HandlePlayModeTransition();
 		if (!m_IsRunning || !m_ActiveDocument.has_value())
 		{
@@ -656,7 +656,6 @@ namespace Modwin
 		{
 			return;
 		}
-
 		m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
 		m_FixedStepAccumulator = 0.0F;
 		if (m_EditorState.mode == EditorMode::Play && m_ActiveDocument.has_value())
