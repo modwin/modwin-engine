@@ -3,6 +3,7 @@
 #include <filesystem>
 #include <optional>
 #include <string>
+#include <unordered_map>
 
 #include "physics/Vector2D.h"
 
@@ -16,6 +17,7 @@ namespace Modwin
 		std::optional<std::filesystem::path> path; // Path to resource, texture, script etc.
 		Vector2D position; // X and Y pos pixel coordinates on map
 		Vector2D size;
+		std::unordered_map<std::string, std::string> properties;
 };
 }
 #endif //MODWIN_ENGINE_MAPOBJECT_H
