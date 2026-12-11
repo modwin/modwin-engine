@@ -4,6 +4,12 @@
 
 namespace Modwin
 {
+	enum class WeaponType
+	{
+		Sword, Bow, None
+
+	};
+
 	class WeaponSprite: public Sprite
 	{
 		public:
