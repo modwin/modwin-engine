@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "physics/CollisionWorld.h"
+
 #if defined(_WIN32)
 #define MODWIN_ABI_CALL __cdecl
 #else
@@ -165,6 +167,12 @@ typedef struct ModwinEngineApi
 		void* engine_context, const char* soundId, float volume);
 	ModwinResult (MODWIN_ABI_CALL *play_music)(
 		void* engine_context, const char* soundId);
+	ModwinResult (MODWIN_ABI_CALL *load_music)(
+		void* engine_context, const char* soundId);
+	ModwinResult (MODWIN_ABI_CALL *get_game_objects)(
+		void* engine_context);
+	ModwinResult (MODWIN_ABI_CALL *check_entity_overlap)(
+		void* engine_context, Modwin::Aabb entityA, Modwin::Aabb entityB);
 } ModwinEngineApi;
 
 typedef struct ModwinGameApi
