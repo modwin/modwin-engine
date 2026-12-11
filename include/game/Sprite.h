@@ -19,16 +19,16 @@ namespace Modwin
 			Sprite() = default;
 			virtual ~Sprite() = default;
 
-			Sprite(const Sprite&) = delete;
-			Sprite& operator=(const Sprite&) = delete;
+			Sprite(const Sprite&);
+			Sprite& operator=(const Sprite&);
 
-			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine) = 0;
+			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine);
 			[[nodiscard]] SpriteType GetType() const noexcept { return m_Type; }
 			[[nodiscard]] ModwinEntityHandle GetHandle() const noexcept { return m_Handle; }
 			[[nodiscard]] bool IsPendingDestroy() const noexcept { return m_PendingDestroy; }
 
 
-		protected:
+		private:
 			SpriteType m_Type;
 			bool m_PendingDestroy = false;
 			ModwinEntityHandle m_Handle = MODWIN_INVALID_ENTITY_HANDLE;
