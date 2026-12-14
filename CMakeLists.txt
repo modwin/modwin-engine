@@ -75,6 +75,7 @@ target_link_libraries(modwin_engine
 
 add_library(modwin_gameplay STATIC
         src/game/GameSession.cpp
+        src/game/Sprite.cpp
 )
 
 add_library(modwin::gameplay ALIAS modwin_gameplay)
