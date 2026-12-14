@@ -20,7 +20,7 @@ namespace Modwin
 			virtual ~Sprite() = default;
 
 			Sprite(const Sprite&);
-			Sprite& operator=(const Sprite&);
+			Sprite& operator=(const Sprite&) = delete;
 
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine);
 			[[nodiscard]] SpriteType GetType() const noexcept { return m_Type; }
