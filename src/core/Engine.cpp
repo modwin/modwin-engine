@@ -79,7 +79,6 @@ namespace Modwin
 			{
 				Log::GetCoreLogger()->error("Unable to load sound file.");
 			}
-
 		}
 
 		SDL_SetRenderVSync(m_Renderer, 1);
@@ -673,6 +672,7 @@ namespace Modwin
 		}
 		auto* engine = static_cast<Engine*>(engine_context);
 		engine->m_AudioManager.PlaySfx(sound_id, volume);
+		return MODWIN_RESULT_OK;
 	}
 
 	void Engine::HandlePlayModeTransition()
@@ -681,7 +681,10 @@ namespace Modwin
 		{
 			return;
 		}
-		m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
+		if (m_ActiveDocument->map.GetMapMetaData().music.has_value())
+		{
+			m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
+		}
 		m_FixedStepAccumulator = 0.0F;
 		if (m_EditorState.mode == EditorMode::Play && m_ActiveDocument.has_value())
 		{
