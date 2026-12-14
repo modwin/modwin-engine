@@ -290,22 +290,26 @@ namespace Modwin
 	void MapParser::ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap)
 	{
 		MapObject obj;
+		int id = 0;
 		obj.name = objElement->Attribute("name") ? objElement->Attribute("name") : "";
 		obj.type = objElement->Attribute("type") ? objElement->Attribute("type") : "";
 		objElement->QueryFloatAttribute("x", &obj.position.X);
 		objElement->QueryFloatAttribute("y", &obj.position.Y);
 		objElement->QueryFloatAttribute("width", &obj.size.X);
 		objElement->QueryFloatAttribute("height", &obj.size.Y);
-		objElement->QueryIntAttribute("id", reinterpret_cast<int*>(&obj.id));
+		id = objElement->IntAttribute("id") ? : objElement->QueryIntAttribute("id", &obj.id);
 
 		if (const auto* props = objElement->FirstChildElement("properties"))
 		{
 			for (const auto* p = props->FirstChildElement("property"); p; p = p->NextSiblingElement("property"))
 			{
+				if (p->Attribute("name") != nullptr && p->Attribute("value") != nullptr)
 				obj.properties[p->Attribute("name")] = p->Attribute("value");
 			}
 		}
+		Log::GetCoreLogger()->info("Adding object {}, {} to current Tilemap.", obj.name, obj.type);
 		tileMap.AddObject(obj);
+
 	}
 
 	void MapParser::ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap)
@@ -326,10 +330,9 @@ namespace Modwin
 					metaData.music = std::filesystem::path(value);
 					Log::GetCoreLogger()->info("Saved music path to tilemap metadata {}.", metaData.music.value().string());
 				}
-				else
+				else if (name != nullptr && value != nullptr)
 				{
-					metaData.properties[name] = name;
-					metaData.properties[value] = value;
+					metaData.properties[name] = value;
 				}
 			}
 			else
