@@ -296,6 +296,7 @@ namespace Modwin
 		objElement->QueryFloatAttribute("y", &obj.position.Y);
 		objElement->QueryFloatAttribute("width", &obj.size.X);
 		objElement->QueryFloatAttribute("height", &obj.size.Y);
+		objElement->QueryIntAttribute("id", reinterpret_cast<int*>(&obj.id));
 
 		if (const auto* props = objElement->FirstChildElement("properties"))
 		{
