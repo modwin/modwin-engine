@@ -174,8 +174,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL *load_music)(
 		void* engine_context, const char* soundId);
 
-	ModwinResult (MODWIN_ABI_CALL *get_map_objects)(
-		void* engine_context);
+	uint32_t (MODWIN_ABI_CALL *get_map_object_count)(void* engine_context);
 	ModwinResult (MODWIN_ABI_CALL *get_map_object)(
 	void* engine_context, uint32_t index, ModwinMapObject* out_object);
 	ModwinResult (MODWIN_ABI_CALL *get_map_object_property)(

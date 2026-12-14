@@ -74,7 +74,8 @@ namespace Modwin
 				std::string soundId = file.path().stem().string();
 				std::string fullPath = file.path().string();
 				m_AudioManager.LoadSfx(soundId, fullPath);
-				Log::GetCoreLogger()->info("Successfully loaded sound file: {} at path: ", soundId, file.path().string());
+				Log::GetCoreLogger()->info("Successfully loaded sound file: {} at path: ", soundId,
+					file.path().string());
 			}
 		}
 
@@ -407,7 +408,7 @@ namespace Modwin
 		m_EngineApi.play_sfx = &Engine::ApiPlaySFX;
 		m_EngineApi.get_map_object = &Engine::ApiGetMapObject;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperty;
-		m_EngineApi.get_map_objects = &Engine::ApiGetMapObjects;
+		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -545,7 +546,7 @@ namespace Modwin
 	{
 		if (context == nullptr || entity == MODWIN_INVALID_ENTITY_HANDLE || position == nullptr)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
+			return MODWIN_RESULT_INVALID_ARGUMENT;	§
 		}
 		Vector2D enginePosition;
 		if (!static_cast<Engine*>(context)->m_RuntimeWorld.GetPosition(entity, enginePosition))
@@ -675,17 +676,48 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	ModwinResult Engine::ApiGetMapObjects(void* engine_context)
+	uint32_t Engine::ApiGetMapObjectCount(void* engine_context)
 	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		return engine->m_ActiveDocument->map.GetMapObjects().size();
 	}
 
 	ModwinResult Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
 		uint32_t out_capacity)
 	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		auto objects = engine->m_ActiveDocument->map.GetMapObjects().at(index);
+		if (objects.properties.empty())
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		out_value = objects.properties[key].data();
+		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult Engine::ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object)
 	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		auto object = engine->m_ActiveDocument->map.GetMapObjects().at(index);
+		out_object->size.x = object.size.X;
+		out_object->size.y = object.size.Y;
+		out_object->name = object.name.data();
+		out_object->position.x = object.position.X;
+		out_object->position.y = object.position.Y;
+		out_object->type = object.type.data();
+		return MODWIN_RESULT_OK;
 	}
 
 	void Engine::HandlePlayModeTransition()

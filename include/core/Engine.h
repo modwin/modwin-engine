@@ -108,7 +108,7 @@ namespace Modwin
 
 			static ModwinResult ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
 
-			static ModwinResult ApiGetMapObjects(void* engine_context);
+			static uint32_t ApiGetMapObjectCount(void* engine_context);
 
 			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
 				uint32_t out_capacity);
