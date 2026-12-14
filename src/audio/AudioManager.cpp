@@ -2,7 +2,6 @@
 
 #include "Log.h"
 #include <algorithm>
-#include <cstdint>
 
 namespace Modwin
 {
@@ -239,7 +238,7 @@ namespace Modwin
 		auto clip = std::make_unique<SoundClip>(path);
 		if (!clip->IsValid())
 		{
-			Log::GetCoreLogger()->error("Music track not found at {}: {}", path, SDL_GetError());
+			Log::GetCoreLogger()->error("Music track not found at path {}. \nError: {}", path, SDL_GetError());
 			return false;
 		}
 		m_MusicPath = path;
