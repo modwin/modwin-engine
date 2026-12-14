@@ -6,11 +6,11 @@ namespace Modwin
 {
 	enum class WeaponType
 	{
-		Sword, Bow, None
+		Spear, Sword, Bow, None
 
 	};
 
-	class WeaponSprite: public Sprite
+	class CollectibleSprite: public Sprite
 	{
 		public:
 
