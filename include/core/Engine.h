@@ -106,8 +106,17 @@ namespace Modwin
 				uint32_t commandCount) noexcept;
 			static ModwinResult MODWIN_ABI_CALL ApiPlayMusic(void* engine_context, const char* sound_id);
 
+			static ModwinResult ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
+
+			static ModwinResult ApiGetMapObjects(void* engine_context);
+
+			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
+				uint32_t out_capacity);
+
+			static ModwinResult ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
 
 			static ModwinResult ApiSetCameraTarget(void* context, ModwinEntityHandle entity) noexcept;
+
 			static ModwinResult ApiSetCameraZoom(void* context, float targetZoom);
 
 			AudioManager m_AudioManager;

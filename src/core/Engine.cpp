@@ -74,10 +74,7 @@ namespace Modwin
 				std::string soundId = file.path().stem().string();
 				std::string fullPath = file.path().string();
 				m_AudioManager.LoadSfx(soundId, fullPath);
-			}
-			else
-			{
-				Log::GetCoreLogger()->error("Unable to load sound file.");
+				Log::GetCoreLogger()->info("Successfully loaded sound file: {} at path: ", soundId, file.path().string());
 			}
 		}
 
@@ -408,6 +405,9 @@ namespace Modwin
 		m_EngineApi.set_camera_zoom = &Engine::ApiSetCameraZoom;
 		m_EngineApi.play_music = &Engine::ApiPlayMusic;
 		m_EngineApi.play_sfx = &Engine::ApiPlaySFX;
+		m_EngineApi.get_map_object = &Engine::ApiGetMapObject;
+		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperty;
+		m_EngineApi.get_map_objects = &Engine::ApiGetMapObjects;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -673,6 +673,19 @@ namespace Modwin
 		auto* engine = static_cast<Engine*>(engine_context);
 		engine->m_AudioManager.PlaySfx(sound_id, volume);
 		return MODWIN_RESULT_OK;
+	}
+
+	ModwinResult Engine::ApiGetMapObjects(void* engine_context)
+	{
+	}
+
+	ModwinResult Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
+		uint32_t out_capacity)
+	{
+	}
+
+	ModwinResult Engine::ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object)
+	{
 	}
 
 	void Engine::HandlePlayModeTransition()

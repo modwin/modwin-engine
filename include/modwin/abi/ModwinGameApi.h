@@ -159,20 +159,27 @@ typedef struct ModwinEngineApi
 		void* engine_context, ModwinEntityHandle entity, ModwinVec2* position);
 	ModwinResult (MODWIN_ABI_CALL *submit_entity_commands)(
 		void* engine_context, const ModwinEntityCommand* commands, uint32_t command_count);
+	ModwinResult (MODWIN_ABI_CALL *check_entity_overlap)(
+		void* engine_context, Modwin::Aabb entityA, Modwin::Aabb entityB);
+
 	ModwinResult (MODWIN_ABI_CALL *set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
 	ModwinResult (MODWIN_ABI_CALL *set_camera_zoom)(
 		void* engine_context, float targetZoom);
+
 	ModwinResult (MODWIN_ABI_CALL *play_sfx)(
 		void* engine_context, const char* soundId, float volume);
 	ModwinResult (MODWIN_ABI_CALL *play_music)(
 		void* engine_context, const char* soundId);
 	ModwinResult (MODWIN_ABI_CALL *load_music)(
 		void* engine_context, const char* soundId);
-	ModwinResult (MODWIN_ABI_CALL *get_game_objects)(
+
+	ModwinResult (MODWIN_ABI_CALL *get_map_objects)(
 		void* engine_context);
-	ModwinResult (MODWIN_ABI_CALL *check_entity_overlap)(
-		void* engine_context, Modwin::Aabb entityA, Modwin::Aabb entityB);
+	ModwinResult (MODWIN_ABI_CALL *get_map_object)(
+	void* engine_context, uint32_t index, ModwinMapObject* out_object);
+	ModwinResult (MODWIN_ABI_CALL *get_map_object_property)(
+	void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
 } ModwinEngineApi;
 
 typedef struct ModwinGameApi
