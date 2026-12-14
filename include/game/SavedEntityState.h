@@ -2,17 +2,20 @@
 #define MODWIN_ENGINE_SAVEDENTITYSTATE_H
 #include "modwin/abi/ModwinGameApi.h"
 #include <string>
-
-struct SavedEntityState
+namespace Modwin
 {
-	int mapObjectId = 0;
-	std::string type;
-	std::string name;
-	ModwinVec2 position{};
-	ModwinVec2 size{};
-	std::string textureId;
-	std::string sfxId;
-	std::string weaponType;
-	bool alive = true;
-};
+	struct SavedEntityState
+	{
+		int mapObjectId = 0;
+		std::string type;
+		std::string name;
+		ModwinVec2 position{};
+		ModwinVec2 size{};
+		std::string textureId;
+		std::string sfxId;
+		std::string weaponType;
+		bool alive = true;
+	};
+}
+
 #endif //MODWIN_ENGINE_SAVEDENTITYSTATE_H
