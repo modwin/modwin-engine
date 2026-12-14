@@ -79,6 +79,8 @@ namespace Modwin
 			float m_FacingX = 0.0F;
 			float m_FacingY = 1.0F;
 			std::vector<std::unique_ptr<Sprite> > m_Sprites;
+			bool m_HasSavedWorldState = false;
+			std::vector<SavedEntityState> m_SavedStates;
 	};
 }
 
