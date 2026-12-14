@@ -6,6 +6,7 @@
 #include "game/InputBindings.h"
 #include "modwin/abi/ModwinGameApi.h"
 #include <vector>
+#include "game/SavedEntityState.h"
 
 #include "Sprite.h"
 
@@ -19,18 +20,6 @@ namespace Modwin
 			[[nodiscard]] ModwinGameApi CreateApi() noexcept;
 
 		private:
-			struct SavedEntityState
-			{
-				int mapObjectId = 0;
-				std::string type;
-				std::string name;
-				ModwinVec2 position{};
-				ModwinVec2 size{};
-				std::string textureId;
-				std::string sfxId;
-				std::string weaponType;
-				bool alive = true;
-			};
 
 			struct PlayerInput
 			{
@@ -71,6 +60,8 @@ namespace Modwin
 
 			static ModwinResult MODWIN_ABI_CALL UpdateCallback(
 				void* context, float deltaSeconds) noexcept;
+
+			void SpawnFromSavedStates();
 
 			const ModwinEngineApi* m_Engine = nullptr;
 			InputBindings m_Bindings;
