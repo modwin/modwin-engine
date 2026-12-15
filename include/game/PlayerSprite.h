@@ -6,27 +6,24 @@
 
 namespace Modwin
 {
-
-
 	struct PlayerSpecs
 	{
 		const float ACCELERATION = 1200.0F;
 		const float DECELERATION = 1600.0F;
-		const ModwinVec2 COLLISION_OFFSET = {20.0F, 40.0F};
-		const ModwinVec2 COLLISION_SIZE = {24.0F, 24.0F};
+		const ModwinVec2 COLLISION_OFFSET = { 20.0F, 40.0F };
+		const ModwinVec2 COLLISION_SIZE = { 24.0F, 24.0F };
 		const float MAXIMUM_SPEED = 180.0F;
 		const uint32_t FLIP_MODE = MODWIN_FLIP_NONE;
-		const ModwinVec2 SPRITE_SIZE = {24.0F, 24.0F};
+		const ModwinVec2 SPRITE_SIZE = { 24.0F, 24.0F };
 		const uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
 		uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
 	};
 
-	class PlayerSprite: public Sprite
+	class PlayerSprite : public Sprite
 	{
 		public:
-			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t savedIndex):
-			Sprite(SpriteType::Player, savedIndex),
-			m_SpawnPoint(state.position.x, state.position.y)
+			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state) : Sprite(SpriteType::Player),
+				                     m_SpawnPoint(state.position.x, state.position.y)
 			{
 				PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
@@ -44,7 +41,22 @@ namespace Modwin
 				engine.create_entity(engine.engine_context, &info);
 			}
 
-			void EquipWeapon(const WeaponType weapon){m_Weapon = weapon;}
+			static std::unique_ptr<PlayerSprite> Create(const ModwinEngineApi& engine, const SavedEntityState& state)
+			{
+				ModwinEntityCreateInfo info{};
+				info.struct_size = sizeof(info);
+				info.position = state.position;
+				info.texture_id = state.textureId.c_str();
+
+				const auto handle = engine.create_entity(engine.engine_context, &info);
+				if (handle == MODWIN_INVALID_ENTITY_HANDLE)
+					return {};
+
+				return std::make_unique<PlayerSprite>(engine, state);
+			}
+
+			void EquipWeapon(const WeaponType weapon) { m_Weapon = weapon; }
+
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override
 			{
 				Sprite::SaveState(engine, outState);
@@ -52,12 +64,14 @@ namespace Modwin
 			}
 
 			[[nodiscard]] std::initializer_list<char> WeaponTypeToString(WeaponType weapon) const;
+			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
+			{
+
+			}
 
 		private:
 			WeaponType m_Weapon = WeaponType::None;
 			Vector2D m_SpawnPoint;
-
-
 	};
 }
 #endif //MODWIN_ENGINE_ENTITYSPRITE_H
