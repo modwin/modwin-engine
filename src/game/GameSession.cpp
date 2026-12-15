@@ -278,13 +278,13 @@ namespace Modwin
 
 			if (state.type == "player_spawn")
 			{
-				auto player = std::make_unique<PlayerSprite>(*m_Engine, state, i);
+				auto player = PlayerSprite::Create(*m_Engine, state);
 				m_Player = player->GetHandle();
 				m_Sprites.push_back(std::move(player));
 			}
 			else if (state.type == "enemy")
 			{
-				m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state, i));
+				m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state));
 			}
 		}
 		return MODWIN_RESULT_OK;
