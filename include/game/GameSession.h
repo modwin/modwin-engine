@@ -61,7 +61,7 @@ namespace Modwin
 			static ModwinResult MODWIN_ABI_CALL UpdateCallback(
 				void* context, float deltaSeconds) noexcept;
 
-			void SpawnFromSavedStates();
+			ModwinResult SpawnFromSavedStates();
 
 			const ModwinEngineApi* m_Engine = nullptr;
 			InputBindings m_Bindings;
