@@ -6,12 +6,43 @@
 
 namespace Modwin
 {
+
+
+	struct PlayerSpecs
+	{
+		const float ACCELERATION = 1200.0F;
+		const float DECELERATION = 1600.0F;
+		const ModwinVec2 COLLISION_OFFSET = {20.0F, 40.0F};
+		const ModwinVec2 COLLISION_SIZE = {24.0F, 24.0F};
+		const float MAXIMUM_SPEED = 180.0F;
+		const uint32_t FLIP_MODE = MODWIN_FLIP_NONE;
+		const ModwinVec2 SPRITE_SIZE = {24.0F, 24.0F};
+		const uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
+		uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
+	};
+
 	class PlayerSprite: public Sprite
 	{
 		public:
 			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t savedIndex):
 			Sprite(SpriteType::Player, savedIndex),
-			m_SpawnPoint(state.position.x, state.position.y){}
+			m_SpawnPoint(state.position.x, state.position.y)
+			{
+				PlayerSpecs specs;
+				ModwinEntityCreateInfo info;
+				info.position = state.position;
+				info.acceleration = specs.ACCELERATION;
+				info.deceleration = specs.DECELERATION;
+				info.collision_offset = specs.COLLISION_OFFSET;
+				info.collision_size = specs.COLLISION_SIZE;
+				info.maximum_speed = specs.MAXIMUM_SPEED;
+				info.flags = specs.ENTITY_FLAG;
+				info.sprite_size = specs.SPRITE_SIZE;
+				info.flip_mode = specs.FLIP_MODE;
+				info.texture_id = state.textureId.data();
+				info.struct_size = specs.STRUCT_SIZE;
+				engine.create_entity(engine.engine_context, &info);
+			}
 
 			void EquipWeapon(const WeaponType weapon){m_Weapon = weapon;}
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override
