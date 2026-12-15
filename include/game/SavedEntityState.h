@@ -2,6 +2,7 @@
 #define MODWIN_ENGINE_SAVEDENTITYSTATE_H
 #include "modwin/abi/ModwinGameApi.h"
 #include <string>
+
 namespace Modwin
 {
 	struct SavedEntityState
