@@ -237,7 +237,25 @@ namespace Modwin
 
 	ModwinResult GameSession::SaveEntityStates()
 	{
-		return MODWIN_RESULT_OK;
+		ModwinResult result = MODWIN_RESULT_INTERNAL_ERROR;
+		if (m_Engine != nullptr && !m_Sprites.empty())
+		{
+			for (const auto& sprite: m_Sprites)
+			{
+				const size_t idx = sprite->GetSavedStateIndex();
+				if (idx < m_SavedStates.size())
+				{
+					sprite->SaveState(*m_Engine, m_SavedStates[idx]);
+				}
+
+				if (sprite->GetHandle() != MODWIN_INVALID_ENTITY_HANDLE)
+				{
+					m_Engine->destroy_entity(m_Engine->engine_context, sprite->GetHandle());
+				}
+			}
+			result = MODWIN_RESULT_OK;
+		}
+		return result;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
