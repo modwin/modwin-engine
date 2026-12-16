@@ -97,6 +97,9 @@ if (BUILD_TESTING)
     add_executable(modwin_game_module_tests tests/GameModuleContractTests.cpp)
     target_link_libraries(modwin_game_module_tests PRIVATE modwin::gameplay)
 
+    add_executable(modwin_game_session_tests tests/GameSessionTests.cpp)
+    target_link_libraries(modwin_game_session_tests PRIVATE modwin::gameplay)
+
     add_test(
             NAME modwin_tile_editing_tests
             COMMAND modwin_tests
