@@ -23,7 +23,7 @@ namespace Modwin
 	{
 		public:
 			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state) : Sprite(SpriteType::Player),
-				                     m_SpawnPoint(state.position.x, state.position.y)
+				m_SpawnPoint(state.position.x, state.position.y)
 			{
 				constexpr PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
@@ -65,9 +65,9 @@ namespace Modwin
 			}
 
 			[[nodiscard]] std::initializer_list<char> WeaponTypeToString(WeaponType weapon) const;
+
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
 			{
-
 			}
 
 		private:
