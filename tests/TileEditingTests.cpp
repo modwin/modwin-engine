@@ -20,7 +20,7 @@ namespace ModwinTests
 		return condition;
 	}
 
-	constexpr bool contains(std::string_view str, std::string_view substr) noexcept {
+	constexpr bool Contains(std::string_view str, std::string_view substr) noexcept {
 		return str.find(substr) != std::string_view::npos;
 	}
 
@@ -128,7 +128,7 @@ int main(const int argc, char** argv)
 	auto metaData = original->GetMapMetaData();
 	passed &= ModwinTests::Check(metaData.music.has_value(), "The map should TMX map should have music path");
 
-	passed &= ModwinTests::Check(ModwinTests::contains(metaData.music.value().string(), "resources/audio/tracks/") , "The map should contain a valid music path."); // contains("../audio/tracks/"
+	passed &= ModwinTests::Check(ModwinTests::Contains(metaData.music.value().string(), "resources/audio/tracks/") , "The map should contain a valid music path."); // Contains("../audio/tracks/"
 	auto& layers = original->GetLayers();
 	passed &= ModwinTests::Check(!layers.empty(), "The source map should contain layers.");
 	if (layers.empty())
