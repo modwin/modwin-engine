@@ -27,14 +27,14 @@ namespace Modwin
 	ModwinResult GameSession::Initialize(const ModwinEngineApi* engineApi) noexcept
 	{
 		if (engineApi == nullptr ||
-			engineApi->abi_version != MODWIN_GAME_ABI_VERSION ||
-			engineApi->struct_size < MODWIN_ENGINE_API_V1_SIZE ||
-			engineApi->load_texture == nullptr ||
-			engineApi->create_entity == nullptr ||
-			engineApi->destroy_entity == nullptr ||
-			engineApi->input_key_down == nullptr ||
-			engineApi->input_key_pressed == nullptr ||
-			engineApi->submit_entity_commands == nullptr)
+		    engineApi->abi_version != MODWIN_GAME_ABI_VERSION ||
+		    engineApi->struct_size < MODWIN_ENGINE_API_V1_SIZE ||
+		    engineApi->load_texture == nullptr ||
+		    engineApi->create_entity == nullptr ||
+		    engineApi->destroy_entity == nullptr ||
+		    engineApi->input_key_down == nullptr ||
+		    engineApi->input_key_pressed == nullptr ||
+		    engineApi->submit_entity_commands == nullptr)
 		{
 			return MODWIN_RESULT_INCOMPATIBLE_ABI;
 		}
@@ -59,9 +59,9 @@ namespace Modwin
 	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* mapInfo) noexcept
 	{
 		if (m_Engine == nullptr || mapInfo == nullptr ||
-			mapInfo->struct_size < MODWIN_MAP_INFO_V1_SIZE ||
-			mapInfo->width <= 0 || mapInfo->height <= 0 ||
-			mapInfo->tile_width <= 0 || mapInfo->tile_height <= 0)
+		    mapInfo->struct_size < MODWIN_MAP_INFO_V1_SIZE ||
+		    mapInfo->width <= 0 || mapInfo->height <= 0 ||
+		    mapInfo->tile_width <= 0 || mapInfo->tile_height <= 0)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
@@ -75,15 +75,15 @@ namespace Modwin
 		ModwinEntityCreateInfo createInfo{};
 		createInfo.struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCreateInfo));
 		createInfo.flags = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
-		createInfo.position = {729.0F, 861.0F};
-		createInfo.sprite_size = {64.0F, 64.0F};
+		createInfo.position = { 729.0F, 861.0F };
+		createInfo.sprite_size = { 64.0F, 64.0F };
 		createInfo.maximum_speed = 180.0F;
 		createInfo.acceleration = 1200.0F;
 		createInfo.deceleration = 1600.0F;
 		createInfo.flip_mode = MODWIN_FLIP_NONE;
 		createInfo.texture_id = "player";
-		createInfo.collision_offset = {20.0F, 44.0F};
-		createInfo.collision_size = {24.0F, 24.0F};
+		createInfo.collision_offset = { 20.0F, 44.0F };
+		createInfo.collision_size = { 24.0F, 24.0F };
 		m_Player = m_Engine->create_entity(m_Engine->engine_context, &createInfo);
 
 		if (m_Engine->set_camera_target != nullptr)
@@ -92,9 +92,8 @@ namespace Modwin
 			m_Engine->set_camera_zoom(m_Engine->engine_context, 1.0f);
 		}
 		return m_Player != MODWIN_INVALID_ENTITY_HANDLE
-			? MODWIN_RESULT_OK
-			: MODWIN_RESULT_INTERNAL_ERROR;
-
+			       ? MODWIN_RESULT_OK
+			       : MODWIN_RESULT_INTERNAL_ERROR;
 	}
 
 	ModwinResult GameSession::ExitPlay() noexcept
@@ -102,7 +101,6 @@ namespace Modwin
 		ModwinResult result = MODWIN_RESULT_OK;
 		if (m_Engine != nullptr && m_Player != MODWIN_INVALID_ENTITY_HANDLE)
 		{
-
 			result = m_Engine->destroy_entity(m_Engine->engine_context, m_Player);
 			if (result == MODWIN_RESULT_NOT_FOUND)
 			{
@@ -136,31 +134,31 @@ namespace Modwin
 		const auto down = [this](const GameAction action)
 		{
 			return m_Engine->input_key_down(
-				m_Engine->engine_context, m_Bindings.Get(action)) != 0U;
+				       m_Engine->engine_context, m_Bindings.Get(action)) != 0U;
 		};
 		m_PendingInput.movementX =
-			(down(GameAction::MoveRight) ? 1.0F : 0.0F) -
-			(down(GameAction::MoveLeft) ? 1.0F : 0.0F);
+				(down(GameAction::MoveRight) ? 1.0F : 0.0F) -
+				(down(GameAction::MoveLeft) ? 1.0F : 0.0F);
 		m_PendingInput.movementY =
-			(down(GameAction::MoveDown) ? 1.0F : 0.0F) -
-			(down(GameAction::MoveUp) ? 1.0F : 0.0F);
+				(down(GameAction::MoveDown) ? 1.0F : 0.0F) -
+				(down(GameAction::MoveUp) ? 1.0F : 0.0F);
 		m_PendingInput.attackPressed = m_PendingInput.attackPressed ||
-			m_Engine->input_key_pressed(
-				m_Engine->engine_context, m_Bindings.Get(GameAction::Attack)) != 0U;
+		                               m_Engine->input_key_pressed(
+			                               m_Engine->engine_context, m_Bindings.Get(GameAction::Attack)) != 0U;
 		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult GameSession::FixedUpdate(const float deltaSeconds) noexcept
 	{
 		if (m_Engine == nullptr || m_Player == MODWIN_INVALID_ENTITY_HANDLE ||
-			!std::isfinite(deltaSeconds) || deltaSeconds <= 0.0F)
+		    !std::isfinite(deltaSeconds) || deltaSeconds <= 0.0F)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 
 		const float inputLengthSquared =
-			m_PendingInput.movementX * m_PendingInput.movementX +
-			m_PendingInput.movementY * m_PendingInput.movementY;
+				m_PendingInput.movementX * m_PendingInput.movementX +
+				m_PendingInput.movementY * m_PendingInput.movementY;
 		if (inputLengthSquared > 0.0F)
 		{
 			const float inverseLength = 1.0F / std::sqrt(inputLengthSquared);
@@ -206,8 +204,8 @@ namespace Modwin
 	ModwinResult GameSession::Update(const float deltaSeconds) noexcept
 	{
 		return std::isfinite(deltaSeconds) && deltaSeconds >= 0.0F
-			? MODWIN_RESULT_OK
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? MODWIN_RESULT_OK
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult GameSession::SpawnFromSavedStates()
@@ -246,54 +244,53 @@ namespace Modwin
 		void* context, const ModwinEngineApi* engineApi) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->Initialize(engineApi)
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->Initialize(engineApi)
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::ShutdownCallback(void* context) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->Shutdown()
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->Shutdown()
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::EnterPlayCallback(
 		void* context, const ModwinMapInfo* mapInfo) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->EnterPlay(mapInfo)
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->EnterPlay(mapInfo)
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::ExitPlayCallback(void* context) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->ExitPlay()
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->ExitPlay()
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::CaptureInputCallback(
 		void* context, const uint8_t acceptPlayerInput) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->CaptureInput(acceptPlayerInput != 0U)
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->CaptureInput(acceptPlayerInput != 0U)
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::FixedUpdateCallback(
 		void* context, const float deltaSeconds) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->FixedUpdate(deltaSeconds)
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->FixedUpdate(deltaSeconds)
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::UpdateCallback(
 		void* context, const float deltaSeconds) noexcept
 	{
 		return context != nullptr
-			? static_cast<GameSession*>(context)->Update(deltaSeconds)
-			: MODWIN_RESULT_INVALID_ARGUMENT;
+			       ? static_cast<GameSession*>(context)->Update(deltaSeconds)
+			       : MODWIN_RESULT_INVALID_ARGUMENT;
 	}
-
 }
