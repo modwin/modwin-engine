@@ -117,6 +117,7 @@ namespace Modwin
 		{
 			m_Engine->set_camera_target(m_Engine->engine_context, MODWIN_INVALID_ENTITY_HANDLE);
 		}
+
 		return result;
 	}
 
@@ -209,6 +210,38 @@ namespace Modwin
 			: MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
+	ModwinResult GameSession::SpawnFromSavedStates()
+	{
+		m_Sprites.clear();
+		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
+
+		for (size_t i = 0; i < m_SavedStates.size(); ++i)
+		{
+			const SavedEntityState& state = m_SavedStates[i];
+			if (!state.alive)
+			{
+				continue;
+			}
+
+			if (state.type == "player_spawn")
+			{
+				auto player = PlayerSprite::Create(*m_Engine, state);
+				m_Player = player->GetHandle();
+				m_Sprites.push_back(std::move(player));
+			}
+			else if (state.type == "enemy")
+			{
+				m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state));
+			}
+		}
+		return MODWIN_RESULT_OK;
+	}
+
+	ModwinResult GameSession::SaveEntityStates()
+	{
+		return MODWIN_RESULT_OK;
+	}
+
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
 		void* context, const ModwinEngineApi* engineApi) noexcept
 	{
@@ -263,34 +296,4 @@ namespace Modwin
 			: MODWIN_RESULT_INVALID_ARGUMENT;
 	}
 
-	ModwinResult GameSession::SpawnFromSavedStates()
-	{
-		m_Sprites.clear();
-		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
-
-		for (size_t i = 0; i < m_SavedStates.size(); ++i)
-		{
-			const SavedEntityState& state = m_SavedStates[i];
-			if (!state.alive)
-			{
-				continue;
-			}
-
-			if (state.type == "player_spawn")
-			{
-				auto player = PlayerSprite::Create(*m_Engine, state);
-				m_Player = player->GetHandle();
-				m_Sprites.push_back(std::move(player));
-			}
-			else if (state.type == "enemy")
-			{
-				m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state));
-			}
-		}
-		return MODWIN_RESULT_OK;
-	}
-
-	ModwinResult GameSession::SaveEntityStates()
-	{
-	}
 }
