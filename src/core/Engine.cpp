@@ -546,7 +546,7 @@ namespace Modwin
 	{
 		if (context == nullptr || entity == MODWIN_INVALID_ENTITY_HANDLE || position == nullptr)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;	§
+			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 		Vector2D enginePosition;
 		if (!static_cast<Engine*>(context)->m_RuntimeWorld.GetPosition(entity, enginePosition))
