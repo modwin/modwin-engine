@@ -25,9 +25,12 @@ namespace Modwin
 			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state) : Sprite(SpriteType::Player),
 				                     m_SpawnPoint(state.position.x, state.position.y)
 			{
-				PlayerSpecs specs;
+				constexpr PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
 				info.position = state.position;
+				info.texture_id = state.textureId.data();
+
+				info.struct_size = specs.STRUCT_SIZE;
 				info.acceleration = specs.ACCELERATION;
 				info.deceleration = specs.DECELERATION;
 				info.collision_offset = specs.COLLISION_OFFSET;
@@ -36,8 +39,6 @@ namespace Modwin
 				info.flags = specs.ENTITY_FLAG;
 				info.sprite_size = specs.SPRITE_SIZE;
 				info.flip_mode = specs.FLIP_MODE;
-				info.texture_id = state.textureId.data();
-				info.struct_size = specs.STRUCT_SIZE;
 				engine.create_entity(engine.engine_context, &info);
 			}
 
