@@ -9,7 +9,7 @@
 #include <iostream>
 #include <string>
 
-namespace
+namespace ModwinTests
 {
 	bool Check(const bool condition, const std::string& message)
 	{

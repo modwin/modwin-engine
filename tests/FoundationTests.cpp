@@ -7,12 +7,11 @@
 #include "physics/Vector2D.h"
 #include "runtime/RuntimeWorld.h"
 
-#include <cmath>
 #include <iostream>
 #include <string>
 #include <SDL3/SDL.h>
 
-namespace
+namespace ModwinTests
 {
 	bool Check(const bool condition, const std::string& message)
 	{

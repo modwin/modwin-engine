@@ -1,10 +1,9 @@
 #include "game/GameSession.h"
 
-#include <cmath>
 #include <cstdint>
 #include <iostream>
 
-namespace
+namespace ModwinTests
 {
 	struct FakeEngine
 	{
