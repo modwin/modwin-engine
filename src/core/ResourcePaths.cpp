@@ -25,7 +25,7 @@ namespace Modwin
 		context.monsterPath = context.spritePath / "monster";
 		context.audioPath = context.assetRoot / "audio";
 		context.soundEffectsPath = context.audioPath / "effects";
-		context.musicPath = context.audioPath / "tracks" / "forest_ambient.wav";
+		context.musicPath = context.audioPath / "tracks";
 	}
 
 	ProjectContext CreateDefaultProjectContext()
