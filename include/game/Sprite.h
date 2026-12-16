@@ -18,12 +18,15 @@ namespace Modwin
 	{
 		public:
 			Sprite() = default;
+
 			virtual ~Sprite() = default;
 
 			Sprite(const Sprite&) = delete;;
+
 			Sprite& operator=(const Sprite&) = delete;
 
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine) = 0;
+
 			[[nodiscard]] SpriteType GetType() const noexcept { return m_Type; }
 			[[nodiscard]] ModwinEntityHandle GetHandle() const noexcept { return m_Handle; }
 			[[nodiscard]] bool IsPendingDestroy() const noexcept { return m_PendingDestroy; }
@@ -47,10 +50,12 @@ namespace Modwin
 			uint32_t m_SavedStateIndex;
 
 		protected:
-			Sprite(SpriteType type, size_t savedStateIndex = kUnsavedIndex): m_Type(type), m_SavedStateIndex(savedStateIndex) {};
-			void MarkDestroy(){m_PendingDestroy = true;}
-			void SetHandle(const ModwinEntityHandle handle){ m_Handle = handle; }
-
+			Sprite(SpriteType type, size_t savedStateIndex = kUnsavedIndex) : m_Type(type),
+			                                                                  m_SavedStateIndex(savedStateIndex)
+			{
+			};
+			void MarkDestroy() { m_PendingDestroy = true; }
+			void SetHandle(const ModwinEntityHandle handle) { m_Handle = handle; }
 	};
 }
 #endif //MODWIN_ENGINE_SPRITE_H
