@@ -49,23 +49,23 @@ int main()
 	bool passed = true;
 
 	Modwin::Vector2D vector{3.0F, 4.0F};
-	passed &= Check(NearlyEqual(vector.Length(), 5.0F), "Vector length should use Pythagoras.");
-	passed &= Check(
+	passed &= ModwinTests::Check(ModwinTests::NearlyEqual(vector.Length(), 5.0F), "Vector length should use Pythagoras.");
+	passed &= ModwinTests::Check(
 		vector.Normalized().NearlyEquals({0.6F, 0.8F}),
 		"A normalized vector should retain direction and have unit length.");
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		Modwin::Vector2D{1.0F, 2.0F} != Modwin::Vector2D{1.0F, 3.0F},
 		"Vectors should be unequal when either component differs.");
 
 	Modwin::RigidBody rigidBody{2.0F};
 	rigidBody.ApplyForce({10.0F, 0.0F});
 	const Modwin::Vector2D firstDisplacement = rigidBody.Integrate(0.5F);
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		rigidBody.GetVelocity().NearlyEquals({2.5F, 0.0F}) &&
 		firstDisplacement.NearlyEquals({1.25F, 0.0F}),
 		"RigidBody should accumulate velocity and return displacement in seconds.");
 	const Modwin::Vector2D secondDisplacement = rigidBody.Integrate(0.5F);
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		secondDisplacement.NearlyEquals({1.25F, 0.0F}),
 		"Forces should clear after integration while velocity persists.");
 
@@ -81,19 +81,19 @@ int main()
 		diagonalCollisionWorld,
 		diagonalCollisionShape,
 		1.0F / 60.0F);
-	passed &= Check(
-		NearlyEqual(diagonalBody.velocity.Length(), diagonalBody.maximumSpeed),
+	passed &= ModwinTests::Check(
+		ModwinTests::NearlyEqual(diagonalBody.velocity.Length(), diagonalBody.maximumSpeed),
 		"Diagonal movement should be normalized to maximum speed.");
 
-	const Modwin::Vector2D sixtyHzPosition = SimulateMovement(1.0F / 60.0F, 60);
-	const Modwin::Vector2D oneTwentyHzPosition = SimulateMovement(1.0F / 120.0F, 120);
-	passed &= Check(
+	const Modwin::Vector2D sixtyHzPosition = ModwinTests::SimulateMovement(1.0F / 60.0F, 60);
+	const Modwin::Vector2D oneTwentyHzPosition = ModwinTests::SimulateMovement(1.0F / 120.0F, 120);
+	passed &= ModwinTests::Check(
 		sixtyHzPosition.NearlyEquals(oneTwentyHzPosition, 0.01F),
 		"Movement distance should not depend on render/update frequency.");
 
 	Modwin::InputBindings bindings;
 	bindings.Set(Modwin::GameAction::MoveLeft, MODWIN_KEY_D);
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		bindings.Get(Modwin::GameAction::MoveLeft) == MODWIN_KEY_D,
 		"Changing a binding should replace its previous key.");
 
@@ -104,20 +104,20 @@ int main()
 	createInfo.texture_id = "test";
 	Modwin::RuntimeWorld runtimeWorld;
 	const ModwinEntityHandle firstEntity = runtimeWorld.CreateEntity(createInfo);
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		firstEntity != MODWIN_INVALID_ENTITY_HANDLE && runtimeWorld.IsAlive(firstEntity),
 		"Creating a runtime entity should return a live opaque handle.");
 	Modwin::Vector2D entityPosition;
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		runtimeWorld.GetPosition(firstEntity, entityPosition) &&
 		entityPosition.NearlyEquals({4.0F, 8.0F}),
 		"Runtime entity state should be accessible through its handle.");
 	runtimeWorld.Clear();
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		!runtimeWorld.IsAlive(firstEntity),
 		"Clearing a runtime world should invalidate existing handles.");
 	const ModwinEntityHandle replacementEntity = runtimeWorld.CreateEntity(createInfo);
-	passed &= Check(
+	passed &= ModwinTests::Check(
 		replacementEntity != firstEntity && runtimeWorld.IsAlive(replacementEntity),
 		"Reused entity slots should receive a new generation handle.");
 
