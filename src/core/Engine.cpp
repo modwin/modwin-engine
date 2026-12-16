@@ -409,6 +409,8 @@ namespace Modwin
 		m_EngineApi.get_map_object = &Engine::ApiGetMapObject;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperty;
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
+		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
+
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -503,6 +505,8 @@ namespace Modwin
 	ModwinEntityHandle MODWIN_ABI_CALL Engine::ApiCreateEntity(
 		void* context, const ModwinEntityCreateInfo* createInfo) noexcept
 	{
+
+		Log::GetCoreLogger()->info("Trying to spawn entity = {} at position X = {}, Y = {}", createInfo->texture_id, createInfo->position.x, createInfo->position.y);
 		if (context == nullptr || createInfo == nullptr ||
 		    createInfo->struct_size < MODWIN_ENTITY_CREATE_INFO_V1_SIZE ||
 		    (createInfo->flags & ~MODWIN_ENTITY_HAS_KINEMATIC_BODY) != 0U ||
@@ -717,6 +721,22 @@ namespace Modwin
 		out_object->position.x = object.position.X;
 		out_object->position.y = object.position.Y;
 		out_object->type = object.type.data();
+
+		return MODWIN_RESULT_OK;
+	}
+
+	ModwinResult Engine::ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
+	char* out_value, uint32_t out_capacity)
+	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		auto object = engine->m_ActiveDocument->map.GetMapObjects().at(index);
+		out_value = object.properties[key].data();
+		out_capacity = object.properties[key].size();
+
 		return MODWIN_RESULT_OK;
 	}
 

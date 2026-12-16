@@ -58,6 +58,9 @@ namespace Modwin
 
 			[[nodiscard]] bool ValidateGameApi(const ModwinGameApi& gameApi) const;
 
+			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key, char* out_value,
+				uint32_t out_capacity);
+
 			void BuildEngineApi() noexcept;
 
 			bool HandleGameResult(ModwinResult result, const char* operation);
