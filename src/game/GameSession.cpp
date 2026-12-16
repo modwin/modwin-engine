@@ -289,4 +289,8 @@ namespace Modwin
 		}
 		return MODWIN_RESULT_OK;
 	}
+
+	ModwinResult GameSession::SaveEntityStates()
+	{
+	}
 }

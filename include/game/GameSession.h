@@ -41,8 +41,10 @@ namespace Modwin
 			ModwinResult FixedUpdate(float deltaSeconds) noexcept;
 
 			ModwinResult Update(float deltaSeconds) noexcept;
-			
+
 			ModwinResult SpawnFromSavedStates();
+
+			ModwinResult SaveEntityStates();
 
 			static ModwinResult MODWIN_ABI_CALL InitializeCallback(
 				void* context, const ModwinEngineApi* engineApi) noexcept;
