@@ -42,6 +42,10 @@ namespace Modwin
 				engine.create_entity(engine.engine_context, &info);
 			}
 
+			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
+			{
+			}
+
 			static std::unique_ptr<PlayerSprite> Create(const ModwinEngineApi& engine, const SavedEntityState& state)
 			{
 				ModwinEntityCreateInfo info{};
@@ -52,7 +56,6 @@ namespace Modwin
 				const auto handle = engine.create_entity(engine.engine_context, &info);
 				if (handle == MODWIN_INVALID_ENTITY_HANDLE)
 					return {};
-
 				return std::make_unique<PlayerSprite>(engine, state);
 			}
 
@@ -64,10 +67,15 @@ namespace Modwin
 				outState.weaponType = WeaponTypeToString(m_Weapon);
 			}
 
-			[[nodiscard]] std::initializer_list<char> WeaponTypeToString(WeaponType weapon) const;
-
-			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
+			[[nodiscard]] std::string_view WeaponTypeToString(WeaponType weapon) const noexcept
 			{
+				switch (weapon)
+				{
+				case WeaponType::Bow: return "Bow";
+				case WeaponType::Spear: return "Spear";
+				case WeaponType::Sword: return "Sword";
+				default: return "None";
+				}
 			}
 
 		private:
