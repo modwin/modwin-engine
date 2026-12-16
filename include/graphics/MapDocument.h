@@ -12,7 +12,9 @@ namespace Modwin
 		MapDocument(std::filesystem::path sourcePath, TileMap map);
 
 		void MarkDirty() noexcept;
+
 		void MarkSaved() noexcept;
+
 		[[nodiscard]] bool IsDirty() const noexcept;
 
 		std::filesystem::path sourcePath;
