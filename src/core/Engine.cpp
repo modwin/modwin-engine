@@ -709,18 +709,27 @@ namespace Modwin
 
 	ModwinResult Engine::ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object)
 	{
-		if (engine_context == nullptr)
+		if (engine_context == nullptr || out_object == nullptr)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
+
 		auto* engine = static_cast<Engine*>(engine_context);
-		auto object = engine->m_ActiveDocument->map.GetMapObjects().at(index);
-		out_object->size.x = object.size.X;
-		out_object->size.y = object.size.Y;
-		out_object->name = object.name.data();
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+
+		if (index >= objects.size())
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+
+		const auto& object = objects[index];
+
+		out_object->name = object.name.c_str();
+		out_object->type = object.type.c_str();
 		out_object->position.x = object.position.X;
 		out_object->position.y = object.position.Y;
-		out_object->type = object.type.data();
+		out_object->size.x = object.size.X;
+		out_object->size.y = object.size.Y;
 
 		return MODWIN_RESULT_OK;
 	}
@@ -728,14 +737,35 @@ namespace Modwin
 	ModwinResult Engine::ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
 	char* out_value, uint32_t out_capacity)
 	{
-		if (engine_context == nullptr)
+		if (!engine_context || !key || !out_value || out_capacity == 0)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
+
 		auto* engine = static_cast<Engine*>(engine_context);
-		auto object = engine->m_ActiveDocument->map.GetMapObjects().at(index);
-		out_value = object.properties[key].data();
-		out_capacity = object.properties[key].size();
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+
+		if (index >= objects.size())
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+
+		const auto& props = objects[index].properties;
+		auto it = props.find(key);
+		if (it == props.end())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		const std::string& val = it->second;
+
+		if (val.size() + 1 > out_capacity)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+
+		std::memcpy(out_value, val.data(), val.size());
+		out_value[val.size()] = '\0';
 
 		return MODWIN_RESULT_OK;
 	}
