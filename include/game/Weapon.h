@@ -50,6 +50,8 @@ namespace Modwin
 			Weapon() = default;
 			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
 
+			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
+
 		private:
 			float m_AttackTimer = 0.0F;
 			WeaponType m_Type = WeaponType::None;
