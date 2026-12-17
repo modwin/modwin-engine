@@ -183,6 +183,8 @@ typedef struct ModwinEngineApi
 	void* engine_context, uint32_t index, ModwinMapObject* out_object);
 	ModwinResult (MODWIN_ABI_CALL *get_map_object_property)(
 	void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
+	ModwinResult (MODWIN_ABI_CALL *set_entity_texture)(
+		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 } ModwinEngineApi;
 
 typedef struct ModwinGameApi
