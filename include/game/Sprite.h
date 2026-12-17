@@ -45,7 +45,7 @@ namespace Modwin
 			SpriteType m_Type;
 			bool m_PendingDestroy = false;
 			ModwinEntityHandle m_Handle = MODWIN_INVALID_ENTITY_HANDLE;
-			uint32_t m_SavedStateIndex;
+			size_t m_SavedStateIndex;
 
 		protected:
 			Sprite(SpriteType type, size_t savedStateIndex = kUnsavedIndex) : m_Type(type),
