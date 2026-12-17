@@ -14,7 +14,7 @@ namespace Modwin
 		const ModwinVec2 COLLISION_SIZE = { 24.0F, 24.0F };
 		const float MAXIMUM_SPEED = 180.0F;
 		const uint32_t FLIP_MODE = MODWIN_FLIP_NONE;
-		const ModwinVec2 SPRITE_SIZE = { 24.0F, 24.0F };
+		const ModwinVec2 SPRITE_SIZE = { 64.0F, 64.0F };
 		const uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
 		uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
 	};
