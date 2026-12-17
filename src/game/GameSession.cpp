@@ -58,65 +58,64 @@ namespace Modwin
 
 	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* mapInfo) noexcept
 	{
-		if (m_Engine == nullptr || mapInfo == nullptr ||
-		    mapInfo->struct_size < MODWIN_MAP_INFO_V1_SIZE ||
-		    mapInfo->width <= 0 || mapInfo->height <= 0 ||
-		    mapInfo->tile_width <= 0 || mapInfo->tile_height <= 0)
+		if (!m_HasSavedWorldState)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
+			m_SavedStates.clear();
+			const uint32_t count = m_Engine->get_map_object_count(m_Engine->engine_context);
+			for (uint32_t i = 0; i < count; ++i)
+			{
+				ModwinMapObject obj{};
+				if (m_Engine->get_map_object(m_Engine->engine_context, i, &obj) != MODWIN_RESULT_OK)
+				{
+					continue;
+				}
+				SavedEntityState state{};
+				state.type = obj.type ? obj.type : "";
+				state.name = obj.name ? obj.name : "";
+				state.position = obj.position;
+				state.size = obj.size;
+				char textureBuffer[256]{};
+
+				if (m_Engine->get_map_object_property(
+						m_Engine->engine_context,
+						i,
+						"texture",
+						textureBuffer,
+						static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
+				{
+					state.textureId = textureBuffer;
+				}
+
+				m_SavedStates.push_back(std::move(state));
+			}
+			m_HasSavedWorldState = true;
 		}
 
-		const ModwinResult exitResult = ExitPlay();
-		if (exitResult != MODWIN_RESULT_OK)
-		{
-			return exitResult;
-		}
-
-		ModwinEntityCreateInfo createInfo{};
-		createInfo.struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCreateInfo));
-		createInfo.flags = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
-		createInfo.position = { 729.0F, 861.0F };
-		createInfo.sprite_size = { 64.0F, 64.0F };
-		createInfo.maximum_speed = 180.0F;
-		createInfo.acceleration = 1200.0F;
-		createInfo.deceleration = 1600.0F;
-		createInfo.flip_mode = MODWIN_FLIP_NONE;
-		createInfo.texture_id = "player";
-		createInfo.collision_offset = { 20.0F, 44.0F };
-		createInfo.collision_size = { 24.0F, 24.0F };
-		m_Player = m_Engine->create_entity(m_Engine->engine_context, &createInfo);
-
-		if (m_Engine->set_camera_target != nullptr)
-		{
-			m_Engine->set_camera_target(m_Engine->engine_context, m_Player);
-			m_Engine->set_camera_zoom(m_Engine->engine_context, 1.0f);
-		}
-		return m_Player != MODWIN_INVALID_ENTITY_HANDLE
-			       ? MODWIN_RESULT_OK
-			       : MODWIN_RESULT_INTERNAL_ERROR;
+		SpawnFromSavedStates();
+		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult GameSession::ExitPlay() noexcept
 	{
-		ModwinResult result = MODWIN_RESULT_OK;
-		if (m_Engine != nullptr && m_Player != MODWIN_INVALID_ENTITY_HANDLE)
+		if (m_Engine != nullptr)
 		{
-			result = m_Engine->destroy_entity(m_Engine->engine_context, m_Player);
-			if (result == MODWIN_RESULT_NOT_FOUND)
+			for (const auto& sprite : m_Sprites)
 			{
-				result = MODWIN_RESULT_OK;
+				const size_t idx = sprite->GetSavedStateIndex();
+				if (idx < m_SavedStates.size())
+				{
+					sprite->SaveState(*m_Engine, m_SavedStates[idx]);
+				}
+
+				if (sprite->GetHandle() != MODWIN_INVALID_ENTITY_HANDLE)
+				{
+					m_Engine->destroy_entity(m_Engine->engine_context, sprite->GetHandle());
+				}
 			}
 		}
+		m_Sprites.clear();
 		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
-		m_PendingInput = {};
-		m_FacingX = 0.0F;
-		m_FacingY = 1.0F;
-		if (m_Engine != nullptr && m_Engine->set_camera_target != nullptr)
-		{
-			m_Engine->set_camera_target(m_Engine->engine_context, MODWIN_INVALID_ENTITY_HANDLE);
-		}
-
-		return result;
+		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult GameSession::CaptureInput(const bool acceptPlayerInput) noexcept
@@ -220,16 +219,16 @@ namespace Modwin
 			{
 				continue;
 			}
-
-			if (state.type == "player_spawn")
+			if (state.type == "player")
 			{
-				auto player = PlayerSprite::Create(*m_Engine, state);
+				auto player = std::make_unique<PlayerSprite>(*m_Engine, state, i);
 				m_Player = player->GetHandle();
 				m_Sprites.push_back(std::move(player));
 			}
 			else if (state.type == "enemy")
 			{
-				m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state));
+				// auto entity = std::make_unique<EnemySprite>(*m_Engine, state, i);
+				// m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state, i));
 			}
 		}
 		return MODWIN_RESULT_OK;
@@ -238,7 +237,7 @@ namespace Modwin
 	ModwinResult GameSession::SaveEntityStates()
 	{
 		ModwinResult result = MODWIN_RESULT_INTERNAL_ERROR;
-		if (m_Engine != nullptr && !m_Sprites.empty())
+		if (!m_Sprites.empty())
 		{
 			for (const auto& sprite: m_Sprites)
 			{
@@ -255,7 +254,23 @@ namespace Modwin
 			}
 			result = MODWIN_RESULT_OK;
 		}
+		m_Sprites.clear();
+		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
 		return result;
+	}
+
+	ModwinResult GameSession::DestroyEntityState()
+	{
+		ModwinResult result = MODWIN_RESULT_OK;
+		if (!m_Sprites.empty())
+		{
+			for (const auto& sprite: m_Sprites)
+			{
+				auto handle = sprite->GetHandle();
+				result = m_Engine->destroy_entity(m_Engine->engine_context, handle);
+			}
+		}
+		return result;;
 	}
 
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
