@@ -20,6 +20,7 @@ extern "C" {
 typedef uint64_t ModwinEntityHandle;
 
 typedef int32_t ModwinResult;
+
 enum
 {
 	MODWIN_RESULT_OK = 0,
@@ -30,6 +31,7 @@ enum
 };
 
 typedef uint32_t ModwinLogLevel;
+
 enum
 {
 	MODWIN_LOG_TRACE = 0,
@@ -41,6 +43,7 @@ enum
 // Stable physical key identifiers. Values follow the USB keyboard usage page,
 // which also makes the current SDL implementation a direct conversion.
 typedef uint32_t ModwinKeyCode;
+
 enum
 {
 	MODWIN_KEY_A = 4,
@@ -51,12 +54,14 @@ enum
 };
 
 typedef uint32_t ModwinEntityFlags;
+
 enum
 {
 	MODWIN_ENTITY_HAS_KINEMATIC_BODY = 1U << 0
 };
 
 typedef uint32_t ModwinFlipMode;
+
 enum
 {
 	MODWIN_FLIP_NONE = 0,
@@ -65,6 +70,7 @@ enum
 };
 
 typedef uint32_t ModwinEntityCommandType;
+
 enum
 {
 	MODWIN_COMMAND_SET_KINEMATIC_INPUT = 1,
@@ -99,7 +105,7 @@ typedef struct ModwinRect
 {
 	ModwinVec2 minimum;
 	ModwinVec2 maximum;
-}ModwinRect;
+} ModwinRect;
 
 // All strings are UTF-8 and borrowed for the duration of the call. The engine
 // copies values it retains. The creating side owns all allocated memory.
@@ -144,46 +150,60 @@ typedef struct ModwinEngineApi
 	uint32_t struct_size;
 	void* engine_context;
 
-	void (MODWIN_ABI_CALL *log)(
+	void (MODWIN_ABI_CALL * log)(
 		void* engine_context, uint32_t level, const char* utf8_message);
-	uint8_t (MODWIN_ABI_CALL *input_key_down)(
-		void* engine_context, uint32_t key_code);
-	uint8_t (MODWIN_ABI_CALL *input_key_pressed)(
-		void* engine_context, uint32_t key_code);
-	uint8_t (MODWIN_ABI_CALL *input_key_released)(
+
+	uint8_t (MODWIN_ABI_CALL * input_key_down)(
 		void* engine_context, uint32_t key_code);
 
-	ModwinResult (MODWIN_ABI_CALL *load_texture)(
+	uint8_t (MODWIN_ABI_CALL * input_key_pressed)(
+		void* engine_context, uint32_t key_code);
+
+	uint8_t (MODWIN_ABI_CALL * input_key_released)(
+		void* engine_context, uint32_t key_code);
+
+	ModwinResult (MODWIN_ABI_CALL * load_texture)(
 		void* engine_context, const char* texture_id, const char* resource_directory);
-	ModwinEntityHandle (MODWIN_ABI_CALL *create_entity)(
+
+	ModwinEntityHandle (MODWIN_ABI_CALL * create_entity)(
 		void* engine_context, const ModwinEntityCreateInfo* create_info);
-	ModwinResult (MODWIN_ABI_CALL *destroy_entity)(
+
+	ModwinResult (MODWIN_ABI_CALL * destroy_entity)(
 		void* engine_context, ModwinEntityHandle entity);
-	ModwinResult (MODWIN_ABI_CALL *get_entity_position)(
+
+	ModwinResult (MODWIN_ABI_CALL * get_entity_position)(
 		void* engine_context, ModwinEntityHandle entity, ModwinVec2* position);
-	ModwinResult (MODWIN_ABI_CALL *submit_entity_commands)(
+
+	ModwinResult (MODWIN_ABI_CALL * submit_entity_commands)(
 		void* engine_context, const ModwinEntityCommand* commands, uint32_t command_count);
-	ModwinResult (MODWIN_ABI_CALL *check_entity_overlap)(
+
+	ModwinResult (MODWIN_ABI_CALL * check_entity_overlap)(
 		void* engine_context, ModwinRect entityA, ModwinRect entityB);
 
-	ModwinResult (MODWIN_ABI_CALL *set_camera_target)(
+	ModwinResult (MODWIN_ABI_CALL * set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
-	ModwinResult (MODWIN_ABI_CALL *set_camera_zoom)(
+
+	ModwinResult (MODWIN_ABI_CALL * set_camera_zoom)(
 		void* engine_context, float targetZoom);
 
-	ModwinResult (MODWIN_ABI_CALL *play_sfx)(
+	ModwinResult (MODWIN_ABI_CALL * play_sfx)(
 		void* engine_context, const char* soundId, float volume);
-	ModwinResult (MODWIN_ABI_CALL *play_music)(
-		void* engine_context, const char* soundId);
-	ModwinResult (MODWIN_ABI_CALL *load_music)(
+
+	ModwinResult (MODWIN_ABI_CALL * play_music)(
 		void* engine_context, const char* soundId);
 
-	uint32_t (MODWIN_ABI_CALL *get_map_object_count)(void* engine_context);
-	ModwinResult (MODWIN_ABI_CALL *get_map_object)(
-	void* engine_context, uint32_t index, ModwinMapObject* out_object);
-	ModwinResult (MODWIN_ABI_CALL *get_map_object_property)(
-	void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
-	ModwinResult (MODWIN_ABI_CALL *set_entity_texture)(
+	ModwinResult (MODWIN_ABI_CALL * load_music)(
+		void* engine_context, const char* soundId);
+
+	uint32_t (MODWIN_ABI_CALL * get_map_object_count)(void* engine_context);
+
+	ModwinResult (MODWIN_ABI_CALL * get_map_object)(
+		void* engine_context, uint32_t index, ModwinMapObject* out_object);
+
+	ModwinResult (MODWIN_ABI_CALL * get_map_object_property)(
+		void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
+
+	ModwinResult (MODWIN_ABI_CALL * set_entity_texture)(
 		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 } ModwinEngineApi;
 
@@ -193,17 +213,23 @@ typedef struct ModwinGameApi
 	uint32_t struct_size;
 	void* game_context;
 
-	ModwinResult (MODWIN_ABI_CALL *initialize)(
+	ModwinResult (MODWIN_ABI_CALL * initialize)(
 		void* game_context, const ModwinEngineApi* engine_api);
-	ModwinResult (MODWIN_ABI_CALL *shutdown)(void* game_context);
-	ModwinResult (MODWIN_ABI_CALL *enter_play)(
+
+	ModwinResult (MODWIN_ABI_CALL * shutdown)(void* game_context);
+
+	ModwinResult (MODWIN_ABI_CALL * enter_play)(
 		void* game_context, const ModwinMapInfo* map_info);
-	ModwinResult (MODWIN_ABI_CALL *exit_play)(void* game_context);
-	ModwinResult (MODWIN_ABI_CALL *capture_input)(
+
+	ModwinResult (MODWIN_ABI_CALL * exit_play)(void* game_context);
+
+	ModwinResult (MODWIN_ABI_CALL * capture_input)(
 		void* game_context, uint8_t accept_player_input);
-	ModwinResult (MODWIN_ABI_CALL *fixed_update)(
+
+	ModwinResult (MODWIN_ABI_CALL * fixed_update)(
 		void* game_context, float delta_seconds);
-	ModwinResult (MODWIN_ABI_CALL *update)(
+
+	ModwinResult (MODWIN_ABI_CALL * update)(
 		void* game_context, float delta_seconds);
 } ModwinGameApi;
 
@@ -227,7 +253,7 @@ typedef struct ModwinGameApi
 
 // Signature for a future native shared-library entry point. Managed runtime
 // adapters can construct the same ModwinGameApi table from managed delegates.
-typedef ModwinResult (MODWIN_ABI_CALL *ModwinGetGameApiFn)(
+typedef ModwinResult (MODWIN_ABI_CALL * ModwinGetGameApiFn)(
 	uint32_t requested_abi_version, ModwinGameApi* game_api);
 
 #ifdef __cplusplus
