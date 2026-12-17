@@ -51,6 +51,7 @@ namespace Modwin
 			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
 
 		private:
+			float m_AttackTimer = 0.0F;
 			WeaponType m_Type = WeaponType::None;
 			ModwinEntityHandle m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
 	};
