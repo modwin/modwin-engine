@@ -57,6 +57,8 @@ namespace Modwin
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
+			void Cancel(const ModwinEngineApi& engine);
+
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
 		private:
