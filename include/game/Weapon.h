@@ -43,6 +43,17 @@ namespace Modwin
 		if (lower == "sword") return WeaponType::Sword;
 		return WeaponType::None;
 	}
+
+	class Weapon
+	{
+		public:
+			Weapon() = default;
+			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
+
+		private:
+			WeaponType m_Type = WeaponType::None;
+			ModwinEntityHandle m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
+	};
 }
 
 #endif //MODWIN_ENGINE_WEAPON_H
