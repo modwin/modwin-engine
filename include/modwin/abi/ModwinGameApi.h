@@ -97,6 +97,12 @@ typedef struct ModwinMapInfo
 	int32_t tile_height;
 } ModwinMapInfo;
 
+typedef struct ModwinRect
+{
+	ModwinVec2 minimum;
+	ModwinVec2 maximum;
+}ModwinRect;
+
 // All strings are UTF-8 and borrowed for the duration of the call. The engine
 // copies values it retains. The creating side owns all allocated memory.
 // COLLISIONSHAPE: Vector0{x,y}, Vector1{x,y}
