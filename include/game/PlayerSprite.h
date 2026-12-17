@@ -22,14 +22,13 @@ namespace Modwin
 	class PlayerSprite : public Sprite
 	{
 		public:
-			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state) : Sprite(SpriteType::Player),
+			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player),
 				m_SpawnPoint(state.position.x, state.position.y)
 			{
 				constexpr PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
 				info.position = state.position;
-				info.texture_id = state.textureId.data();
-
+				info.texture_id = state.textureId.c_str();
 				info.struct_size = specs.STRUCT_SIZE;
 				info.acceleration = specs.ACCELERATION;
 				info.deceleration = specs.DECELERATION;
@@ -40,23 +39,14 @@ namespace Modwin
 				info.sprite_size = specs.SPRITE_SIZE;
 				info.flip_mode = specs.FLIP_MODE;
 				engine.create_entity(engine.engine_context, &info);
+
+				const auto handle = engine.create_entity(engine.engine_context, &info);
+				engine.set_camera_target(engine.engine_context, handle);
+				SetHandle(handle);
 			}
 
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
 			{
-			}
-
-			static std::unique_ptr<PlayerSprite> Create(const ModwinEngineApi& engine, const SavedEntityState& state)
-			{
-				ModwinEntityCreateInfo info{};
-				info.struct_size = sizeof(info);
-				info.position = state.position;
-				info.texture_id = state.textureId.c_str();
-
-				const auto handle = engine.create_entity(engine.engine_context, &info);
-				if (handle == MODWIN_INVALID_ENTITY_HANDLE)
-					return {};
-				return std::make_unique<PlayerSprite>(engine, state);
 			}
 
 			void EquipWeapon(const WeaponType weapon) { m_Weapon = weapon; }
