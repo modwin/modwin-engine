@@ -6,7 +6,6 @@ namespace Modwin
 	enum class WeaponType
 	{
 		Spear, Sword, Bow, None
-
 	};
 
 	struct WeaponSpec
@@ -16,8 +15,8 @@ namespace Modwin
 		const char* sfxId = "";
 		int frameCount = 1;
 		int frameDurationMs = 80;
-		ModwinVec2 spriteSize{64.0F, 64.0F};
-		ModwinVec2 visualOffset{0.0F, 0.0F};
+		ModwinVec2 spriteSize{ 64.0F, 64.0F };
+		ModwinVec2 visualOffset{ 0.0F, 0.0F };
 		float reach = 0.0F;
 		float hitWidth = 28.0F;
 		bool isRanged = false;
@@ -37,7 +36,7 @@ namespace Modwin
 	[[nodiscard]] static WeaponType StringToWeaponType(std::string_view str) noexcept
 	{
 		std::string lower(str);
-		if (lower == "bow")   return WeaponType::Bow;
+		if (lower == "bow") return WeaponType::Bow;
 		if (lower == "spear") return WeaponType::Spear;
 		if (lower == "sword") return WeaponType::Sword;
 		return WeaponType::None;
@@ -47,14 +46,18 @@ namespace Modwin
 	{
 		public:
 			Weapon() = default;
-			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
+
+			explicit Weapon(WeaponType type) noexcept : m_Type(type)
+			{
+			}
+
+			void Equip(WeaponType type, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
-
 
 		private:
 			float m_AttackTimer = 0.0F;
