@@ -1,7 +1,7 @@
 #ifndef MODWIN_ENGINE_ENTITYSPRITE_H
 #define MODWIN_ENGINE_ENTITYSPRITE_H
 #include "Sprite.h"
-#include "CollectibleSprite.h"
+#include "Weapon.h"
 #include "physics/Vector2D.h"
 
 namespace Modwin
@@ -54,17 +54,6 @@ namespace Modwin
 			{
 				Sprite::SaveState(engine, outState);
 				outState.weaponType = WeaponTypeToString(m_Weapon);
-			}
-
-			[[nodiscard]] std::string_view WeaponTypeToString(WeaponType weapon) const noexcept
-			{
-				switch (weapon)
-				{
-				case WeaponType::Bow: return "Bow";
-				case WeaponType::Spear: return "Spear";
-				case WeaponType::Sword: return "Sword";
-				default: return "None";
-				}
 			}
 
 		private:
