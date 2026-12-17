@@ -290,14 +290,13 @@ namespace Modwin
 	void MapParser::ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap)
 	{
 		MapObject obj;
-		int id = 0;
 		obj.name = objElement->Attribute("name") ? objElement->Attribute("name") : "";
 		obj.type = objElement->Attribute("type") ? objElement->Attribute("type") : "";
 		objElement->QueryFloatAttribute("x", &obj.position.X);
 		objElement->QueryFloatAttribute("y", &obj.position.Y);
 		objElement->QueryFloatAttribute("width", &obj.size.X);
 		objElement->QueryFloatAttribute("height", &obj.size.Y);
-		id = objElement->IntAttribute("id") ? objElement->QueryIntAttribute("id", &obj.id) : 0;
+		objElement->IntAttribute("id") ? objElement->QueryIntAttribute("id", &obj.id) : 0;
 
 		if (const auto* props = objElement->FirstChildElement("properties"))
 		{
