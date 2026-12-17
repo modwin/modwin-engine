@@ -1,6 +1,5 @@
 #ifndef MODWIN_ENGINE_WEAPON_H
 #define MODWIN_ENGINE_WEAPON_H
-#include "physics/Vector2D.h"
 
 namespace Modwin
 {
@@ -51,6 +50,7 @@ namespace Modwin
 			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
+			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
 		private:
 			float m_AttackTimer = 0.0F;
