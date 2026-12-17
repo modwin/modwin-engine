@@ -53,6 +53,9 @@ namespace Modwin
 
 			void Equip(WeaponType type, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
+			bool TryAttack(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle,
+					ModwinVec2 playerPos, uint32_t facingRow);
+
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
