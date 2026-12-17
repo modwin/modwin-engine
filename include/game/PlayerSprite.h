@@ -23,7 +23,7 @@ namespace Modwin
 	{
 		public:
 			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player, index),
-				m_SpawnPoint(state.position.x, state.position.y)
+				m_SpawnPoint(state.position.x, state.position.y), m_Weapon(StringToWeaponType(state.weaponType))
 			{
 				constexpr PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
