@@ -649,7 +649,7 @@ namespace Modwin
 	ModwinResult MODWIN_ABI_CALL Engine::ApiSetCameraTarget(
 		void* context, const ModwinEntityHandle entity) noexcept
 	{
-		if (context == nullptr)
+		if (context == nullptr || entity == MODWIN_INVALID_ENTITY_HANDLE)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
