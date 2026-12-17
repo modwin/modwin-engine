@@ -164,6 +164,16 @@ namespace Modwin
 		return true;
 	}
 
+	void RuntimeWorld::SetTexture(ModwinEntityHandle handle, const char* textureId)
+	{
+		EntitySlot* slot = Resolve(handle);
+		if (slot == nullptr)
+		{
+			return;
+		}
+		slot->textureId = textureId;
+	}
+
 	void RuntimeWorld::FixedUpdate(const float deltaSeconds, CollisionWorld& collisionWorld) noexcept
 	{
 		for (EntitySlot& slot : m_Slots)
