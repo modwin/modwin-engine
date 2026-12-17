@@ -22,7 +22,7 @@ namespace Modwin
 	class PlayerSprite : public Sprite
 	{
 		public:
-			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player),
+			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player, index),
 				m_SpawnPoint(state.position.x, state.position.y)
 			{
 				constexpr PlayerSpecs specs;
@@ -57,7 +57,7 @@ namespace Modwin
 			}
 
 		private:
-			WeaponType m_Weapon = WeaponType::None;
+			WeaponType m_Weapon = WeaponType::Spear;
 			Vector2D m_SpawnPoint;
 	};
 }
