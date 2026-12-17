@@ -17,11 +17,9 @@ namespace Modwin
 	class Sprite
 	{
 		public:
-			Sprite() = default;
-
 			virtual ~Sprite() = default;
 
-			Sprite(const Sprite&) = delete;;
+			Sprite(const Sprite&) = delete;
 
 			Sprite& operator=(const Sprite&) = delete;
 
@@ -53,7 +51,8 @@ namespace Modwin
 			Sprite(SpriteType type, size_t savedStateIndex = kUnsavedIndex) : m_Type(type),
 			                                                                  m_SavedStateIndex(savedStateIndex)
 			{
-			};
+			}
+
 			void MarkDestroy() { m_PendingDestroy = true; }
 			void SetHandle(const ModwinEntityHandle handle) { m_Handle = handle; }
 	};
