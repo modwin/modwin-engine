@@ -12,11 +12,20 @@ namespace Modwin
 	{
 		switch (weapon)
 		{
-		case WeaponType::Bow: return "Bow";
-		case WeaponType::Spear: return "Spear";
-		case WeaponType::Sword: return "Sword";
+		case WeaponType::Bow: return "bow";
+		case WeaponType::Spear: return "spear";
+		case WeaponType::Sword: return "sword";
 		default: return "None";
 		}
+	}
+
+	[[nodiscard]] static WeaponType StringToWeaponType(std::string_view str) noexcept
+	{
+		std::string lower(str);
+		if (lower == "bow")   return WeaponType::Bow;
+		if (lower == "spear") return WeaponType::Spear;
+		if (lower == "sword") return WeaponType::Sword;
+		return WeaponType::None;
 	}
 }
 
