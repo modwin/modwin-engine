@@ -244,11 +244,11 @@
 </data>
  </layer>
  <objectgroup id="8" name="objects">
-  <object id="4" x="626" y="1320">
+  <object id="1" name="player_spawn" type="player" x="626" y="1320">
    <properties>
-    <property name="name" value="player_spawn"/>
+    <property name="sfx" value="resources/audio/effects/player/walk_1.wav"/>
+    <property name="texture" value="player"/>
    </properties>
-   <point/>
   </object>
   <object id="8" name="door_1" type="house_door" x="224.333" y="253.667" width="32" height="32">
    <properties>
