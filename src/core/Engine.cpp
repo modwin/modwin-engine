@@ -67,7 +67,7 @@ namespace Modwin
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
 		m_AudioManager.Init();
-		for (const auto& file: std::filesystem::directory_iterator(m_ProjectContext.soundEffectsPath))
+		for (const auto& file: std::filesystem::recursive_directory_iterator(m_ProjectContext.soundEffectsPath))
 		{
 			if (file.is_regular_file())
 			{
