@@ -74,12 +74,19 @@ namespace Modwin
 				state.name = obj.name ? obj.name : "";
 				state.position = obj.position;
 				state.size = obj.size;
+				char weaponBuffer[256]{};
 				char textureBuffer[256]{};
 
 				if (m_Engine->get_map_object_property(
 						m_Engine->engine_context,
 						i,
 						"texture",
+						textureBuffer,
+						static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK ||
+						m_Engine->get_map_object_property(
+						m_Engine->engine_context,
+						i,
+						"weapon",
 						textureBuffer,
 						static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
 				{
@@ -233,46 +240,7 @@ namespace Modwin
 		}
 		return MODWIN_RESULT_OK;
 	}
-
-	ModwinResult GameSession::SaveEntityStates()
-	{
-		ModwinResult result = MODWIN_RESULT_INTERNAL_ERROR;
-		if (!m_Sprites.empty())
-		{
-			for (const auto& sprite: m_Sprites)
-			{
-				const size_t idx = sprite->GetSavedStateIndex();
-				if (idx < m_SavedStates.size())
-				{
-					sprite->SaveState(*m_Engine, m_SavedStates[idx]);
-				}
-
-				if (sprite->GetHandle() != MODWIN_INVALID_ENTITY_HANDLE)
-				{
-					m_Engine->destroy_entity(m_Engine->engine_context, sprite->GetHandle());
-				}
-			}
-			result = MODWIN_RESULT_OK;
-		}
-		m_Sprites.clear();
-		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
-		return result;
-	}
-
-	ModwinResult GameSession::DestroyEntityState()
-	{
-		ModwinResult result = MODWIN_RESULT_OK;
-		if (!m_Sprites.empty())
-		{
-			for (const auto& sprite: m_Sprites)
-			{
-				auto handle = sprite->GetHandle();
-				result = m_Engine->destroy_entity(m_Engine->engine_context, handle);
-			}
-		}
-		return result;;
-	}
-
+	
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
 		void* context, const ModwinEngineApi* engineApi) noexcept
 	{
