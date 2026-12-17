@@ -38,7 +38,6 @@ namespace Modwin
 				info.flags = specs.ENTITY_FLAG;
 				info.sprite_size = specs.SPRITE_SIZE;
 				info.flip_mode = specs.FLIP_MODE;
-				engine.create_entity(engine.engine_context, &info);
 
 				const auto handle = engine.create_entity(engine.engine_context, &info);
 				engine.set_camera_target(engine.engine_context, handle);
