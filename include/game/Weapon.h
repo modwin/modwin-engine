@@ -50,7 +50,11 @@ namespace Modwin
 			explicit Weapon(WeaponType type) noexcept : m_Type(type) {}
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
+
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
+
+			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
+
 
 		private:
 			float m_AttackTimer = 0.0F;
