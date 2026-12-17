@@ -76,7 +76,7 @@ namespace Modwin
 			return false;
 		}
 
-		const std::uint32_t index = static_cast<std::uint32_t>((handle & UINT64_C(0xFFFFFFFF)) - 1U);
+		const auto index = static_cast<std::uint32_t>((handle & UINT64_C(0xFFFFFFFF)) - 1U);
 		slot->alive = false;
 		slot->textureId.clear();
 		slot->kinematicBody.reset();
