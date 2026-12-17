@@ -4,8 +4,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include "physics/CollisionWorld.h"
-
 #if defined(_WIN32)
 #define MODWIN_ABI_CALL __cdecl
 #else
@@ -166,7 +164,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL *submit_entity_commands)(
 		void* engine_context, const ModwinEntityCommand* commands, uint32_t command_count);
 	ModwinResult (MODWIN_ABI_CALL *check_entity_overlap)(
-		void* engine_context, Modwin::Aabb entityA, Modwin::Aabb entityB);
+		void* engine_context, ModwinRect entityA, ModwinRect entityB);
 
 	ModwinResult (MODWIN_ABI_CALL *set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
