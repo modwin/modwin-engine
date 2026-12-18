@@ -38,15 +38,8 @@ namespace Modwin
 		{
 			return MODWIN_RESULT_INCOMPATIBLE_ABI;
 		}
-
 		m_Engine = engineApi;
-		const ModwinResult textureResult = m_Engine->load_texture(
-			m_Engine->engine_context, "player", "sprites");
-		if (textureResult != MODWIN_RESULT_OK)
-		{
-			m_Engine = nullptr;
-		}
-		return textureResult;
+		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult GameSession::Shutdown() noexcept
