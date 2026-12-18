@@ -35,7 +35,7 @@ namespace Modwin
 		{
 		case WeaponType::Bow: return "bow";
 		case WeaponType::Spear: return "spear";
-		case WeaponType::Sword: return "sword";
+		case WeaponType::Sword: return "longsword";
 		default: return "none";
 		}
 	}
@@ -44,7 +44,7 @@ namespace Modwin
 	{
 		if (str == "bow") return WeaponType::Bow;
 		if (str == "spear") return WeaponType::Spear;
-		if (str == "sword") return WeaponType::Sword;
+		if (str == "longsword") return WeaponType::Sword;
 		return WeaponType::None;
 	}
 
