@@ -67,17 +67,12 @@ namespace Modwin
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
 		m_AudioManager.Init();
-		for (const auto& file: std::filesystem::recursive_directory_iterator(m_ProjectContext.soundEffectsPath))
+
+		if (!LoadSfx())
 		{
-			if (file.is_regular_file())
-			{
-				std::string soundId = file.path().stem().string();
-				std::string fullPath = file.path().string();
-				m_AudioManager.LoadSfx(soundId, fullPath);
-				Log::GetCoreLogger()->info("Successfully loaded sound file: {} at path: ", soundId,
-					file.path().string());
-			}
+			Log::GetCoreLogger()->error("Error sound effects.");
 		}
+
 		if (!LoadTextures())
 		{
 			Log::GetCoreLogger()->error("Error loading textures at path '{}'", m_ProjectContext.spritePath.string());
@@ -191,6 +186,28 @@ namespace Modwin
 			return true;
 		}
 		return false;
+	}
+
+	bool Engine::LoadSfx()
+	{
+		std::filesystem::path sfxPath = m_ProjectContext.soundEffectsPath;
+		if (std::filesystem::exists(sfxPath))
+		{
+			for (const auto& file: std::filesystem::recursive_directory_iterator(sfxPath))
+			{
+				if (file.is_regular_file())
+				{
+					std::string soundId = file.path().stem().string();
+					std::string fullPath = file.path().string();
+					if (!m_AudioManager.LoadSfx(soundId, fullPath))
+					{
+						Log::GetCoreLogger()->error("Error loading sound file: {} at path: ", soundId,
+							file.path().string());
+					}
+				}
+			}
+		}
+		return true;
 	}
 
 	bool Engine::ProcessEvents()
