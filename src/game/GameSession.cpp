@@ -65,7 +65,8 @@ namespace Modwin
 			for (uint32_t i = 0; i < count; ++i)
 			{
 				ModwinMapObject obj{};
-				if (m_Engine->get_map_object(m_Engine->engine_context, i, &obj) != MODWIN_RESULT_OK)
+				if (m_Engine->get_map_object == nullptr || m_Engine->get_map_object(m_Engine->engine_context, i, &obj)
+				    != MODWIN_RESULT_OK)
 				{
 					continue;
 				}
@@ -78,17 +79,17 @@ namespace Modwin
 				char textureBuffer[256]{};
 
 				if (m_Engine->get_map_object_property(
-						m_Engine->engine_context,
-						i,
-						"texture",
-						textureBuffer,
-						static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK ||
-						m_Engine->get_map_object_property(
-						m_Engine->engine_context,
-						i,
-						"weapon",
-						textureBuffer,
-						static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
+					    m_Engine->engine_context,
+					    i,
+					    "texture",
+					    textureBuffer,
+					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK ||
+				    m_Engine->get_map_object_property(
+					    m_Engine->engine_context,
+					    i,
+					    "weapon",
+					    textureBuffer,
+					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
 				{
 					state.textureId = textureBuffer;
 				}
@@ -106,7 +107,7 @@ namespace Modwin
 	{
 		if (m_Engine != nullptr)
 		{
-			for (const auto& sprite : m_Sprites)
+			for (const auto& sprite: m_Sprites)
 			{
 				const size_t idx = sprite->GetSavedStateIndex();
 				if (idx < m_SavedStates.size())
@@ -240,7 +241,7 @@ namespace Modwin
 		}
 		return MODWIN_RESULT_OK;
 	}
-	
+
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
 		void* context, const ModwinEngineApi* engineApi) noexcept
 	{
