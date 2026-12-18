@@ -85,4 +85,14 @@ namespace Modwin
 
 		return true;
 	}
+
+	void Weapon::Cancel(const ModwinEngineApi& engine, ModwinEntityHandle handle)
+	{
+		engine.destroy_entity(engine.engine_context, m_OverlayHandle);
+		if (handle != MODWIN_INVALID_ENTITY_HANDLE)
+		{
+			engine.set_entity_texture(engine.engine_context, handle,"player");
+		}
+	}
+	
 }
