@@ -24,6 +24,18 @@ namespace Modwin
 
 	inline const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept
 	{
+		static constexpr WeaponSpec kNone{};
+		static constexpr WeaponSpec kSword{"longsword", "player_slash", "sword_attack", 6, 70, {192.0F, 192.0F}, {-64.0F, -64.0F}, 52.0F, 40.0F, false};
+		static constexpr WeaponSpec kSpear{"spear", "player_thrust", "sword_attack", 8, 65, {64.0F, 64.0F}, {0.0F, 0.0F}, 64.0F, 24.0F, false};
+		static constexpr WeaponSpec kBow{"bow", "player_bow", "sword_attack", 13, 55, {64.0F, 64.0F}, {0.0F, 0.0F}, 0.0F, 0.0F, true};
+
+		switch (type)
+		{
+		case WeaponType::Sword: return kSword;
+		case WeaponType::Spear: return kSpear;
+		case WeaponType::Bow:   return kBow;
+		default:                return kNone;
+		}
 	}
 
 	[[nodiscard]] static std::string_view WeaponTypeToString(WeaponType weapon) noexcept
@@ -58,7 +70,7 @@ namespace Modwin
 			void Equip(WeaponType type, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
 			bool TryAttack(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle,
-				ModwinVec2 playerPos, uint32_t facingRow);
+					ModwinVec2 playerPos, uint32_t facingRow);
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
