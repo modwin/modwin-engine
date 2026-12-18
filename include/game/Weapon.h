@@ -27,28 +27,7 @@ namespace Modwin
 		bool isRanged = false;
 	};
 
-	inline const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept
-	{
-		static constexpr WeaponSpec kNone{};
-		static constexpr WeaponSpec kSword{
-			"longsword", "player_slash", "sword_attack", 6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
-			false
-		};
-		static constexpr WeaponSpec kSpear{
-			"spear", "player_thrust", "sword_attack", 8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
-		};
-		static constexpr WeaponSpec kBow{
-			"bow", "player_bow", "sword_attack", 13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
-		};
-
-		switch (type)
-		{
-		case WeaponType::Sword: return kSword;
-		case WeaponType::Spear: return kSpear;
-		case WeaponType::Bow: return kBow;
-		default: return kNone;
-		}
-	}
+	const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept;
 
 	[[nodiscard]] inline std::string_view WeaponTypeToString(WeaponType weapon) noexcept
 	{
