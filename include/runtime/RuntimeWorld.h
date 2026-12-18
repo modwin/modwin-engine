@@ -40,7 +40,7 @@ namespace Modwin
 
 			[[nodiscard]] bool SetCollisionShape(ModwinEntityHandle handle, const CollisionShape& shape) noexcept;
 
-			void SetTexture(ModwinEntityHandle handle, const char* textureId);
+			bool SetTexture(ModwinEntityHandle handle, const char* textureId);
 
 			void FixedUpdate(float deltaSeconds, CollisionWorld& collisionWorld) noexcept;
 
