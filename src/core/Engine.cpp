@@ -78,7 +78,10 @@ namespace Modwin
 					file.path().string());
 			}
 		}
-		LoadTextures();
+		if (!LoadTextures())
+		{
+			Log::GetCoreLogger()->error("Error loading textures at path '{}'", m_ProjectContext.spritePath.string());
+		}
 
 		SDL_SetRenderVSync(m_Renderer, 1);
 
