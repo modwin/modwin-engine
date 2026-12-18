@@ -1,7 +1,6 @@
 #ifndef MODWIN_ENGINE_TILELAYER_H
 #define MODWIN_ENGINE_TILELAYER_H
 
-#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <vector>
@@ -33,36 +32,41 @@ namespace Modwin
 
 	class TileLayer
 	{
-	public:
-		TileLayer(std::string name, int width, int height, int tileWidth, bool shouldRender, std::vector<TileGid> tiles);
+		public:
+			TileLayer(std::string name, int width, int height, int tileWidth, bool shouldRender,
+				std::vector<TileGid> tiles);
 
-		[[nodiscard]] bool IsInBounds(int column, int row) const noexcept;
-		[[nodiscard]] TileGid GetTile(int column, int row) const;
-		[[nodiscard]] bool SetTile(int column, int row, TileGid tileGid) noexcept;
-		[[nodiscard]] bool ContainsTile(int row, TileGid tileId) const noexcept;
+			[[nodiscard]] bool IsInBounds(int column, int row) const noexcept;
 
-		[[nodiscard]] inline int GetWidth() const noexcept { return m_Width; }
-		[[nodiscard]] inline int GetHeight() const noexcept { return m_Height; }
-		[[nodiscard]] inline int GetTileWidth() const noexcept {return m_TileWidth;};
-		[[nodiscard]] inline const std::string& GetName() const noexcept {return m_Name;};
-		[[nodiscard]] inline const std::vector<TileGid>& GetTiles() const noexcept {return m_Tiles;};
-		[[nodiscard]] inline bool ShouldRender() const noexcept {return m_ShouldRender;};
-		[[nodiscard]] inline bool IsCollisionLayer() const noexcept {return !m_ShouldRender;};
-		[[nodiscard]] inline bool IsObjectLayer() const noexcept {return !m_ShouldRender && m_Name == "objects";}
+			[[nodiscard]] TileGid GetTile(int column, int row) const;
 
-		void Update();
-		void Render(const TilesetVec& tilesets, float cameraX = 0.0F, float cameraY = 0.0F) const;
+			[[nodiscard]] bool SetTile(int column, int row, TileGid tileGid) noexcept;
 
-	private:
-		[[nodiscard]] std::size_t GetIndex(int column, int row) const noexcept;
+			[[nodiscard]] bool ContainsTile(int row, TileGid tileId) const noexcept;
 
-		std::string m_Name;
-		int m_TileWidth = 0;
-		int m_TileHeight = 0;
-		int m_Width = 0;
-		int m_Height = 0;
-		bool m_ShouldRender = false;
-		std::vector<TileGid> m_Tiles;
+			[[nodiscard]] int GetWidth() const noexcept { return m_Width; }
+			[[nodiscard]] int GetHeight() const noexcept { return m_Height; }
+			[[nodiscard]] int GetTileWidth() const noexcept { return m_TileWidth; };
+			[[nodiscard]] const std::string& GetName() const noexcept { return m_Name; };
+			[[nodiscard]] const std::vector<TileGid>& GetTiles() const noexcept { return m_Tiles; };
+			[[nodiscard]] bool ShouldRender() const noexcept { return m_ShouldRender; };
+			[[nodiscard]] bool IsCollisionLayer() const noexcept { return !m_ShouldRender; };
+			[[nodiscard]] bool IsObjectLayer() const noexcept { return !m_ShouldRender && m_Name == "objects"; }
+
+			void Update();
+
+			void Render(const TilesetVec& tilesets, float cameraX = 0.0F, float cameraY = 0.0F) const;
+
+		private:
+			[[nodiscard]] std::size_t GetIndex(int column, int row) const noexcept;
+
+			std::string m_Name;
+			int m_TileWidth = 0;
+			int m_TileHeight = 0;
+			int m_Width = 0;
+			int m_Height = 0;
+			bool m_ShouldRender = false;
+			std::vector<TileGid> m_Tiles;
 	};
 }
 
