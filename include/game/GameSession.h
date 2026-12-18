@@ -6,6 +6,8 @@
 #include "game/InputBindings.h"
 #include "modwin/abi/ModwinGameApi.h"
 #include <vector>
+
+#include "PlayerSprite.h"
 #include "game/SavedEntityState.h"
 
 #include "Sprite.h"
@@ -20,7 +22,6 @@ namespace Modwin
 			[[nodiscard]] ModwinGameApi CreateApi() noexcept;
 
 		private:
-
 			struct PlayerInput
 			{
 				float movementX = 0.0F;
@@ -65,6 +66,7 @@ namespace Modwin
 
 			const ModwinEngineApi* m_Engine = nullptr;
 			InputBindings m_Bindings;
+			PlayerSprite* m_PlayerSprite = nullptr;
 			ModwinEntityHandle m_Player = MODWIN_INVALID_ENTITY_HANDLE;
 			PlayerInput m_PendingInput{};
 			float m_FacingX = 0.0F;
