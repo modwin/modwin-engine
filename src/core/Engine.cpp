@@ -777,6 +777,7 @@ namespace Modwin
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 		auto* engine = static_cast<Engine*>(engine_context);
+		return engine->m_RuntimeWorld.SetTexture(entity, texture_id) ? MODWIN_RESULT_OK : MODWIN_RESULT_INTERNAL_ERROR;
 	}
 
 	void Engine::HandlePlayModeTransition()
