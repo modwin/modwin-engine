@@ -107,6 +107,10 @@ namespace Modwin
 	{
 		if (m_Engine != nullptr)
 		{
+			if (m_PlayerSprite != nullptr)
+			{
+				m_PlayerSprite->CancelAttack(*m_Engine);
+			}
 			for (const auto& sprite: m_Sprites)
 			{
 				const size_t idx = sprite->GetSavedStateIndex();
