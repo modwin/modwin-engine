@@ -50,7 +50,7 @@ namespace Modwin
 		case WeaponType::Bow: return "bow";
 		case WeaponType::Spear: return "spear";
 		case WeaponType::Sword: return "sword";
-		default: return "None";
+		default: return "none";
 		}
 	}
 
