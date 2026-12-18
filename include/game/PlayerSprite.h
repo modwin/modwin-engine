@@ -23,7 +23,7 @@ namespace Modwin
 	{
 		public:
 			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player, index),
-				m_SpawnPoint(state.position.x, state.position.y), m_Weapon(StringToWeaponType(state.weaponType))
+				m_Weapon(StringToWeaponType(state.weaponType)), m_SpawnPoint(state.position.x, state.position.y)
 			{
 				constexpr PlayerSpecs specs;
 				ModwinEntityCreateInfo info;
@@ -44,7 +44,7 @@ namespace Modwin
 				SetHandle(handle);
 			}
 
-			void SetInput(float movementY, float movementX, bool attackPressed);
+			void SetInput(float movementX, float movementY, bool attackPressed);
 
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
 			{
@@ -61,7 +61,6 @@ namespace Modwin
 		private:
 			WeaponType m_Weapon = WeaponType::None;
 			Vector2D m_SpawnPoint;
-			ModwinEntityHandle m_WeaponOverlay = MODWIN_INVALID_ENTITY_HANDLE;
 	};
 }
 #endif //MODWIN_ENGINE_ENTITYSPRITE_H
