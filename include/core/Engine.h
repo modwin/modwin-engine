@@ -39,6 +39,8 @@ namespace Modwin
 
 			void Run();
 
+			bool LoadTextures();
+
 			void Quit();
 
 			[[nodiscard]] bool IsRunning() const noexcept;
@@ -58,8 +60,12 @@ namespace Modwin
 
 			[[nodiscard]] bool ValidateGameApi(const ModwinGameApi& gameApi) const;
 
-			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key, char* out_value,
+			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
+				char* out_value,
 				uint32_t out_capacity);
+
+			static ModwinResult ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
+				const char* texture_id);
 
 			void BuildEngineApi() noexcept;
 
@@ -107,13 +113,15 @@ namespace Modwin
 				void* context,
 				const ModwinEntityCommand* commands,
 				uint32_t commandCount) noexcept;
+
 			static ModwinResult MODWIN_ABI_CALL ApiPlayMusic(void* engine_context, const char* sound_id);
 
 			static ModwinResult ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
 
 			static uint32_t ApiGetMapObjectCount(void* engine_context);
 
-			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
+			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+				char* out_value,
 				uint32_t out_capacity);
 
 			static ModwinResult ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
