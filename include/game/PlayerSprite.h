@@ -44,6 +44,8 @@ namespace Modwin
 				SetHandle(handle);
 			}
 
+			void SetInput(float movementY, float movementX, bool attackPressed);
+
 			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
 			{
 			}
