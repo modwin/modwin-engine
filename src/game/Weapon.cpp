@@ -13,19 +13,76 @@ namespace Modwin
 		m_Type = type;
 	}
 
-	bool Weapon::TryAttack(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle, ModwinVec2 playerPos,
+	bool Weapon::TryAttack(
+		const ModwinEngineApi& engine,
+		ModwinEntityHandle playerHandle,
+		ModwinVec2 playerPos,
 		uint32_t facingRow)
 	{
-		if (m_Type == WeaponType::None || IsAttacking()) return false;
-		const auto spec = GetWeaponSpec(m_Type);
-		engine.set_entity_texture(engine.engine_context, playerHandle, spec.playerTexture);
+		if (engine.set_entity_texture == nullptr || m_Type == WeaponType::None || IsAttacking() || playerHandle == MODWIN_INVALID_ENTITY_HANDLE)
+		{
+			return false;
+		}
+
+		const auto& spec = GetWeaponSpec(m_Type);
+
+		if (engine.set_entity_texture(engine.engine_context, playerHandle, spec.playerTexture) != MODWIN_RESULT_OK)
+		{
+			return false;
+		}
+
 		ModwinEntityCreateInfo createInfo{};
-		createInfo.position = {playerPos.x + spec.visualOffset.x, playerPos.y + spec.visualOffset.y};
-		createInfo.sprite_size = spec.spriteSize;
-		createInfo.texture_id = spec.weaponTexture;
+		createInfo.struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCreateInfo));
 		createInfo.flags = 0U;
-		engine.create_entity(engine.engine_context, &createInfo);
+		createInfo.position = {
+			playerPos.x + spec.visualOffset.x,
+			playerPos.y + spec.visualOffset.y
+		};
+		createInfo.sprite_size = spec.spriteSize;
+		createInfo.flip_mode = MODWIN_FLIP_NONE;
+		createInfo.texture_id = spec.weaponTexture;
+
+		const ModwinEntityHandle weaponHandle =
+				engine.create_entity(engine.engine_context, &createInfo);
+		if (weaponHandle == MODWIN_INVALID_ENTITY_HANDLE)
+		{
+			return false;
+		}
+		m_OverlayHandle = weaponHandle;
+
+		ModwinEntityCommand commands[2]{};
+
+		commands[0].struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCommand));
+		commands[0].type = MODWIN_COMMAND_SET_ANIMATION;
+		commands[0].entity = playerHandle;
+		commands[0].data0 = facingRow;
+		commands[0].data1 = spec.frameCount;
+		commands[0].data2 = spec.frameDurationMs;
+
+		commands[1].struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCommand));
+		commands[1].type = MODWIN_COMMAND_SET_ANIMATION;
+		commands[1].entity = weaponHandle;
+		commands[1].data0 = facingRow;
+		commands[1].data1 = spec.frameCount;
+		commands[1].data2 = spec.frameDurationMs;
+
+		const ModwinResult result = engine.submit_entity_commands(
+			engine.engine_context, commands, 2U);
+
+		m_AttackTimer = static_cast<float>(spec.frameCount * spec.frameDurationMs) / 1000.0F;
+		if (engine.play_sfx != nullptr && spec.sfxId != nullptr && spec.sfxId[0] != '\0')
+		{
+			engine.play_sfx(engine.engine_context, spec.sfxId, 0.8F);
+		}
+
+		if (result != MODWIN_RESULT_OK)
+		{
+			engine.destroy_entity(engine.engine_context, weaponHandle);
+			m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
+			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
+			return false;
+		}
+
 		return true;
 	}
 }
-
