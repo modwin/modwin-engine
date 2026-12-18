@@ -4,7 +4,6 @@
 #include "modwin/abi/ModwinGameApi.h"
 
 #include <array>
-#include <cstddef>
 
 namespace Modwin
 {

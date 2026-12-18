@@ -59,7 +59,7 @@ namespace Modwin
 			}
 
 		private:
-			WeaponType m_Weapon = WeaponType::Spear;
+			WeaponType m_Weapon = WeaponType::None;
 			Vector2D m_SpawnPoint;
 			ModwinEntityHandle m_WeaponOverlay = MODWIN_INVALID_ENTITY_HANDLE;
 	};
