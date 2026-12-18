@@ -67,9 +67,7 @@ namespace Modwin
 		public:
 			Weapon() = default;
 
-			explicit Weapon(const WeaponType type) noexcept : m_Type(type)
-			{
-			}
+			explicit Weapon(const WeaponType type) noexcept;
 
 			void Equip(WeaponType type, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 

@@ -3,6 +3,10 @@
 
 namespace Modwin
 {
+	Weapon::Weapon(const WeaponType type) noexcept : m_Type(type)
+	{
+	}
+
 	void Weapon::Equip(WeaponType type, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
 	{
 		if (type == m_Type)

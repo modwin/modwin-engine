@@ -20,7 +20,7 @@ namespace Modwin
 	static void PopulateSubPaths(ProjectContext& context)
 	{
 		context.mapPath = context.assetRoot / "maps";
-		context.spritePath = context.assetRoot / "sprite";
+		context.spritePath = context.assetRoot / "sprites";
 		context.npcPath = context.spritePath / "npc";
 		context.monsterPath = context.spritePath / "monster";
 		context.audioPath = context.assetRoot / "audio";
