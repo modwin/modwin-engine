@@ -4,7 +4,7 @@ namespace Modwin
 {
 	PlayerSprite::PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
 		size_t index) : Sprite(SpriteType::Player, index),
-		                m_Weapon(StringToWeaponType(state.weaponType)), m_SpawnPoint(state.position.x, state.position.y)
+		                m_Weapon(Weapon(StringToWeaponType(state.weaponType))), m_SpawnPoint(state.position.x, state.position.y)
 	{
 		constexpr PlayerSpecs specs;
 		ModwinEntityCreateInfo info;
