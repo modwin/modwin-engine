@@ -66,7 +66,12 @@ namespace Modwin
 			return false;
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
-		m_AudioManager.Init();
+		
+		if (!m_AudioManager.Init())
+		{
+			Log::GetCoreLogger()->error("Failed to initialize AudioManager.");
+
+		}
 
 		if (!LoadSfx())
 		{
