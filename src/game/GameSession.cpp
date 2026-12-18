@@ -83,14 +83,15 @@ namespace Modwin
 					    i,
 					    "texture",
 					    textureBuffer,
-					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK ||
+					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK &&
 				    m_Engine->get_map_object_property(
 					    m_Engine->engine_context,
 					    i,
 					    "weapon",
-					    textureBuffer,
+					    weaponBuffer,
 					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
 				{
+					state.weaponType = weaponBuffer;
 					state.textureId = textureBuffer;
 				}
 
