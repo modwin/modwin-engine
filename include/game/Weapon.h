@@ -1,5 +1,10 @@
 #ifndef MODWIN_ENGINE_WEAPON_H
 #define MODWIN_ENGINE_WEAPON_H
+#include "modwin/abi/ModwinGameApi.h"
+
+#include <string_view>
+#include <string>
+#include <cstdint>
 
 namespace Modwin
 {
