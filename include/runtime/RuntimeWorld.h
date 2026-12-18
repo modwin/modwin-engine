@@ -6,7 +6,6 @@
 #include "modwin/abi/ModwinGameApi.h"
 #include "physics/Transform.h"
 
-#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -40,6 +39,8 @@ namespace Modwin
 				int frameDurationMilliseconds);
 
 			[[nodiscard]] bool SetCollisionShape(ModwinEntityHandle handle, const CollisionShape& shape) noexcept;
+
+			void SetTexture(ModwinEntityHandle handle, const char* textureId);
 
 			void FixedUpdate(float deltaSeconds, CollisionWorld& collisionWorld) noexcept;
 
