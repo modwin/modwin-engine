@@ -167,7 +167,7 @@ namespace Modwin
 	void RuntimeWorld::SetTexture(ModwinEntityHandle handle, const char* textureId)
 	{
 		EntitySlot* slot = Resolve(handle);
-		if (slot == nullptr)
+		if (slot == nullptr || textureId == nullptr || handle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
 			return;
 		}
