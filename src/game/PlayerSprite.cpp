@@ -40,6 +40,37 @@ namespace Modwin
 
 	void PlayerSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
+		m_Weapon.Update(deltaSeconds, engine, GetHandle());
+		if (!m_Weapon.IsAttacking())
+		{
+			const float inputLengthSquared =
+					m_MovementX * m_MovementX +
+					m_MovementY * m_MovementY;
+			if (inputLengthSquared > 0.0F)
+			{
+				const float inverseLength = 1.0F / std::sqrt(inputLengthSquared);
+				m_FacingX = m_MovementX * inverseLength;
+				m_FacingY = m_MovementY * inverseLength;
+			}
+			const bool moving = inputLengthSquared > 0.0F;
+			const bool horizontal = std::abs(m_FacingX) > std::abs(m_FacingY);
+			uint32_t facingRow = 2U;
+			if (horizontal)
+			{
+				facingRow = m_FacingX > 0.0F ? 3U : 1U;
+			}
+			else if (m_FacingY < 0.0F)
+			{
+				facingRow = 0U;
+			}
+			if (m_AttackPressed)
+			{
+				ModwinVec2 pos;
+				engine.get_entity_position(engine.engine_context,GetHandle(), &pos);
+				m_Weapon.TryAttack(engine, GetHandle(), pos, facingRow);
+				m_AttackPressed = false;
+			}
+		}
 	}
 
 	void PlayerSprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
