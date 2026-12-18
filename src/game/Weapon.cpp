@@ -19,7 +19,8 @@ namespace Modwin
 		ModwinVec2 playerPos,
 		uint32_t facingRow)
 	{
-		if (engine.set_entity_texture == nullptr || m_Type == WeaponType::None || IsAttacking() || playerHandle == MODWIN_INVALID_ENTITY_HANDLE)
+		if (engine.set_entity_texture == nullptr || m_Type == WeaponType::None || IsAttacking() || playerHandle ==
+		    MODWIN_INVALID_ENTITY_HANDLE)
 		{
 			return false;
 		}
@@ -86,19 +87,17 @@ namespace Modwin
 		return true;
 	}
 
-	void Weapon::Cancel(const ModwinEngineApi& engine, ModwinEntityHandle handle)
+	void Weapon::Cancel(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
 	{
-		engine.destroy_entity(engine.engine_context, m_OverlayHandle);
-		if (handle != MODWIN_INVALID_ENTITY_HANDLE)
+		m_AttackTimer = 0.0F;
+		if (m_OverlayHandle != MODWIN_INVALID_ENTITY_HANDLE)
 		{
-			engine.set_entity_texture(engine.engine_context, handle,"player");
+			engine.destroy_entity(engine.engine_context, m_OverlayHandle);
+			m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
 		}
-	}
-
-	void Weapon::Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
-	{
-		if (!IsAttacking()) return;
-		m_AttackTimer -= deltaSeconds;
-
+		if (playerHandle != MODWIN_INVALID_ENTITY_HANDLE && engine.set_entity_texture)
+		{
+			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
+		}
 	}
 }
