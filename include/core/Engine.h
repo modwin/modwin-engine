@@ -39,7 +39,7 @@ namespace Modwin
 
 			void Run();
 
-			bool LoadTextures();
+			bool LoadTextures() const;
 
 			void Quit();
 
