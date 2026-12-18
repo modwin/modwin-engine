@@ -121,6 +121,7 @@ namespace Modwin
 				}
 			}
 		}
+		m_PlayerSprite = nullptr;
 		m_Sprites.clear();
 		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
 		return MODWIN_RESULT_OK;
@@ -217,6 +218,7 @@ namespace Modwin
 
 	ModwinResult GameSession::SpawnFromSavedStates()
 	{
+		m_PlayerSprite = nullptr;
 		m_Sprites.clear();
 		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
 
@@ -231,6 +233,7 @@ namespace Modwin
 			{
 				auto player = std::make_unique<PlayerSprite>(*m_Engine, state, i);
 				m_Player = player->GetHandle();
+				m_PlayerSprite = player.get();
 				m_Sprites.push_back(std::move(player));
 			}
 			else if (state.type == "enemy")
