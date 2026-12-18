@@ -1,10 +1,13 @@
 #include "game/PlayerSprite.h"
 
+#include <cmath>
+
 namespace Modwin
 {
 	PlayerSprite::PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
 		size_t index) : Sprite(SpriteType::Player, index),
-		                m_Weapon(Weapon(StringToWeaponType(state.weaponType))), m_SpawnPoint(state.position.x, state.position.y)
+		                m_Weapon(Weapon(StringToWeaponType(state.weaponType))),
+		                m_SpawnPoint(state.position.x, state.position.y)
 	{
 		constexpr PlayerSpecs specs;
 		ModwinEntityCreateInfo info;
@@ -27,6 +30,12 @@ namespace Modwin
 
 	void PlayerSprite::SetInput(float movementX, float movementY, bool attackPressed)
 	{
+		m_AttackPressed = attackPressed || m_AttackPressed;
+		if (!m_AttackPressed)
+		{
+			m_MovementX = movementX;
+			m_MovementY = movementY;
+		}
 	}
 
 	void PlayerSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
