@@ -22,39 +22,19 @@ namespace Modwin
 	class PlayerSprite : public Sprite
 	{
 		public:
-			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index) : Sprite(SpriteType::Player, index),
-				m_Weapon(StringToWeaponType(state.weaponType)), m_SpawnPoint(state.position.x, state.position.y)
-			{
-				constexpr PlayerSpecs specs;
-				ModwinEntityCreateInfo info;
-				info.position = state.position;
-				info.texture_id = state.textureId.c_str();
-				info.struct_size = specs.STRUCT_SIZE;
-				info.acceleration = specs.ACCELERATION;
-				info.deceleration = specs.DECELERATION;
-				info.collision_offset = specs.COLLISION_OFFSET;
-				info.collision_size = specs.COLLISION_SIZE;
-				info.maximum_speed = specs.MAXIMUM_SPEED;
-				info.flags = specs.ENTITY_FLAG;
-				info.sprite_size = specs.SPRITE_SIZE;
-				info.flip_mode = specs.FLIP_MODE;
-
-				const auto handle = engine.create_entity(engine.engine_context, &info);
-				engine.set_camera_target(engine.engine_context, handle);
-				SetHandle(handle);
-			}
+			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index);
 
 			void SetInput(float movementX, float movementY, bool attackPressed);
 
-			void Update(float deltaSeconds, const ModwinEngineApi& engine) override
-			{
-			}
+			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 			void EquipWeapon(const WeaponType weapon) { m_Weapon = weapon; }
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
 		private:
+			float m_MovementX = 0.0F;
+			float m_MovementY = 0.0F;
 			WeaponType m_Weapon = WeaponType::None;
 			Vector2D m_SpawnPoint;
 	};
