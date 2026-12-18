@@ -68,36 +68,56 @@ namespace Modwin
 	void PlayerSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
 		m_Weapon.Update(deltaSeconds, engine, GetHandle());
-		if (!m_Weapon.IsAttacking())
+
+		const float inputLengthSquared =
+				m_MovementX * m_MovementX +
+				m_MovementY * m_MovementY;
+		const bool moving = inputLengthSquared > 0.0F;
+
+		if (!m_Weapon.IsAttacking() && moving)
 		{
-			const float inputLengthSquared =
-					m_MovementX * m_MovementX +
-					m_MovementY * m_MovementY;
-			if (inputLengthSquared > 0.0F)
+			const float inverseLength = 1.0F / std::sqrt(inputLengthSquared);
+			m_FacingX = m_MovementX * inverseLength;
+			m_FacingY = m_MovementY * inverseLength;
+		}
+
+		uint32_t facingRow = 2U;
+		if (std::abs(m_FacingX) > std::abs(m_FacingY))
+		{
+			facingRow = m_FacingX > 0.0F ? 3U : 1U;
+		}
+		else if (m_FacingY < 0.0F)
+		{
+			facingRow = 0U;
+		}
+
+		if (!m_Weapon.IsAttacking() && m_AttackPressed && engine.get_entity_position != nullptr)
+		{
+			ModwinVec2 pos{};
+			if (engine.get_entity_position(engine.engine_context, GetHandle(), &pos) == MODWIN_RESULT_OK)
 			{
-				const float inverseLength = 1.0F / std::sqrt(inputLengthSquared);
-				m_FacingX = m_MovementX * inverseLength;
-				m_FacingY = m_MovementY * inverseLength;
-			}
-			const bool moving = inputLengthSquared > 0.0F;
-			const bool horizontal = std::abs(m_FacingX) > std::abs(m_FacingY);
-			uint32_t facingRow = 2U;
-			if (horizontal)
-			{
-				facingRow = m_FacingX > 0.0F ? 3U : 1U;
-			}
-			else if (m_FacingY < 0.0F)
-			{
-				facingRow = 0U;
-			}
-			if (m_AttackPressed)
-			{
-				ModwinVec2 pos;
-				engine.get_entity_position(engine.engine_context,GetHandle(), &pos);
 				m_Weapon.TryAttack(engine, GetHandle(), pos, facingRow);
-				m_AttackPressed = false;
 			}
 		}
+		m_AttackPressed = false;
+
+		const bool attacking = m_Weapon.IsAttacking();
+		ModwinEntityCommand commands[2] = {
+			MakeKinematicCommand(
+				GetHandle(),
+				attacking ? 0.0F : m_MovementX,
+				attacking ? 0.0F : m_MovementY),
+			MakeAnimationCommand(
+				GetHandle(),
+				facingRow,
+				moving ? 9U : 1U,
+				moving ? 80U : 250U)
+		};
+
+		engine.submit_entity_commands(
+			engine.engine_context,
+			commands,
+			attacking ? 1U : 2U);
 	}
 
 	void PlayerSprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
