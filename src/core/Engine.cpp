@@ -410,6 +410,7 @@ namespace Modwin
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperty;
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
+		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
 
 	}
 
@@ -768,6 +769,14 @@ namespace Modwin
 		out_value[val.size()] = '\0';
 
 		return MODWIN_RESULT_OK;
+	}
+	ModwinResult Engine::ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity, const char* texture_id)
+	{
+		if (engine_context == nullptr || entity ==  MODWIN_INVALID_ENTITY_HANDLE || texture_id == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
 	}
 
 	void Engine::HandlePlayModeTransition()
