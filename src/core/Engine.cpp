@@ -170,17 +170,17 @@ namespace Modwin
 
 				auto relPath = std::filesystem::relative(entry.path(), m_ProjectContext.spritePath);
 				relPath.replace_extension("");
-				const std::string textureId = relPath.generic_string();
+				const std::string textureId = entry.path().stem().string();
 
 				if (TextureManager::GetInstance()->LoadFromFile(textureId, entry.path()))
 				{
 					Log::GetCoreLogger()->info("Successfully loaded texture '{}' at path: {}",
-						textureId, entry.path().string());
+						textureId);
 				}
 				else
 				{
 					Log::GetCoreLogger()->error("Error loading texture '{}' at path '{}'",
-						textureId, entry.path().string());
+						textureId);
 				}
 			}
 			return true;
