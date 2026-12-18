@@ -52,11 +52,7 @@ namespace Modwin
 
 			void EquipWeapon(const WeaponType weapon) { m_Weapon = weapon; }
 
-			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override
-			{
-				Sprite::SaveState(engine, outState);
-				outState.weaponType = WeaponTypeToString(m_Weapon);
-			}
+			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
 		private:
 			WeaponType m_Weapon = WeaponType::None;
