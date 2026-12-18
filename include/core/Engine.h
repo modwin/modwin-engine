@@ -41,6 +41,8 @@ namespace Modwin
 
 			[[nodiscard]] bool LoadTextures() const;
 
+			[[nodiscard]] bool LoadSfx();
+
 			void Quit();
 
 			[[nodiscard]] bool IsRunning() const noexcept;
