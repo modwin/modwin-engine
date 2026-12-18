@@ -248,7 +248,7 @@
    <properties>
     <property name="sfx" value="resources/audio/effects/player/walk_1.wav"/>
     <property name="texture" value="player"/>
-    <property name="weapon" value="spear"/>
+    <property name="weapon" value="longsword"/>
    </properties>
   </object>
   <object id="8" name="door_1" type="house_door" x="224.333" y="253.667" width="32" height="32">
