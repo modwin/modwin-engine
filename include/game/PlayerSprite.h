@@ -28,7 +28,7 @@ namespace Modwin
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
-			void EquipWeapon(const WeaponType weapon) { m_Weapon = weapon; }
+			void EquipWeapon(const Weapon weapon) { m_Weapon = weapon; }
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
