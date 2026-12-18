@@ -46,7 +46,7 @@ namespace Modwin
 
 			void SetInput(float movementX, float movementY, bool attackPressed);
 
-			virtual void Update(float deltaSeconds, const ModwinEngineApi& engine)
+			void Update(float deltaSeconds, const ModwinEngineApi& engine) override
 			{
 			}
 
