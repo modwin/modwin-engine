@@ -47,6 +47,7 @@ namespace Modwin
 				engine.create_entity(engine.engine_context, &createInfo);
 		if (weaponHandle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
+			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
 			return false;
 		}
 		m_OverlayHandle = weaponHandle;
@@ -70,18 +71,18 @@ namespace Modwin
 		const ModwinResult result = engine.submit_entity_commands(
 			engine.engine_context, commands, 2U);
 
-		m_AttackTimer = static_cast<float>(spec.frameCount * spec.frameDurationMs) / 1000.0F;
-		if (engine.play_sfx != nullptr && spec.sfxId != nullptr && spec.sfxId[0] != '\0')
-		{
-			engine.play_sfx(engine.engine_context, spec.sfxId, 0.8F);
-		}
-
 		if (result != MODWIN_RESULT_OK)
 		{
 			engine.destroy_entity(engine.engine_context, weaponHandle);
 			m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
 			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
 			return false;
+		}
+
+		m_AttackTimer = static_cast<float>(spec.frameCount * spec.frameDurationMs) / 1000.0F;
+		if (engine.play_sfx != nullptr && spec.sfxId != nullptr && spec.sfxId[0] != '\0')
+		{
+			engine.play_sfx(engine.engine_context, spec.sfxId, 0.8F);
 		}
 
 		return true;
