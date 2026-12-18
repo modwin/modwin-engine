@@ -13,5 +13,10 @@ namespace Modwin
 		m_Type = type;
 	}
 
+	bool Weapon::TryAttack(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle, ModwinVec2 playerPos,
+		uint32_t facingRow)
+	{
+		return true;
+	}
 }
 
