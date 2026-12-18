@@ -56,10 +56,9 @@ namespace Modwin
 
 	[[nodiscard]] static WeaponType StringToWeaponType(std::string_view str) noexcept
 	{
-		std::string lower(str);
-		if (lower == "bow") return WeaponType::Bow;
-		if (lower == "spear") return WeaponType::Spear;
-		if (lower == "sword") return WeaponType::Sword;
+		if (str == "bow") return WeaponType::Bow;
+		if (str == "spear") return WeaponType::Spear;
+		if (str == "sword") return WeaponType::Sword;
 		return WeaponType::None;
 	}
 
