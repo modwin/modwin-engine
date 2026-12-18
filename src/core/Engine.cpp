@@ -78,6 +78,7 @@ namespace Modwin
 					file.path().string());
 			}
 		}
+		LoadTextures();
 
 		SDL_SetRenderVSync(m_Renderer, 1);
 
@@ -156,6 +157,37 @@ namespace Modwin
 			Update(m_FrameClock.Tick());
 			Render();
 		}
+	}
+
+	bool Engine::LoadTextures() const
+	{
+		if (std::filesystem::exists(m_ProjectContext.spritePath))
+		{
+			for (const auto& entry: std::filesystem::recursive_directory_iterator(m_ProjectContext.spritePath))
+			{
+				if (!entry.is_regular_file() || entry.path().extension() != ".png")
+				{
+					continue;
+				}
+
+				auto relPath = std::filesystem::relative(entry.path(), m_ProjectContext.spritePath);
+				relPath.replace_extension("");
+				const std::string textureId = relPath.generic_string();
+
+				if (TextureManager::GetInstance()->LoadFromFile(textureId, entry.path()))
+				{
+					Log::GetCoreLogger()->info("Successfully loaded texture '{}' at path: {}",
+						textureId, entry.path().string());
+				}
+				else
+				{
+					Log::GetCoreLogger()->error("Error loading texture '{}' at path '{}'",
+						textureId, entry.path().string());
+				}
+			}
+			return true;
+		}
+		return false;
 	}
 
 	bool Engine::ProcessEvents()
@@ -411,7 +443,6 @@ namespace Modwin
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
-
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -506,8 +537,8 @@ namespace Modwin
 	ModwinEntityHandle MODWIN_ABI_CALL Engine::ApiCreateEntity(
 		void* context, const ModwinEntityCreateInfo* createInfo) noexcept
 	{
-
-		Log::GetCoreLogger()->info("Trying to spawn entity = {} at position X = {}, Y = {}", createInfo->texture_id, createInfo->position.x, createInfo->position.y);
+		// Log::GetCoreLogger()->info("Trying to spawn entity = {} at position X = {}, Y = {}", createInfo->texture_id,
+		// 	createInfo->position.x, createInfo->position.y);
 		if (context == nullptr || createInfo == nullptr ||
 		    createInfo->struct_size < MODWIN_ENTITY_CREATE_INFO_V1_SIZE ||
 		    (createInfo->flags & ~MODWIN_ENTITY_HAS_KINEMATIC_BODY) != 0U ||
@@ -736,7 +767,7 @@ namespace Modwin
 	}
 
 	ModwinResult Engine::ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
-	char* out_value, uint32_t out_capacity)
+		char* out_value, uint32_t out_capacity)
 	{
 		if (!engine_context || !key || !out_value || out_capacity == 0)
 		{
@@ -770,9 +801,10 @@ namespace Modwin
 
 		return MODWIN_RESULT_OK;
 	}
+
 	ModwinResult Engine::ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity, const char* texture_id)
 	{
-		if (engine_context == nullptr || entity ==  MODWIN_INVALID_ENTITY_HANDLE || texture_id == nullptr)
+		if (engine_context == nullptr || entity == MODWIN_INVALID_ENTITY_HANDLE || texture_id == nullptr)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
