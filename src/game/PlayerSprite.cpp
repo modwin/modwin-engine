@@ -36,6 +36,6 @@ namespace Modwin
 	void PlayerSprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
 	{
 		Sprite::SaveState(engine, outState);
-		outState.weaponType = WeaponTypeToString(m_Weapon);
+		outState.weaponType = WeaponTypeToString(m_Weapon.GetType());
 	}
 }
