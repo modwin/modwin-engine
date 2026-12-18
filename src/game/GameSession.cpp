@@ -163,50 +163,13 @@ namespace Modwin
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-
-		const float inputLengthSquared =
-				m_PendingInput.movementX * m_PendingInput.movementX +
-				m_PendingInput.movementY * m_PendingInput.movementY;
-		if (inputLengthSquared > 0.0F)
+		m_PlayerSprite->SetInput(m_PendingInput.movementX, m_PendingInput.movementY, m_PendingInput.attackPressed);
+		m_PendingInput.attackPressed = false;
+		for (auto& sprite: m_Sprites)
 		{
-			const float inverseLength = 1.0F / std::sqrt(inputLengthSquared);
-			m_FacingX = m_PendingInput.movementX * inverseLength;
-			m_FacingY = m_PendingInput.movementY * inverseLength;
+			sprite.get()->Update(deltaSeconds, *m_Engine);
 		}
-
-		const bool moving = inputLengthSquared > 0.0F;
-		const bool horizontal = std::abs(m_FacingX) > std::abs(m_FacingY);
-		uint32_t animationRow = 2U;
-		if (horizontal)
-		{
-			animationRow = m_FacingX > 0.0F ? 3U : 1U;
-		}
-		else if (m_FacingY < 0.0F)
-		{
-			animationRow = 0U;
-		}
-
-		ModwinEntityCommand commands[2]{};
-		commands[0].struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCommand));
-		commands[0].type = MODWIN_COMMAND_SET_KINEMATIC_INPUT;
-		commands[0].entity = m_Player;
-		commands[0].value0 = m_PendingInput.movementX;
-		commands[0].value1 = m_PendingInput.movementY;
-
-		commands[1].struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCommand));
-		commands[1].type = MODWIN_COMMAND_SET_ANIMATION;
-		commands[1].entity = m_Player;
-		commands[1].data0 = animationRow;
-		commands[1].data1 = moving ? 9U : 1U;
-		commands[1].data2 = moving ? 80U : 250U;
-
-		const ModwinResult result = m_Engine->submit_entity_commands(
-			m_Engine->engine_context, commands, 2U);
-		if (result == MODWIN_RESULT_OK)
-		{
-			m_PendingInput.attackPressed = false;
-		}
-		return result;
+		return MODWIN_RESULT_OK;
 	}
 
 	ModwinResult GameSession::Update(const float deltaSeconds) noexcept
