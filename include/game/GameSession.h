@@ -44,10 +44,6 @@ namespace Modwin
 
 			ModwinResult SpawnFromSavedStates();
 
-			ModwinResult SaveEntityStates();
-
-			ModwinResult DestroyEntityState();
-
 			static ModwinResult MODWIN_ABI_CALL InitializeCallback(
 				void* context, const ModwinEngineApi* engineApi) noexcept;
 
