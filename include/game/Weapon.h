@@ -80,7 +80,7 @@ namespace Modwin
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
-			void Cancel(const ModwinEngineApi& engine, ModwinEntityHandle handle = MODWIN_INVALID_ENTITY_HANDLE);
+			void Cancel(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle = MODWIN_INVALID_ENTITY_HANDLE);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
