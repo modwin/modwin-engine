@@ -103,7 +103,7 @@ namespace Modwin
 
 	void Weapon::Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
 	{
-		if (IsAttacking()) return;
+		if (!IsAttacking()) return;
 		m_AttackTimer -= deltaSeconds;
 		if (m_AttackTimer <= 0.0F) Cancel(engine, playerHandle);
 	}
