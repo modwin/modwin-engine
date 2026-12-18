@@ -32,13 +32,18 @@ namespace Modwin
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
+			void CancelAttack(const ModwinEngineApi& engine)
+			{
+				m_Weapon.Cancel(engine, GetHandle());
+			}
+
 		private:
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
 			float m_MovementY = 0.0F;
 			float m_FacingX = 0.0F;
 			float m_FacingY = 1.0F;
-			WeaponType m_Weapon = WeaponType::None;
+			Weapon m_Weapon;
 			Vector2D m_SpawnPoint;
 	};
 }
