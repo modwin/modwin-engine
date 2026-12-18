@@ -43,7 +43,7 @@ namespace Modwin
 		}
 	}
 
-	[[nodiscard]] static std::string_view WeaponTypeToString(WeaponType weapon) noexcept
+	[[nodiscard]] inline std::string_view WeaponTypeToString(WeaponType weapon) noexcept
 	{
 		switch (weapon)
 		{
@@ -54,7 +54,7 @@ namespace Modwin
 		}
 	}
 
-	[[nodiscard]] static WeaponType StringToWeaponType(std::string_view str) noexcept
+	[[nodiscard]] inline WeaponType StringToWeaponType(std::string_view str) noexcept
 	{
 		if (str == "bow") return WeaponType::Bow;
 		if (str == "spear") return WeaponType::Spear;
