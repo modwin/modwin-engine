@@ -37,6 +37,8 @@ namespace Modwin
 				m_Weapon.Cancel(engine, GetHandle());
 			}
 
+			[[nodiscard]] bool HasActiveHitbox() const { return m_Weapon.IsAttacking();}
+
 		private:
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
