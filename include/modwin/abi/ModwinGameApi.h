@@ -178,7 +178,7 @@ typedef struct ModwinEngineApi
 		void* engine_context, const ModwinEntityCommand* commands, uint32_t command_count);
 
 	ModwinResult (MODWIN_ABI_CALL * check_entity_overlap)(
-		void* engine_context, ModwinRect entityA, ModwinRect entityB);
+	void* engine_context, ModwinRect entityA, ModwinRect entityB);
 
 	ModwinResult (MODWIN_ABI_CALL * set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);

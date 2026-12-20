@@ -71,6 +71,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
 		private:
+			bool m_SwingHasHit = false;
 			float m_AttackTimer = 0.0F;
 			WeaponType m_Type = WeaponType::None;
 			ModwinEntityHandle m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
