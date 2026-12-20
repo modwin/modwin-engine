@@ -47,7 +47,7 @@ namespace Modwin
 		{
 			return false;
 		}
-
+		ModwinResult result = MODWIN_RESULT_OK;
 		const auto& spec = GetWeaponSpec(m_Type);
 
 		if (engine.set_entity_texture(engine.engine_context, playerHandle, spec.playerTexture) != MODWIN_RESULT_OK)
@@ -70,7 +70,7 @@ namespace Modwin
 				engine.create_entity(engine.engine_context, &createInfo);
 		if (weaponHandle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
-			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
+			result = engine.set_entity_texture(engine.engine_context, playerHandle, "player");
 			return false;
 		}
 		m_OverlayHandle = weaponHandle;
@@ -91,7 +91,7 @@ namespace Modwin
 		commands[1].data1 = spec.frameCount;
 		commands[1].data2 = spec.frameDurationMs;
 
-		const ModwinResult result = engine.submit_entity_commands(
+		result = engine.submit_entity_commands(
 			engine.engine_context, commands, 2U);
 
 		if (result != MODWIN_RESULT_OK)
