@@ -66,7 +66,7 @@ namespace Modwin
 			return false;
 		}
 		TextureManager::GetInstance()->SetRenderer(m_Renderer);
-		
+
 		if (!m_AudioManager.Init())
 		{
 			Log::GetCoreLogger()->error("Failed to initialize AudioManager.");
@@ -110,7 +110,6 @@ namespace Modwin
 			return false;
 		}
 		m_GameInitialized = true;
-
 		m_IsRunning = true;
 		m_AudioManager.LoadMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
 		m_AudioManager.PlayMusic(m_ActiveDocument->map.GetMapMetaData().music.value().string());
@@ -468,6 +467,7 @@ namespace Modwin
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
+		m_EngineApi.check_entity_overlap = &Engine::ApiCheckEntityOverlap;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -835,6 +835,16 @@ namespace Modwin
 		}
 		auto* engine = static_cast<Engine*>(engine_context);
 		return engine->m_RuntimeWorld.SetTexture(entity, texture_id) ? MODWIN_RESULT_OK : MODWIN_RESULT_INTERNAL_ERROR;
+	}
+
+	ModwinResult Engine::ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b)
+	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);;
+		return MODWIN_RESULT_OK;
 	}
 
 	void Engine::HandlePlayModeTransition()

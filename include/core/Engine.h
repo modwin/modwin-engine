@@ -69,6 +69,8 @@ namespace Modwin
 			static ModwinResult ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
 				const char* texture_id);
 
+			static ModwinResult ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
+
 			void BuildEngineApi() noexcept;
 
 			bool HandleGameResult(ModwinResult result, const char* operation);
