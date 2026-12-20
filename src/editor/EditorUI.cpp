@@ -11,22 +11,20 @@ namespace Modwin
 	MapViewport EditorUI::Draw(
 		EditorState& state, MapDocument& document, TextureManager& textures) const
 	{
-		constexpr float sidebarWidth = 360.0F;
+		constexpr float sidebarWidth = 0.0F;
 		const ImVec2 displaySize = ImGui::GetIO().DisplaySize;
 		const float actualSidebarWidth = std::min(sidebarWidth, displaySize.x);
 		const MapViewport viewport{
 			actualSidebarWidth,
 			0.0F,
 			std::max(0.0F, displaySize.x - actualSidebarWidth),
-			std::max(0.0F, displaySize.y)};
+			std::max(0.0F, displaySize.y)
+		};
 
 		ImGui::SetNextWindowPos(ImVec2(0.0F, 0.0F));
 		ImGui::SetNextWindowSize(ImVec2(actualSidebarWidth, displaySize.y));
 		constexpr ImGuiWindowFlags sidebarFlags =
-			ImGuiWindowFlags_NoMove |
-			ImGuiWindowFlags_NoResize |
-			ImGuiWindowFlags_NoCollapse |
-			ImGuiWindowFlags_NoSavedSettings;
+				ImGuiWindowFlags_NoSavedSettings;
 		ImGui::Begin("Modwin Editor", nullptr, sidebarFlags);
 
 		if (ImGui::RadioButton("Edit", state.mode == EditorMode::Edit))
@@ -42,7 +40,7 @@ namespace Modwin
 		ImGui::TextUnformatted(document.IsDirty() ? "Unsaved changes" : "Saved");
 		ImGui::TextWrapped("Map: %s", document.sourcePath.string().c_str());
 		if (ImGui::Button("Save") &&
-			MapSerializer::Save(document.map, document.sourcePath))
+		    MapSerializer::Save(document.map, document.sourcePath))
 		{
 			document.MarkSaved();
 		}
@@ -74,7 +72,7 @@ namespace Modwin
 		}
 
 		ImGui::SeparatorText("Camera");
-		ImGui::DragFloat2("Position", &state.camera.x, 4.0F, 0.0F, 100000.0F, "%.0f");
+		ImGui::DragFloat2("Position", &state.camera.position.X, 4.0F, 0.0F, 100000.0F, "%.0f");
 		ImGui::SliderFloat("Zoom", &state.camera.zoom, 0.25F, 4.0F, "%.2fx");
 		if (ImGui::Button("Reset camera"))
 		{
@@ -202,7 +200,7 @@ namespace Modwin
 			ImGui::Separator();
 
 			if (ImGui::Button("Save and close") &&
-				MapSerializer::Save(document.map, document.sourcePath))
+			    MapSerializer::Save(document.map, document.sourcePath))
 			{
 				document.MarkSaved();
 				decision = CloseDecision::SaveAndClose;
