@@ -104,6 +104,9 @@ if (BUILD_TESTING)
     add_executable(modwin_game_session_tests tests/GameSessionTests.cpp)
     target_link_libraries(modwin_game_session_tests PRIVATE modwin::gameplay)
 
+    add_executable(modwin_weapon_tests tests/WeaponTests.cpp)
+    target_link_libraries(modwin_weapon_tests PRIVATE modwin::gameplay)
+
     add_test(
             NAME modwin_tile_editing_tests
             COMMAND modwin_tests
@@ -114,6 +117,7 @@ if (BUILD_TESTING)
     add_test(NAME modwin_foundation_tests COMMAND modwin_foundation_tests)
     add_test(NAME modwin_abi_c_test COMMAND modwin_abi_c_test)
     add_test(NAME modwin_game_module_tests COMMAND modwin_game_module_tests)
+    add_test(NAME modwin_weapon_tests COMMAND modwin_weapon_tests)
 
     get_filename_component(MODWIN_COMPILER_DIRECTORY "${CMAKE_CXX_COMPILER}" DIRECTORY)
     set_tests_properties(
@@ -121,6 +125,7 @@ if (BUILD_TESTING)
             modwin_foundation_tests
             modwin_abi_c_test
             modwin_game_module_tests
+            modwin_weapon_tests
             PROPERTIES
             ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${MODWIN_COMPILER_DIRECTORY}"
     )
@@ -142,6 +147,7 @@ if (BUILD_TESTING)
     modwin_enable_warnings(modwin_foundation_tests)
     modwin_enable_warnings(modwin_abi_c_test)
     modwin_enable_warnings(modwin_game_module_tests)
+    modwin_enable_warnings(modwin_weapon_tests)
 endif ()
 
 # Place runtime libraries beside the executable for local development.
