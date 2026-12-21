@@ -8,14 +8,14 @@ namespace Modwin
 		const auto sfxId = hasHit ? "sword_hit_entity" : "sword_attack";
 		static constexpr WeaponSpec kNone{};
 		static WeaponSpec kSword{
-			"longsword", "player_slash", sfxId, 2,4,6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
+			"longsword", "player_slash", sfxId, 2, 4, 6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
 			false
 		};
 		static const WeaponSpec kSpear{
-			"spear", "player_thrust", sfxId, 3,5,8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
+			"spear", "player_thrust", sfxId, 3, 5, 8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
 		};
 		static const WeaponSpec kBow{
-			"bow", "player_bow", sfxId, 4,9,13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
+			"bow", "player_bow", sfxId, 4, 9, 13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
 		};
 
 		switch (type)

@@ -79,25 +79,27 @@ namespace Modwin
 				state.type = obj.type ? obj.type : "";
 				state.name = obj.name ? obj.name : "";
 				state.position = obj.position;
+				state.windupFrames = obj.windup_frames ? obj.windup_frames : 0;;
+				state.hp = obj.hp ? obj.hp : 0;
 				state.size = obj.size;
 				char weaponBuffer[256]{};
 				char textureBuffer[256]{};
 				ModwinResult result = m_Engine->get_map_object_property(
-						m_Engine->engine_context,
-						i,
-						"texture",
-						textureBuffer,
-						static_cast<uint32_t>(sizeof(textureBuffer)));
+					m_Engine->engine_context,
+					i,
+					"texture",
+					textureBuffer,
+					static_cast<uint32_t>(sizeof(textureBuffer)));
 				if (result == MODWIN_RESULT_OK)
 				{
 					state.textureId = textureBuffer;
 				}
 				result = m_Engine->get_map_object_property(
-						m_Engine->engine_context,
-						i,
-						"weapon",
-						weaponBuffer,
-						static_cast<uint32_t>(sizeof(textureBuffer)));
+					m_Engine->engine_context,
+					i,
+					"weapon",
+					weaponBuffer,
+					static_cast<uint32_t>(sizeof(weaponBuffer)));
 				if (result == MODWIN_RESULT_OK)
 				{
 					state.weaponType = weaponBuffer;
@@ -195,10 +197,15 @@ namespace Modwin
 			for (auto& sprite: m_Sprites)
 			{
 				ModwinRect entityPos;
-				m_Engine->get_entity_collision_bounds(m_Engine->engine_context, sprite->GetHandle(), &entityPos);
+				ModwinResult result = m_Engine->get_entity_collision_bounds(m_Engine->engine_context,
+					sprite->GetHandle(), &entityPos);
 				if (Overlaps(playerPos, entityPos))
 				{
 					m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, "Player hit entity!!");
+				}
+				else if (result == MODWIN_RESULT_OK)
+				{
+					m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, "No entity overlap!!");
 				}
 			}
 		}
