@@ -186,6 +186,9 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * set_entity_texture)(
 		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 
+	ModwinResult (MODWIN_ABI_CALL * get_entity_collision_bounds)(
+		void* engine_context, ModwinEntityHandle, ModwinRect* out_bounds);
+
 	// Camera related queries (Camera2D)
 	ModwinResult (MODWIN_ABI_CALL * set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
