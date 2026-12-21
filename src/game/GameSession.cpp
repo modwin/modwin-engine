@@ -6,6 +6,17 @@
 #include "game/EnemySprite.h"
 #include "game/PlayerSprite.h"
 
+namespace
+{
+	bool Overlaps(ModwinRect entity_a, ModwinRect entity_b)
+	{
+		return entity_a.minimum.x < entity_b.maximum.x &&
+		       entity_a.maximum.x > entity_b.minimum.x &&
+		       entity_a.minimum.y < entity_b.maximum.y &&
+		       entity_a.maximum.y > entity_b.minimum.y;
+	}
+}
+
 namespace Modwin
 {
 	ModwinGameApi GameSession::CreateApi() noexcept
@@ -39,6 +50,7 @@ namespace Modwin
 			return MODWIN_RESULT_INCOMPATIBLE_ABI;
 		}
 		m_Engine = engineApi;
+		m_Engine->set_camera_zoom(m_Engine->engine_context, 1.15F);
 		return MODWIN_RESULT_OK;
 	}
 
@@ -70,22 +82,35 @@ namespace Modwin
 				state.size = obj.size;
 				char weaponBuffer[256]{};
 				char textureBuffer[256]{};
-
-				if (m_Engine->get_map_object_property(
-					    m_Engine->engine_context,
-					    i,
-					    "texture",
-					    textureBuffer,
-					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK &&
-				    m_Engine->get_map_object_property(
-					    m_Engine->engine_context,
-					    i,
-					    "weapon",
-					    weaponBuffer,
-					    static_cast<uint32_t>(sizeof(textureBuffer))) == MODWIN_RESULT_OK)
+				ModwinResult result = m_Engine->get_map_object_property(
+						m_Engine->engine_context,
+						i,
+						"texture",
+						textureBuffer,
+						static_cast<uint32_t>(sizeof(textureBuffer)));
+				if (result == MODWIN_RESULT_OK)
+				{
+					state.textureId = textureBuffer;
+				}
+				result = m_Engine->get_map_object_property(
+						m_Engine->engine_context,
+						i,
+						"weapon",
+						weaponBuffer,
+						static_cast<uint32_t>(sizeof(textureBuffer)));
+				if (result == MODWIN_RESULT_OK)
 				{
 					state.weaponType = weaponBuffer;
-					state.textureId = textureBuffer;
+				}
+				result = m_Engine->get_map_object_property(
+					m_Engine->engine_context,
+					i,
+					"hp",
+					textureBuffer,
+					static_cast<uint32_t>(sizeof(textureBuffer)));
+				if (result == MODWIN_RESULT_OK)
+				{
+					state.hp = obj.hp;
 				}
 
 				m_SavedStates.push_back(std::move(state));
@@ -163,6 +188,20 @@ namespace Modwin
 		}
 		m_PlayerSprite->SetInput(m_PendingInput.movementX, m_PendingInput.movementY, m_PendingInput.attackPressed);
 		m_PendingInput.attackPressed = false;
+		if (m_PlayerSprite->HasActiveHitbox())
+		{
+			ModwinRect playerPos;
+			m_Engine->get_entity_collision_bounds(m_Engine->engine_context, m_Player, &playerPos);
+			for (auto& sprite: m_Sprites)
+			{
+				ModwinRect entityPos;
+				m_Engine->get_entity_collision_bounds(m_Engine->engine_context, sprite->GetHandle(), &entityPos);
+				if (Overlaps(playerPos, entityPos))
+				{
+					m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, "Player hit entity!!");
+				}
+			}
+		}
 		for (auto& sprite: m_Sprites)
 		{
 			sprite.get()->Update(deltaSeconds, *m_Engine);
@@ -199,8 +238,14 @@ namespace Modwin
 			}
 			else if (state.type == "enemy")
 			{
-				// auto entity = std::make_unique<EnemySprite>(*m_Engine, state, i);
-				// m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state, i));
+				const char hp = static_cast<char>(state.hp);
+				const std::string msg = "Enemy found with name = " + state.name + " and hp = " + hp;
+				m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, msg.c_str());
+				auto entity = std::make_unique<EnemySprite>(*m_Engine, state, i);
+				if (entity != MODWIN_INVALID_ENTITY_HANDLE)
+				{
+					m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state, i));
+				}
 			}
 		}
 		return MODWIN_RESULT_OK;
