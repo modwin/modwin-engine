@@ -165,6 +165,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * load_texture)(
 		void* engine_context, const char* texture_id, const char* resource_directory);
 
+	// Entity related queries (RuntimeWorld)
 	ModwinEntityHandle (MODWIN_ABI_CALL * create_entity)(
 		void* engine_context, const ModwinEntityCreateInfo* create_info);
 
@@ -178,7 +179,10 @@ typedef struct ModwinEngineApi
 		void* engine_context, const ModwinEntityCommand* commands, uint32_t command_count);
 
 	ModwinResult (MODWIN_ABI_CALL * check_entity_overlap)(
-	void* engine_context, ModwinRect entityA, ModwinRect entityB);
+		void* engine_context, ModwinRect entityA, ModwinRect entityB);
+
+	ModwinResult (MODWIN_ABI_CALL * set_entity_texture)(
+		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 
 	ModwinResult (MODWIN_ABI_CALL * set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
@@ -186,6 +190,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * set_camera_zoom)(
 		void* engine_context, float targetZoom);
 
+	// Audio queries (AudioManager)
 	ModwinResult (MODWIN_ABI_CALL * play_sfx)(
 		void* engine_context, const char* soundId, float volume);
 
@@ -195,6 +200,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * load_music)(
 		void* engine_context, const char* soundId);
 
+	// Map object queries (ActiveDocument->TileMap)
 	uint32_t (MODWIN_ABI_CALL * get_map_object_count)(void* engine_context);
 
 	ModwinResult (MODWIN_ABI_CALL * get_map_object)(
@@ -202,9 +208,6 @@ typedef struct ModwinEngineApi
 
 	ModwinResult (MODWIN_ABI_CALL * get_map_object_property)(
 		void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
-
-	ModwinResult (MODWIN_ABI_CALL * set_entity_texture)(
-		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 } ModwinEngineApi;
 
 typedef struct ModwinGameApi
