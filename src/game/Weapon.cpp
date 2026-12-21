@@ -1,21 +1,23 @@
 #include "game/Weapon.h"
 
+#include <cmath>
 
 namespace Modwin
 {
-	const WeaponSpec& GetWeaponSpec(WeaponType type, bool hasHit) noexcept
+	const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept
 	{
-		const auto sfxId = hasHit ? "sword_hit_entity" : "sword_attack";
 		static constexpr WeaponSpec kNone{};
-		static WeaponSpec kSword{
-			"longsword", "player_slash", sfxId, 2, 4, 6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
-			false
+		static constexpr WeaponSpec kSword{
+			"longsword", "player_slash", "sword_attack", "sword_hit_entity", 2, 4, 6, 70,
+			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F, false
 		};
-		static const WeaponSpec kSpear{
-			"spear", "player_thrust", sfxId, 3, 5, 8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
+		static constexpr WeaponSpec kSpear{
+			"spear", "player_thrust", "sword_attack", "sword_hit_entity", 3, 5, 8, 65,
+			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
 		};
-		static const WeaponSpec kBow{
-			"bow", "player_bow", sfxId, 4, 9, 13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
+		static constexpr WeaponSpec kBow{
+			"bow", "player_bow", "sword_attack", "sword_hit_entity", 4, 9, 13, 55,
+			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
 		};
 
 		switch (type)
@@ -49,12 +51,14 @@ namespace Modwin
 			return false;
 		}
 		ModwinResult result = MODWIN_RESULT_OK;
-		const auto& spec = GetWeaponSpec(m_Type, m_SwingHasHit);
+		const auto& spec = GetWeaponSpec(m_Type);
 
 		if (engine.set_entity_texture(engine.engine_context, playerHandle, spec.playerTexture) != MODWIN_RESULT_OK)
 		{
 			return false;
 		}
+		m_SwingHasHit = false;
+		m_AttackFacingRow = facingRow;
 
 		ModwinEntityCreateInfo createInfo{};
 		createInfo.struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCreateInfo));
@@ -90,7 +94,6 @@ namespace Modwin
 		commands[1].entity = weaponHandle;
 		commands[1].data0 = facingRow;
 		commands[1].data1 = spec.frameCount;
-		m_ActiveFrames = spec.frameDurationMs * 2;
 		commands[1].data2 = spec.frameDurationMs;
 
 		result = engine.submit_entity_commands(
@@ -105,9 +108,9 @@ namespace Modwin
 		}
 
 		m_AttackTimer = static_cast<float>(spec.frameCount * spec.frameDurationMs) / 1000.0F;
-		if (engine.play_sfx != nullptr && spec.sfxId != nullptr && spec.sfxId[0] != '\0')
+		if (engine.play_sfx != nullptr && spec.attackSfxId != nullptr && spec.attackSfxId[0] != '\0')
 		{
-			engine.play_sfx(engine.engine_context, spec.sfxId, 0.8F);
+			engine.play_sfx(engine.engine_context, spec.attackSfxId, 0.8F);
 		}
 
 		return true;
@@ -117,14 +120,78 @@ namespace Modwin
 	{
 		if (!IsAttacking()) return false;
 
-		const auto& spec = GetWeaponSpec(m_Type, m_SwingHasHit);
+		const auto& spec = GetWeaponSpec(m_Type);
 		const float frameSeconds = static_cast<float>(spec.frameDurationMs) / 1000.0F;
 		const float totalSeconds = static_cast<float>(spec.frameCount) * frameSeconds;
 		const float elapsedSeconds = totalSeconds - m_AttackTimer;
 		const float activeStart = static_cast<float>(spec.windupFrames) * frameSeconds;
 		const float activeEnd = static_cast<float>(spec.windupFrames + spec.activeFrames) * frameSeconds;
 
-		return IsAttacking() && elapsedSeconds >= activeStart && elapsedSeconds < activeEnd;
+		return IsAttacking() && elapsedSeconds >= activeStart && elapsedSeconds < activeEnd && !m_SwingHasHit;
+	}
+
+	bool Weapon::GetHitbox(const ModwinRect& attackerBounds, ModwinRect& outHitbox) const noexcept
+	{
+		if (!IsActiveFrame())
+		{
+			return false;
+		}
+
+		const auto& spec = GetWeaponSpec(m_Type);
+		if (spec.isRanged || !std::isfinite(spec.reach) || !std::isfinite(spec.hitWidth) ||
+		    spec.reach <= 0.0F || spec.hitWidth <= 0.0F ||
+		    !std::isfinite(attackerBounds.minimum.x) || !std::isfinite(attackerBounds.minimum.y) ||
+		    !std::isfinite(attackerBounds.maximum.x) || !std::isfinite(attackerBounds.maximum.y) ||
+		    attackerBounds.minimum.x >= attackerBounds.maximum.x ||
+		    attackerBounds.minimum.y >= attackerBounds.maximum.y)
+		{
+			return false;
+		}
+
+		const float halfWidth = spec.hitWidth * 0.5F;
+		const float centerX = (attackerBounds.minimum.x + attackerBounds.maximum.x) * 0.5F;
+		const float centerY = (attackerBounds.minimum.y + attackerBounds.maximum.y) * 0.5F;
+		ModwinRect hitbox{};
+		switch (m_AttackFacingRow)
+		{
+		case 0U:
+			hitbox.minimum = { centerX - halfWidth, attackerBounds.minimum.y - spec.reach };
+			hitbox.maximum = { centerX + halfWidth, attackerBounds.minimum.y };
+			break;
+		case 1U:
+			hitbox.minimum = { attackerBounds.minimum.x - spec.reach, centerY - halfWidth };
+			hitbox.maximum = { attackerBounds.minimum.x, centerY + halfWidth };
+			break;
+		case 2U:
+			hitbox.minimum = { centerX - halfWidth, attackerBounds.maximum.y };
+			hitbox.maximum = { centerX + halfWidth, attackerBounds.maximum.y + spec.reach };
+			break;
+		case 3U:
+			hitbox.minimum = { attackerBounds.maximum.x, centerY - halfWidth };
+			hitbox.maximum = { attackerBounds.maximum.x + spec.reach, centerY + halfWidth };
+			break;
+		default:
+			return false;
+		}
+
+		outHitbox = hitbox;
+		return true;
+	}
+
+	bool Weapon::RegisterHit(const ModwinEngineApi& engine) noexcept
+	{
+		if (!IsActiveFrame())
+		{
+			return false;
+		}
+
+		m_SwingHasHit = true;
+		const auto& spec = GetWeaponSpec(m_Type);
+		if (engine.play_sfx != nullptr && spec.hitSfxId != nullptr && spec.hitSfxId[0] != '\0')
+		{
+			engine.play_sfx(engine.engine_context, spec.hitSfxId, 0.8F);
+		}
+		return true;
 	}
 
 	void Weapon::Cancel(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
