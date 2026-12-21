@@ -28,7 +28,7 @@ enum
 	MODWIN_RESULT_INCOMPATIBLE_ABI = 2,
 	MODWIN_RESULT_NOT_FOUND = 3,
 	MODWIN_RESULT_INTERNAL_ERROR = 4,
-	MODWIN_RESULT_ENTITY_OVERLAP = 5
+	MODWIN_RESULT_ENTITIES_OVERLAP = 5
 };
 
 typedef uint32_t ModwinLogLevel;
@@ -91,6 +91,8 @@ typedef struct ModwinMapObject
 	const char* type;
 	ModwinVec2 position;
 	ModwinVec2 size;
+	int hp;
+	int windup_frames;
 } ModwinMapObject;
 
 typedef struct ModwinMapInfo
