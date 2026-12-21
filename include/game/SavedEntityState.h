@@ -8,6 +8,7 @@ namespace Modwin
 	struct SavedEntityState
 	{
 		int mapObjectId = 0;
+		int windupFrames = 0;
 		std::string type;
 		std::string name;
 		ModwinVec2 position{};
@@ -15,6 +16,7 @@ namespace Modwin
 		std::string textureId;
 		std::string sfxId;
 		std::string weaponType;
+		int hp = 0;
 		bool alive = true;
 	};
 }
