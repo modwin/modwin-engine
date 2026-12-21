@@ -39,6 +39,16 @@ namespace Modwin
 
 			[[nodiscard]] bool HasActiveHitbox() const { return m_Weapon.IsActiveFrame();}
 
+			[[nodiscard]] bool GetAttackHitbox(const ModwinRect& playerBounds, ModwinRect& outHitbox) const noexcept
+			{
+				return m_Weapon.GetHitbox(playerBounds, outHitbox);
+			}
+
+			bool RegisterAttackHit(const ModwinEngineApi& engine) noexcept
+			{
+				return m_Weapon.RegisterHit(engine);
+			}
+
 		private:
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
