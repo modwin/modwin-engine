@@ -174,6 +174,13 @@ namespace Modwin
 			return false;
 		}
 
+		if (!std::isfinite(hitbox.minimum.x) || !std::isfinite(hitbox.minimum.y) ||
+		    !std::isfinite(hitbox.maximum.x) || !std::isfinite(hitbox.maximum.y) ||
+		    hitbox.minimum.x >= hitbox.maximum.x || hitbox.minimum.y >= hitbox.maximum.y)
+		{
+			return false;
+		}
+
 		outHitbox = hitbox;
 		return true;
 	}
