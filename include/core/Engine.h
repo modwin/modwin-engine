@@ -101,10 +101,10 @@ namespace Modwin
 			static ModwinResult MODWIN_ABI_CALL ApiDestroyEntity(
 				void* context, ModwinEntityHandle entity) noexcept;
 
-			static ModwinResult ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
+			static ModwinResult MODWIN_ABI_CALL ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
 				const char* texture_id);
 
-			static ModwinResult ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
+			static ModwinResult MODWIN_ABI_CALL ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
 
 			static ModwinResult MODWIN_ABI_CALL ApiGetEntityPosition(
 				void* context, ModwinEntityHandle entity, ModwinVec2* position) noexcept;
@@ -116,21 +116,21 @@ namespace Modwin
 
 			static ModwinResult MODWIN_ABI_CALL ApiPlayMusic(void* engine_context, const char* sound_id);
 
-			static ModwinResult ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
+			static ModwinResult MODWIN_ABI_CALL ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
 
-			static ModwinResult ApiSetCameraTarget(void* context, ModwinEntityHandle entity) noexcept;
+			static ModwinResult MODWIN_ABI_CALL ApiSetCameraTarget(void* context, ModwinEntityHandle entity) noexcept;
 
-			static ModwinResult ApiSetCameraZoom(void* context, float targetZoom);
+			static ModwinResult MODWIN_ABI_CALL ApiSetCameraZoom(void* context, float targetZoom);
 
-			static uint32_t ApiGetMapObjectCount(void* engine_context);
+			static uint32_t MODWIN_ABI_CALL ApiGetMapObjectCount(void* engine_context);
 
-			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
 				char* out_value,
 				uint32_t out_capacity);
 
-			static ModwinResult ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
 
-			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
 				char* out_value,
 				uint32_t out_capacity);
 
