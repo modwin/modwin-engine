@@ -18,6 +18,8 @@ namespace Modwin
 		const char* weaponTexture = "";
 		const char* playerTexture = "player";
 		const char* sfxId = "";
+		int windupFrames = 0;
+		int activeFrames = 0;
 		int frameCount = 1;
 		int frameDurationMs = 80;
 		ModwinVec2 spriteSize{ 64.0F, 64.0F };
@@ -64,7 +66,7 @@ namespace Modwin
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
-			[[nodiscard]] bool IsActiveFrame() const noexcept { return m_AttackTimer > static_cast<float>(m_ActiveFrames); }
+			[[nodiscard]] bool IsActiveFrame() const noexcept;
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
