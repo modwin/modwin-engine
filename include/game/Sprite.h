@@ -41,8 +41,14 @@ namespace Modwin
 
 			[[nodiscard]] size_t GetSavedStateIndex() const noexcept { return m_SavedStateIndex; }
 
+			static ModwinEntityCommand MakeKinematicCommand(ModwinEntityHandle entity, float x, float y) noexcept;
+
+			static ModwinEntityCommand MakeAnimationCommand(
+				ModwinEntityHandle entity, uint32_t row, uint32_t frames, uint32_t durationMs) noexcept;
+
 		private:
 			SpriteType m_Type;
+
 			bool m_PendingDestroy = false;
 			ModwinEntityHandle m_Handle = MODWIN_INVALID_ENTITY_HANDLE;
 			size_t m_SavedStateIndex;
