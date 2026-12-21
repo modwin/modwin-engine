@@ -114,6 +114,8 @@ namespace Modwin
 				const ModwinEntityCommand* commands,
 				uint32_t commandCount) noexcept;
 
+			static ModwinResult MODWIN_ABI_CALL ApiGetEntityCollisionBounds(void* engine_context, ModwinEntityHandle handle, ModwinRect out_bounds);
+
 			static ModwinResult MODWIN_ABI_CALL ApiPlayMusic(void* engine_context, const char* sound_id);
 
 			static ModwinResult MODWIN_ABI_CALL ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
