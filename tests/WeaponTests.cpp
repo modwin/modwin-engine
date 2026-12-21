@@ -106,6 +106,24 @@ int main()
 		NearlyEqual(attackHitbox.minimum.x, -42.0F) && NearlyEqual(attackHitbox.maximum.x, 10.0F),
 		"A left-facing hitbox should extend outward from the collider's left edge.");
 
+	Modwin::Weapon upwardWeapon(Modwin::WeaponType::Sword);
+	passed &= Check(upwardWeapon.TryAttack(engine, 1U, {10.0F, 20.0F}, 0U), "An upward sword swing should start.");
+	upwardWeapon.Update(0.15F, engine, 1U);
+	passed &= Check(upwardWeapon.GetHitbox(playerBounds, attackHitbox), "An upward swing should have an active hitbox.");
+	passed &= Check(
+		NearlyEqual(attackHitbox.minimum.x, 2.0F) && NearlyEqual(attackHitbox.maximum.x, 42.0F) &&
+		NearlyEqual(attackHitbox.minimum.y, -32.0F) && NearlyEqual(attackHitbox.maximum.y, 20.0F),
+		"An upward hitbox should extend from the collider's top edge.");
+
+	Modwin::Weapon downwardWeapon(Modwin::WeaponType::Sword);
+	passed &= Check(downwardWeapon.TryAttack(engine, 1U, {10.0F, 20.0F}, 2U), "A downward sword swing should start.");
+	downwardWeapon.Update(0.15F, engine, 1U);
+	passed &= Check(downwardWeapon.GetHitbox(playerBounds, attackHitbox), "A downward swing should have an active hitbox.");
+	passed &= Check(
+		NearlyEqual(attackHitbox.minimum.x, 2.0F) && NearlyEqual(attackHitbox.maximum.x, 42.0F) &&
+		NearlyEqual(attackHitbox.minimum.y, 44.0F) && NearlyEqual(attackHitbox.maximum.y, 96.0F),
+		"A downward hitbox should extend from the collider's bottom edge.");
+
 	Modwin::Weapon bow(Modwin::WeaponType::Bow);
 	passed &= Check(bow.TryAttack(engine, 1U, {10.0F, 20.0F}, 3U), "A bow attack should start.");
 	bow.Update(0.23F, engine, 1U);
