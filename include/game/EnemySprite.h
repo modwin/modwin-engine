@@ -5,6 +5,19 @@
 
 namespace Modwin
 {
+	struct EnemySpecs
+	{
+		const float ACCELERATION = 1200.0F;
+		const float DECELERATION = 1600.0F;
+		const ModwinVec2 COLLISION_OFFSET = { 15.0F, 20.0F };
+		const ModwinVec2 COLLISION_SIZE = { 24.0F, 24.0F };
+		const float MAXIMUM_SPEED = 180.0F;
+		const uint32_t FLIP_MODE = MODWIN_FLIP_NONE;
+		const ModwinVec2 SPRITE_SIZE = { 32.0F, 32.0F };
+		const uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
+		uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
+	};
+
 	class EnemySprite : public Sprite
 	{
 		public:
@@ -13,6 +26,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
+			int m_Hp;
 			Vector2D m_SpawnPoint;
 	};
 }
