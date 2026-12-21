@@ -272,7 +272,7 @@
     <property name="texture" value="longsword"/>
    </properties>
   </object>
-  <object id="17" name="forest_slime" type="enemy" x="1202" y="615">
+  <object id="17" name="slime" type="enemy" x="1202" y="615">
    <properties>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="3"/>
