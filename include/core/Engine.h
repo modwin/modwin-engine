@@ -62,15 +62,6 @@ namespace Modwin
 
 			[[nodiscard]] bool ValidateGameApi(const ModwinGameApi& gameApi) const;
 
-			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
-				char* out_value,
-				uint32_t out_capacity);
-
-			static ModwinResult ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
-				const char* texture_id);
-
-			static ModwinResult ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
-
 			void BuildEngineApi() noexcept;
 
 			bool HandleGameResult(ModwinResult result, const char* operation);
@@ -110,6 +101,11 @@ namespace Modwin
 			static ModwinResult MODWIN_ABI_CALL ApiDestroyEntity(
 				void* context, ModwinEntityHandle entity) noexcept;
 
+			static ModwinResult ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
+				const char* texture_id);
+
+			static ModwinResult ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
+
 			static ModwinResult MODWIN_ABI_CALL ApiGetEntityPosition(
 				void* context, ModwinEntityHandle entity, ModwinVec2* position) noexcept;
 
@@ -122,17 +118,21 @@ namespace Modwin
 
 			static ModwinResult ApiPlaySFX(void* engine_context, const char* sound_id, float volume);
 
+			static ModwinResult ApiSetCameraTarget(void* context, ModwinEntityHandle entity) noexcept;
+
+			static ModwinResult ApiSetCameraZoom(void* context, float targetZoom);
+
 			static uint32_t ApiGetMapObjectCount(void* engine_context);
 
-			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+			static ModwinResult ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
 				char* out_value,
 				uint32_t out_capacity);
 
 			static ModwinResult ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
 
-			static ModwinResult ApiSetCameraTarget(void* context, ModwinEntityHandle entity) noexcept;
-
-			static ModwinResult ApiSetCameraZoom(void* context, float targetZoom);
+			static ModwinResult ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+				char* out_value,
+				uint32_t out_capacity);
 
 			AudioManager m_AudioManager;
 			ModwinGameApi m_GameApi{};
