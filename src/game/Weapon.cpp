@@ -3,18 +3,19 @@
 
 namespace Modwin
 {
-	const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept
+	const WeaponSpec& GetWeaponSpec(WeaponType type, bool hasHit) noexcept
 	{
+		const auto sfxId = hasHit ? "sword_hit_entity" : "sword_attack";
 		static constexpr WeaponSpec kNone{};
-		static constexpr WeaponSpec kSword{
-			"longsword", "player_slash", "sword_attack", 6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
+		static WeaponSpec kSword{
+			"longsword", "player_slash", sfxId, 6, 70, { 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F,
 			false
 		};
-		static constexpr WeaponSpec kSpear{
-			"spear", "player_thrust", "sword_attack", 8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
+		static const WeaponSpec kSpear{
+			"spear", "player_thrust", sfxId, 8, 65, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
 		};
-		static constexpr WeaponSpec kBow{
-			"bow", "player_bow", "sword_attack", 13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
+		static const WeaponSpec kBow{
+			"bow", "player_bow", sfxId, 13, 55, { 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
 		};
 
 		switch (type)
@@ -48,7 +49,7 @@ namespace Modwin
 			return false;
 		}
 		ModwinResult result = MODWIN_RESULT_OK;
-		const auto& spec = GetWeaponSpec(m_Type);
+		const auto& spec = GetWeaponSpec(m_Type, m_SwingHasHit);
 
 		if (engine.set_entity_texture(engine.engine_context, playerHandle, spec.playerTexture) != MODWIN_RESULT_OK)
 		{
@@ -89,6 +90,7 @@ namespace Modwin
 		commands[1].entity = weaponHandle;
 		commands[1].data0 = facingRow;
 		commands[1].data1 = spec.frameCount;
+		m_ActiveFrames = spec.frameDurationMs * 2;
 		commands[1].data2 = spec.frameDurationMs;
 
 		result = engine.submit_entity_commands(
