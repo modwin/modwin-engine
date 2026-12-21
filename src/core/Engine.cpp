@@ -468,6 +468,7 @@ namespace Modwin
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
 		m_EngineApi.check_entity_overlap = &Engine::ApiCheckEntityOverlap;
+		m_EngineApi.get_entity_collision_bounds = &Engine::ApiGetEntityCollisionBounds;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -692,6 +693,12 @@ namespace Modwin
 		}
 	}
 
+	ModwinResult MODWIN_ABI_CALL Engine::ApiGetEntityCollisionBounds(void* engine_context, ModwinEntityHandle handle,
+		ModwinRect* out_bounds)
+	{
+		return MODWIN_RESULT_OK;;
+	}
+
 	ModwinResult MODWIN_ABI_CALL Engine::ApiSetCameraZoom(void* context, float targetZoom)
 	{
 		if (context == nullptr)
@@ -844,6 +851,7 @@ namespace Modwin
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 		auto* engine = static_cast<Engine*>(engine_context);;
+
 		return MODWIN_RESULT_OK;
 	}
 
