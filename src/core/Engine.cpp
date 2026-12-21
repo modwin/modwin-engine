@@ -696,6 +696,15 @@ namespace Modwin
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetEntityCollisionBounds(void* engine_context, ModwinEntityHandle handle,
 		ModwinRect* out_bounds)
 	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
+		if (!engine->m_RuntimeWorld.GetCollisionBounds(handle, out_bounds))
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
 		return MODWIN_RESULT_OK;;
 	}
 
