@@ -70,7 +70,6 @@ namespace Modwin
 		if (!m_AudioManager.Init())
 		{
 			Log::GetCoreLogger()->error("Failed to initialize AudioManager.");
-
 		}
 
 		if (!LoadSfx())
@@ -851,17 +850,6 @@ namespace Modwin
 		}
 		auto* engine = static_cast<Engine*>(engine_context);
 		return engine->m_RuntimeWorld.SetTexture(entity, texture_id) ? MODWIN_RESULT_OK : MODWIN_RESULT_INTERNAL_ERROR;
-	}
-
-	ModwinResult Engine::ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b)
-	{
-		if (engine_context == nullptr)
-		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
-		}
-		auto* engine = static_cast<Engine*>(engine_context);;
-
-		return MODWIN_RESULT_OK;
 	}
 
 	void Engine::HandlePlayModeTransition()
