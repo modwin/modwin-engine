@@ -150,9 +150,11 @@ typedef struct ModwinEngineApi
 	uint32_t struct_size;
 	void* engine_context;
 
+	// Exposes engine logging
 	void (MODWIN_ABI_CALL * log)(
 		void* engine_context, uint32_t level, const char* utf8_message);
 
+	// Input related
 	uint8_t (MODWIN_ABI_CALL * input_key_down)(
 		void* engine_context, uint32_t key_code);
 
@@ -184,6 +186,7 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * set_entity_texture)(
 		void* engine_context, ModwinEntityHandle entity, const char* texture_id);
 
+	// Camera related queries (Camera2D)
 	ModwinResult (MODWIN_ABI_CALL * set_camera_target)(
 		void* engine_context, ModwinEntityHandle entity);
 
