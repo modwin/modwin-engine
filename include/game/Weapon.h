@@ -27,7 +27,7 @@ namespace Modwin
 		bool isRanged = false;
 	};
 
-	const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept;
+	const WeaponSpec& GetWeaponSpec(WeaponType type, bool hasHit) noexcept;
 
 	[[nodiscard]] inline std::string_view WeaponTypeToString(WeaponType weapon) noexcept
 	{
@@ -64,6 +64,8 @@ namespace Modwin
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
+			[[nodiscard]] bool IsActiveFrame() const noexcept { return m_AttackTimer > static_cast<float>(m_ActiveFrames); }
+
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
 			void Cancel(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle = MODWIN_INVALID_ENTITY_HANDLE);
@@ -73,6 +75,7 @@ namespace Modwin
 		private:
 			bool m_SwingHasHit = false;
 			float m_AttackTimer = 0.0F;
+			int m_ActiveFrames = 0;
 			WeaponType m_Type = WeaponType::None;
 			ModwinEntityHandle m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
 	};
