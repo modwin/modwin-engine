@@ -1,7 +1,8 @@
+#include <SDL3_image/SDL_image.h>
+
 #include "graphics/TextureManager.h"
 #include "Log.h"
 #include "core/ResourcePaths.h"
-#include <SDL3_image/SDL_image.h>
 
 namespace Modwin
 {
