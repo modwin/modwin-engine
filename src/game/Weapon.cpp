@@ -9,7 +9,7 @@ namespace Modwin
 		static constexpr WeaponSpec kNone{};
 		static constexpr WeaponSpec kSword{
 			"longsword", "player_slash", "sword_attack", "sword_hit_entity", 2, 4, 6, 70,
-			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 52.0F, 40.0F, false
+			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 38.0F, 40.0F, false
 		};
 		static constexpr WeaponSpec kSpear{
 			"spear", "player_thrust", "sword_attack", "sword_hit_entity", 3, 5, 8, 65,
