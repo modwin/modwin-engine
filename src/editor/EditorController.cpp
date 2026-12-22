@@ -1,7 +1,7 @@
-#include "editor/EditorController.h"
-
 #include <SDL3/SDL.h>
 #include <imgui.h>
+
+#include "editor/EditorController.h"
 
 namespace Modwin
 {
@@ -32,8 +32,8 @@ namespace Modwin
 			mouseX,
 			mouseY,
 			viewport,
-			state.camera.x,
-			state.camera.y,
+			state.camera.position.X,
+			state.camera.position.Y,
 			state.camera.zoom,
 			document.map.GetTileWidth(),
 			document.map.GetTileHeight(),
