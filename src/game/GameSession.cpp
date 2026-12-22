@@ -83,27 +83,18 @@ namespace Modwin
 				state.name = obj.name ? obj.name : "";
 				state.position = obj.position;
 				state.size = obj.size;
-				char weaponBuffer[256]{};
-				char textureBuffer[256]{};
-				ModwinResult result = m_Engine->get_map_object_property(
-					m_Engine->engine_context,
-					i,
-					"texture",
-					textureBuffer,
-					static_cast<uint32_t>(sizeof(textureBuffer)));
+				char keyBuffer[256]{};
+				char dataBuffer[256]{};
+				uint32_t propertyCount[256]{};
+
+				ModwinResult result = m_Engine->get_map_object_property_count(m_Engine->engine_context, i,propertyCount);
 				if (result == MODWIN_RESULT_OK)
 				{
-					state.textureId = textureBuffer;
+					GetMapObjectProperties(i, propertyCount, keyBuffer, dataBuffer);
 				}
-				result = m_Engine->get_map_object_property(
-					m_Engine->engine_context,
-					i,
-					"weapon",
-					weaponBuffer,
-					static_cast<uint32_t>(sizeof(weaponBuffer)));
-				if (result == MODWIN_RESULT_OK)
+				else
 				{
-					state.weaponType = weaponBuffer;
+					m_Engine->log(m_Engine->engine_context, MODWIN_LOG_ERROR,"Failed to get map object property count");
 				}
 
 				m_SavedStates.push_back(std::move(state));
