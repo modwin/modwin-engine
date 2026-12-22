@@ -467,6 +467,7 @@ namespace Modwin
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
 		m_EngineApi.get_entity_collision_bounds = &Engine::ApiGetEntityCollisionBounds;
+		m_EngineApi.get_map_object_property_at = &Engine::ApiGetMapObjectPropertyAt;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -782,6 +783,17 @@ namespace Modwin
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 		out_value = objects.properties[key].data();
+		return MODWIN_RESULT_OK;
+	}
+
+	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyAt(void* engine_context, uint32_t object_index,
+		uint32_t property_index, char* out_key, uint32_t key_capacity, char* out_value, uint32_t value_capacity)
+	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+		auto* engine = static_cast<Engine*>(engine_context);
 		return MODWIN_RESULT_OK;
 	}
 
