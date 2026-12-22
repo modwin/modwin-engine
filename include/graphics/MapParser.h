@@ -10,33 +10,37 @@
 #include <string>
 #include <tinyxml2.h>
 
-#include "MapMetaData.h"
-
 namespace Modwin
 {
 	class MapParser
 	{
-	public:
-		static MapParser* GetInstance();
+		public:
+			static MapParser* GetInstance();
 
-		void Clean();
-		bool LoadMap(const std::string& id, const std::string& fileName);
-		[[nodiscard]] TileMap* GetTileMap(const std::string& id) noexcept;
-		bool Parse(const std::string& id, const std::string& source);
-		[[nodiscard]] static std::optional<TileMap> LoadFromFile(
-			const std::filesystem::path& source);
+			void Clean();
 
-		static std::optional<Tileset> ParseTileSet(const tinyxml2::XMLElement* tilesetElement);
-		static std::optional<TileLayer> ParseTileLayer(
-			const tinyxml2::XMLElement* layerElement, int mapTileWidth);
+			bool LoadMap(const std::string& id, const std::string& fileName);
 
-		static void ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap);
-		void static ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap);
+			[[nodiscard]] TileMap* GetTileMap(const std::string& id) noexcept;
 
-	private:
-		MapParser() = default;
+			bool Parse(const std::string& id, const std::string& source);
 
-		std::map<std::string, std::unique_ptr<TileMap>> m_Maps;
+			[[nodiscard]] static std::optional<TileMap> LoadFromFile(
+				const std::filesystem::path& source);
+
+			static std::optional<Tileset> ParseTileSet(const tinyxml2::XMLElement* tilesetElement);
+
+			static std::optional<TileLayer> ParseTileLayer(
+				const tinyxml2::XMLElement* layerElement, int mapTileWidth);
+
+			static void ParseMapObject(const tinyxml2::XMLElement* objElement, TileMap& tileMap);
+
+			void static ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap);
+
+		private:
+			MapParser() = default;
+
+			std::map<std::string, std::unique_ptr<TileMap> > m_Maps;
 	};
 }
 
