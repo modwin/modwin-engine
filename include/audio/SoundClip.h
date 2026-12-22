@@ -28,6 +28,7 @@ namespace Modwin
 			}
 
 			SoundClip(const SoundClip&) = delete;
+
 			SoundClip& operator=(const SoundClip&) = delete;
 
 			SoundClip(SoundClip&& other) noexcept

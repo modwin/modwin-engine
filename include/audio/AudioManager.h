@@ -13,18 +13,25 @@ namespace Modwin
 	{
 		public:
 			AudioManager() = default;
+
 			~AudioManager() = default;;
 
 			bool Init();
+
 			void Update();
+
 			void Shutdown();
 
 			bool PlayMusic(const std::string& path, bool loop = true);
+
 			void SetMusicVolume(float volume);
 
 			void PlaySfx(const std::string& soundId, float volume = 1.0);
+
 			void SetSfxVolume(float volume);
+
 			bool LoadSfx(const std::string& soundId, const std::filesystem::path& path);
+
 			bool LoadMusic(const std::string& path);
 
 		private:

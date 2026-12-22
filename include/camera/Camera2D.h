@@ -9,7 +9,7 @@ namespace Modwin
 	class Camera2D
 	{
 		public:
-			Vector2D position{0.0F, 0.0F};
+			Vector2D position{ 0.0F, 0.0F };
 			float zoom = 1.0F;
 
 			[[nodiscard]] float GetVisibleWidth(const MapViewport& vp) const noexcept
