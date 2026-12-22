@@ -466,7 +466,6 @@ namespace Modwin
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
-		m_EngineApi.check_entity_overlap = &Engine::ApiCheckEntityOverlap;
 		m_EngineApi.get_entity_collision_bounds = &Engine::ApiGetEntityCollisionBounds;
 	}
 
@@ -562,8 +561,6 @@ namespace Modwin
 	ModwinEntityHandle MODWIN_ABI_CALL Engine::ApiCreateEntity(
 		void* context, const ModwinEntityCreateInfo* createInfo) noexcept
 	{
-		// Log::GetCoreLogger()->info("Trying to spawn entity = {} at position X = {}, Y = {}", createInfo->texture_id,
-		// 	createInfo->position.x, createInfo->position.y);
 		if (context == nullptr || createInfo == nullptr ||
 		    createInfo->struct_size < MODWIN_ENTITY_CREATE_INFO_V1_SIZE ||
 		    (createInfo->flags & ~MODWIN_ENTITY_HAS_KINEMATIC_BODY) != 0U ||
@@ -578,6 +575,12 @@ namespace Modwin
 		    !std::isfinite(createInfo->acceleration) || createInfo->acceleration < 0.0F ||
 		    !std::isfinite(createInfo->deceleration) || createInfo->deceleration < 0.0F)
 		{
+			if (context != nullptr)
+			{
+				Log::GetCoreLogger()->error(
+					"Tried to create entity: {} but failed because because createInfo contained invalid data.",
+					createInfo->texture_id);
+			}
 			return MODWIN_INVALID_ENTITY_HANDLE;
 		}
 		try
@@ -586,6 +589,8 @@ namespace Modwin
 		}
 		catch (...)
 		{
+			Log::GetCoreLogger()->error("Tried to create entity: {} but failed at RuntimeWorld couldnt create it.",
+				createInfo->texture_id);
 			return MODWIN_INVALID_ENTITY_HANDLE;
 		}
 	}
@@ -702,6 +707,7 @@ namespace Modwin
 		auto* engine = static_cast<Engine*>(engine_context);
 		if (!engine->m_RuntimeWorld.GetCollisionBounds(handle, out_bounds))
 		{
+			Log::GetCoreLogger()->error("Unable to get CollisionBounds for entity {}, {}", handle);
 			return MODWIN_RESULT_NOT_FOUND;
 		}
 		return MODWIN_RESULT_OK;;
