@@ -4,9 +4,6 @@
 #include <string>
 #include <unordered_map>
 #include <optional>
-#include <sstream>
-
-#include "physics/Vector2D.h"
 
 namespace Modwin
 {
@@ -15,6 +12,5 @@ namespace Modwin
 		std::optional<std::filesystem::path> music;
 		std::unordered_map<std::string, std::string> properties;
 	};
-
 }
 #endif //MODWIN_ENGINE_MAPMETADATA_H
