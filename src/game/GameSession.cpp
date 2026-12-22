@@ -259,7 +259,7 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	void GameSession::GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out, char* data_out)
+	void GameSession::GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out, char* data_out) const
 	{
 		for (uint32_t i = 0; i < *property_count; ++i)
 		{
