@@ -3,7 +3,6 @@
 #include "Log.h"
 #include "core/ResourcePaths.h"
 
-#include <cstdint>
 #include <exception>
 #include <iostream>
 #include <limits>
@@ -14,7 +13,7 @@
 #include <vector>
 
 #include "graphics/MapMetaData.h"
-#include "graphics/MapObject.h"
+#include "game/MapObject.h"
 
 namespace Modwin
 {
