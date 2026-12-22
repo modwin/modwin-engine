@@ -23,8 +23,7 @@ namespace Modwin
 
 		ImGui::SetNextWindowPos(ImVec2(0.0F, 0.0F));
 		ImGui::SetNextWindowSize(ImVec2(actualSidebarWidth, displaySize.y));
-		constexpr ImGuiWindowFlags sidebarFlags =
-				ImGuiWindowFlags_NoSavedSettings;
+		constexpr ImGuiWindowFlags sidebarFlags = ImGuiWindowFlags_NoSavedSettings;
 		ImGui::Begin("Modwin Editor", nullptr, sidebarFlags);
 
 		if (ImGui::RadioButton("Edit", state.mode == EditorMode::Edit))
