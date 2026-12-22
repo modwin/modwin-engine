@@ -78,6 +78,7 @@ add_library(modwin_gameplay STATIC
         src/game/Weapon.cpp
         src/game/PlayerSprite.cpp
         src/game/EnemySprite.cpp
+        src/game/CollectibleSprite.cpp
         src/game/Sprite.cpp
 )
 
