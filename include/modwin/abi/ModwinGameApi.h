@@ -216,7 +216,10 @@ typedef struct ModwinEngineApi
 	ModwinResult (MODWIN_ABI_CALL * get_map_object_property)(
 		void* engine_context, uint32_t index, const char* key, char* out_value, uint32_t out_capacity);
 
-	ModwinResult (* get_map_object_property_at)(
+	ModwinResult (MODWIN_ABI_CALL * get_map_object_property_count)(
+		void* engine_context, uint32_t object_index, uint32_t* out_count);
+
+	ModwinResult (MODWIN_ABI_CALL * get_map_object_property_at)(
 		void* engine_context, uint32_t object_index, uint32_t property_index, char* out_key, uint32_t key_capacity,
 		char* out_value, uint32_t value_capacity);
 } ModwinEngineApi;
