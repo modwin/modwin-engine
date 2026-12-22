@@ -12,7 +12,7 @@
 #include <utility>
 #include <vector>
 
-#include "graphics/MapMetaData.h"
+#include "game/MapMetaData.h"
 #include "game/MapObject.h"
 
 namespace Modwin
