@@ -259,6 +259,15 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
+	void GameSession::GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out, char* data_out)
+	{
+		for (uint32_t i = 0; i < *property_count; ++i)
+		{
+			m_Engine->get_map_object_property_at(m_Engine->engine_context, obj_index, i,
+				key_out, sizeof(key_out), data_out, sizeof(data_out));
+		}
+	}
+
 	ModwinResult MODWIN_ABI_CALL GameSession::InitializeCallback(
 		void* context, const ModwinEngineApi* engineApi) noexcept
 	{
