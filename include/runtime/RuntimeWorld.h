@@ -29,7 +29,7 @@ namespace Modwin
 			[[nodiscard]] bool SetPosition(
 				ModwinEntityHandle handle, Vector2D position) noexcept;
 
-			[[nodiscard ]] bool GetCollisionBounds(ModwinEntityHandle, ModwinRect* out_bounds);
+			[[nodiscard ]] bool GetCollisionBounds(ModwinEntityHandle handle, ModwinRect* out_bounds);
 
 			[[nodiscard]] bool SetKinematicInput(
 				ModwinEntityHandle handle, Vector2D direction) noexcept;
