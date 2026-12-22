@@ -7,8 +7,8 @@ namespace Modwin
 	bool MapViewport::Contains(const float screenX, const float screenY) const noexcept
 	{
 		return width > 0.0F && height > 0.0F &&
-			screenX >= x && screenX < x + width &&
-			screenY >= y && screenY < y + height;
+		       screenX >= x && screenX < x + width &&
+		       screenY >= y && screenY < y + height;
 	}
 
 	std::optional<TileCoordinate> ScreenToTile(
@@ -24,7 +24,7 @@ namespace Modwin
 		const int mapHeight) noexcept
 	{
 		if (!viewport.Contains(screenX, screenY) || zoom <= 0.0F ||
-			tileWidth <= 0 || tileHeight <= 0 || mapWidth <= 0 || mapHeight <= 0)
+		    tileWidth <= 0 || tileHeight <= 0 || mapWidth <= 0 || mapHeight <= 0)
 		{
 			return std::nullopt;
 		}
@@ -39,6 +39,6 @@ namespace Modwin
 			return std::nullopt;
 		}
 
-		return TileCoordinate{column, row};
+		return TileCoordinate{ column, row };
 	}
 }

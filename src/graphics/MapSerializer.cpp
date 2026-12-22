@@ -60,7 +60,7 @@ namespace Modwin
 		const TileMap& map, const std::filesystem::path& destination)
 	{
 		if (destination.empty() || map.GetWidth() <= 0 || map.GetHeight() <= 0 ||
-			map.GetTileWidth() <= 0 || map.GetTileHeight() <= 0)
+		    map.GetTileWidth() <= 0 || map.GetTileHeight() <= 0)
 		{
 			Log::GetCoreLogger()->error("Cannot save a map with an invalid path or dimensions.");
 			return false;
@@ -81,7 +81,7 @@ namespace Modwin
 		mapElement->SetAttribute("nextlayerid", static_cast<unsigned int>(map.GetLayers().size() + 1U));
 		document.InsertEndChild(mapElement);
 
-		for (const Tileset& tileset : map.GetTilesets())
+		for (const Tileset& tileset: map.GetTilesets())
 		{
 			auto* tilesetElement = document.NewElement("tileset");
 			tilesetElement->SetAttribute("firstgid", tileset.firstId);
@@ -98,7 +98,7 @@ namespace Modwin
 		}
 
 		int layerId = 1;
-		for (const TileLayer& layer : map.GetLayers())
+		for (const TileLayer& layer: map.GetLayers())
 		{
 			auto* layerElement = document.NewElement("layer");
 			layerElement->SetAttribute("id", layerId++);
@@ -113,8 +113,8 @@ namespace Modwin
 				for (int column = 0; column < layer.GetWidth(); ++column)
 				{
 					const auto index = static_cast<std::size_t>(row) *
-						static_cast<std::size_t>(layer.GetWidth()) +
-						static_cast<std::size_t>(column);
+					                   static_cast<std::size_t>(layer.GetWidth()) +
+					                   static_cast<std::size_t>(column);
 					csv << tiles[index];
 					if (column + 1 < layer.GetWidth() || row + 1 < layer.GetHeight())
 					{

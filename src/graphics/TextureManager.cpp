@@ -73,7 +73,7 @@ namespace Modwin
 
 	void TextureManager::Clean()
 	{
-		for (const auto& [id, texture] : m_Textures)
+		for (const auto& [id, texture]: m_Textures)
 		{
 			(void)id;
 			SDL_DestroyTexture(texture);
@@ -108,8 +108,8 @@ namespace Modwin
 			return;
 		}
 
-		const SDL_FRect source = {0, 0, width, height};
-		const SDL_FRect destination = {x, y, width, height};
+		const SDL_FRect source = { 0, 0, width, height };
+		const SDL_FRect destination = { x, y, width, height };
 		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, 0, nullptr, flipMode);
 	}
 
@@ -122,8 +122,8 @@ namespace Modwin
 			return;
 		}
 
-		const SDL_FRect source = {width * frame, height * spriteRow, width, height};
-		const SDL_FRect destination = {x, y, width, height};
+		const SDL_FRect source = { width * frame, height * spriteRow, width, height };
+		const SDL_FRect destination = { x, y, width, height };
 		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, 0, nullptr, flipMode);
 	}
 
@@ -137,8 +137,8 @@ namespace Modwin
 		}
 
 		const auto size = static_cast<float>(tileWidth);
-		const SDL_FRect source = {size * frame, size * row, size, size};
-		const SDL_FRect destination = {x, y, size, size};
+		const SDL_FRect source = { size * frame, size * row, size, size };
+		const SDL_FRect destination = { x, y, size, size };
 		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, 0, nullptr, flipMode);
 	}
 }

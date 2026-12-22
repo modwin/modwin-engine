@@ -128,9 +128,9 @@ namespace Modwin
 			     objElem != nullptr;
 			     objElem = objElem->NextSiblingElement("object"))
 			{
-				ParseMapObject(objElem,tileMap);
+				ParseMapObject(objElem, tileMap);
 			}
-			Log::GetCoreLogger()->info("Parsing map objects." );
+			Log::GetCoreLogger()->info("Parsing map objects.");
 		}
 
 		if (tileMap.GetLayers().empty())
@@ -302,18 +302,18 @@ namespace Modwin
 			for (const auto* p = props->FirstChildElement("property"); p; p = p->NextSiblingElement("property"))
 			{
 				if (p->Attribute("name") != nullptr && p->Attribute("value") != nullptr)
-				obj.properties[p->Attribute("name")] = p->Attribute("value");
+					obj.properties[p->Attribute("name")] = p->Attribute("value");
 			}
 		}
 		Log::GetCoreLogger()->info("Adding object {}, {} to current Tilemap.", obj.name, obj.type);
 		tileMap.AddObject(obj);
-
 	}
 
 	void MapParser::ParseMapMetaData(const tinyxml2::XMLElement* propertiesElement, TileMap& tileMap)
 	{
 		MapMetaData metaData;
-		for (const auto* property = propertiesElement->FirstChildElement("property");property != nullptr; property = property->NextSiblingElement("property"))
+		for (const auto* property = propertiesElement->FirstChildElement("property"); property != nullptr;
+		     property = property->NextSiblingElement("property"))
 		{
 			if (property != nullptr)
 			{
@@ -326,7 +326,8 @@ namespace Modwin
 				if (std::string(name) == "music")
 				{
 					metaData.music = std::filesystem::path(value);
-					Log::GetCoreLogger()->info("Saved music path to tilemap metadata {}.", metaData.music.value().string());
+					Log::GetCoreLogger()->info("Saved music path to tilemap metadata {}.",
+						metaData.music.value().string());
 				}
 				else if (name != nullptr && value != nullptr)
 				{
