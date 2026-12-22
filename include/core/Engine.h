@@ -104,8 +104,6 @@ namespace Modwin
 			static ModwinResult MODWIN_ABI_CALL ApiSetEntityTexture(void* engine_context, ModwinEntityHandle entity,
 				const char* texture_id);
 
-			static ModwinResult MODWIN_ABI_CALL ApiCheckEntityOverlap(void* engine_context, ModwinRect entity_a, ModwinRect entity_b);
-
 			static ModwinResult MODWIN_ABI_CALL ApiGetEntityPosition(
 				void* context, ModwinEntityHandle entity, ModwinVec2* position) noexcept;
 
@@ -114,7 +112,8 @@ namespace Modwin
 				const ModwinEntityCommand* commands,
 				uint32_t commandCount) noexcept;
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetEntityCollisionBounds(void* engine_context, ModwinEntityHandle handle, ModwinRect out_bounds);
+			static ModwinResult MODWIN_ABI_CALL ApiGetEntityCollisionBounds(void* engine_context,
+				ModwinEntityHandle handle, ModwinRect* out_bounds);
 
 			static ModwinResult MODWIN_ABI_CALL ApiPlayMusic(void* engine_context, const char* sound_id);
 
@@ -126,13 +125,16 @@ namespace Modwin
 
 			static uint32_t MODWIN_ABI_CALL ApiGetMapObjectCount(void* engine_context);
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperties(void* engine_context, uint32_t index,
+				const char* key,
 				char* out_value,
 				uint32_t out_capacity);
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object);
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObject(void* engine_context, uint32_t index,
+				ModwinMapObject* out_object);
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperty(void* engine_context, uint32_t index,
+				const char* key,
 				char* out_value,
 				uint32_t out_capacity);
 
