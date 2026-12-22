@@ -91,8 +91,6 @@ typedef struct ModwinMapObject
 	const char* type;
 	ModwinVec2 position;
 	ModwinVec2 size;
-	int hp;
-	int windup_frames;
 } ModwinMapObject;
 
 typedef struct ModwinMapInfo
