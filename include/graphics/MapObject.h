@@ -11,7 +11,7 @@
 namespace Modwin
 {
 	struct MapObject // Map specific objects for each level.
-{
+	{
 		int id;
 		std::string name; // Entity specific name Door_1/Player spawn etc.
 		std::string type; // Entity type etc.
@@ -19,6 +19,6 @@ namespace Modwin
 		Vector2D position; // X and Y pos pixel coordinates on map
 		Vector2D size;
 		std::unordered_map<std::string, std::string> properties;
-};
+	};
 }
 #endif //MODWIN_ENGINE_MAPOBJECT_H
