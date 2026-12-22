@@ -82,8 +82,6 @@ namespace Modwin
 				state.type = obj.type ? obj.type : "";
 				state.name = obj.name ? obj.name : "";
 				state.position = obj.position;
-				state.windupFrames = obj.windup_frames ? obj.windup_frames : 0;;
-				state.hp = obj.hp ? obj.hp : 0;
 				state.size = obj.size;
 				char weaponBuffer[256]{};
 				char textureBuffer[256]{};
@@ -106,16 +104,6 @@ namespace Modwin
 				if (result == MODWIN_RESULT_OK)
 				{
 					state.weaponType = weaponBuffer;
-				}
-				result = m_Engine->get_map_object_property(
-					m_Engine->engine_context,
-					i,
-					"hp",
-					textureBuffer,
-					static_cast<uint32_t>(sizeof(textureBuffer)));
-				if (result == MODWIN_RESULT_OK)
-				{
-					state.hp = obj.hp;
 				}
 
 				m_SavedStates.push_back(std::move(state));
