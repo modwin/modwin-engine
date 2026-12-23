@@ -1,6 +1,6 @@
 #include "graphics/MapParser.h"
 
-#include "Log.h"
+#include "util/Log.h"
 #include "core/ResourcePaths.h"
 
 #include <exception>

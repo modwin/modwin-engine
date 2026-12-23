@@ -1,6 +1,6 @@
 #include "core/Engine.h"
 
-#include "Log.h"
+#include "util/Log.h"
 #include "graphics/MapDocument.h"
 #include "graphics/MapParser.h"
 #include "graphics/TextureManager.h"
