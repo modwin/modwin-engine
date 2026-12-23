@@ -17,6 +17,8 @@ namespace Modwin
 		public:
 			NPC();
 
+			void Update(float deltaTime, Vector2D position);
+
 		private:
 			NPCState m_State;
 			EnemySprite m_Entity;
