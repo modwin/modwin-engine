@@ -11,6 +11,8 @@ namespace Modwin
 			CollectibleSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
 				size_t index);
 
+			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
+
 		private:
 			Vector2D m_SpawnPoint;
 	};
