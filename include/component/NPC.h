@@ -18,6 +18,7 @@ namespace Modwin
 			NPC();
 
 		private:
+			NPCState m_State;
 			EnemySprite m_Entity;
 	};
 }
