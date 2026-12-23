@@ -1,0 +1,4 @@
+#ifndef MODWIN_ENGINE_NPC_H
+#define MODWIN_ENGINE_NPC_H
+
+#endif //MODWIN_ENGINE_NPC_H
