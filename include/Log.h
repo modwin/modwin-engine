@@ -6,24 +6,22 @@
 
 namespace Modwin
 {
-
 	class Log
 	{
-	public:
-		Log();
+		public:
+			Log();
 
-		static void Init();
+			static void Init();
 
-		inline static std::shared_ptr<spdlog::logger>& GetCoreLogger();
+			inline static std::shared_ptr<spdlog::logger>& GetCoreLogger();
 
-		inline static std::shared_ptr<spdlog::logger>& GetClientLogger();
+			inline static std::shared_ptr<spdlog::logger>& GetClientLogger();
 
-		~Log();
+			~Log();
 
-	private:
-		static std::shared_ptr<spdlog::logger> s_CoreLogger;
-		static std::shared_ptr<spdlog::logger> s_ClientLogger;
-
+		private:
+			static std::shared_ptr<spdlog::logger> s_CoreLogger;
+			static std::shared_ptr<spdlog::logger> s_ClientLogger;
 	};
 
 	std::shared_ptr<spdlog::logger>& Log::GetCoreLogger()
@@ -35,9 +33,6 @@ namespace Modwin
 	{
 		return s_ClientLogger;
 	}
-
-
 } // Modwin
 
 #endif
-
