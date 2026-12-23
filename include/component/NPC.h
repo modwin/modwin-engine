@@ -4,6 +4,14 @@
 
 namespace Modwin
 {
+	enum class NPCState
+	{
+		Idle,
+		Patrol,
+		Chase,
+		Attack,
+	};
+
 	class NPC
 	{
 		public:
