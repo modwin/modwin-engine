@@ -13,5 +13,4 @@ namespace Modwin
 };
 
 
-
 #endif //MODWIN_ENGINE_GAMESTATE_H

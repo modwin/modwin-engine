@@ -37,7 +37,7 @@ namespace Modwin
 				m_Weapon.Cancel(engine, GetHandle());
 			}
 
-			[[nodiscard]] bool HasActiveHitbox() const { return m_Weapon.IsActiveFrame();}
+			[[nodiscard]] bool HasActiveHitbox() const { return m_Weapon.IsActiveFrame(); }
 
 			[[nodiscard]] bool GetAttackHitbox(const ModwinRect& playerBounds, ModwinRect& outHitbox) const noexcept
 			{

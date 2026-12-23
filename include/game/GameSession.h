@@ -33,7 +33,8 @@ namespace Modwin
 
 			ModwinResult Shutdown() noexcept;
 
-			void GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out, char* data_out) const;
+			void GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out,
+				char* data_out) const;
 
 			ModwinResult EnterPlay(const ModwinMapInfo* mapInfo) noexcept;
 

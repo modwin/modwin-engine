@@ -5,16 +5,14 @@
 
 namespace Modwin
 {
-
-	class CollectibleSprite: public Sprite
+	class CollectibleSprite : public Sprite
 	{
 		public:
 			CollectibleSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
 				size_t index);
+
 		private:
 			Vector2D m_SpawnPoint;
-
-
 	};
 }
 #endif //MODWIN_ENGINE_WEAPONSPRITE_H

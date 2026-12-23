@@ -5,14 +5,12 @@
 
 namespace Modwin
 {
-	class TriggerSprite: public Sprite
+	class TriggerSprite : public Sprite
 	{
 		public:
 
 		private:
 			Vector2D m_SpawnPoint;
-
-
 	};
 }
 #endif //MODWIN_ENGINE_INTERACTABLESPRITE_H
