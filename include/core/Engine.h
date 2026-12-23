@@ -138,11 +138,13 @@ namespace Modwin
 				char* out_value,
 				uint32_t out_capacity);
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectPropertyAt(void* engine_context, uint32_t object_index, uint32_t property_index, char* out_key,
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectPropertyAt(void* engine_context, uint32_t object_index,
+				uint32_t property_index, char* out_key,
 				uint32_t key_capacity,
 				char* out_value, uint32_t value_capacity);
 
-			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectPropertyCount(void* engine_context, uint32_t object_index, uint32_t* out_count);
+			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectPropertyCount(void* engine_context,
+				uint32_t object_index, uint32_t* out_count);
 
 			AudioManager m_AudioManager;
 			ModwinGameApi m_GameApi{};
