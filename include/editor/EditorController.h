@@ -9,11 +9,11 @@ namespace Modwin
 {
 	class EditorController
 	{
-	public:
-		void Update(
-			EditorState& state,
-			MapDocument& document,
-			const MapViewport& viewport) const;
+		public:
+			void Update(
+				EditorState& state,
+				MapDocument& document,
+				const MapViewport& viewport) const;
 	};
 }
 

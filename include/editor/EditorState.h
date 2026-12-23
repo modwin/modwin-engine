@@ -1,6 +1,5 @@
 #ifndef MODWIN_ENGINE_EDITORSTATE_H
 #define MODWIN_ENGINE_EDITORSTATE_H
-#include <cstddef>
 #include "editor/EditorCamera.h"
 #include "graphics/TileLayer.h"
 
@@ -30,7 +29,6 @@ namespace Modwin
 		int hoveredColumn = -1;
 		int hoveredRow = -1;
 		Camera2D camera;
-
 	};
 }
 
