@@ -5,6 +5,7 @@
 
 #include "game/EnemySprite.h"
 #include "game/PlayerSprite.h"
+#include "game/SpriteFactory.h"
 
 namespace
 {
@@ -64,7 +65,7 @@ namespace Modwin
 		return exitResult;
 	}
 
-	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* /*mapInfo*/) noexcept
+	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* mapInfo) noexcept
 	{
 		if (m_Engine == nullptr)
 		{
@@ -239,32 +240,38 @@ namespace Modwin
 		m_Sprites.clear();
 		m_Player = MODWIN_INVALID_ENTITY_HANDLE;
 
-		for (size_t i = 0; i < m_SavedStates.size(); ++i)
+		for (std::size_t i = 0; i < m_Definitions.size() && i < m_SavedStates.size(); ++i)
 		{
+			const MapEntityDefinition& def = m_Definitions[i];
 			const SavedEntityState& state = m_SavedStates[i];
 			if (!state.alive)
 			{
 				continue;
 			}
-			if (state.type == "player")
+
+			auto sprite = CreateSpriteFromDefinition(*m_Engine, def, state, i);
+			if (!sprite)
 			{
-				auto player = std::make_unique<PlayerSprite>(*m_Engine, state, i);
-				m_Player = player->GetHandle();
-				m_PlayerSprite = player.get();
-				m_Sprites.push_back(std::move(player));
+				continue;
 			}
-			else if (state.type == "enemy")
+
+			const bool requiresHandle =
+					sprite->GetType() == SpriteType::Player ||
+					sprite->GetType() == SpriteType::Enemy;
+			if (requiresHandle && sprite->GetHandle() == MODWIN_INVALID_ENTITY_HANDLE)
 			{
-				const char hp = static_cast<char>(state.hp);
-				const std::string msg = "Enemy found with name = " + state.name + " and hp = " + hp;
-				m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, msg.c_str());
-				auto entity = std::make_unique<EnemySprite>(*m_Engine, state, i);
-				if (entity != MODWIN_INVALID_ENTITY_HANDLE)
-				{
-					m_Sprites.push_back(std::make_unique<EnemySprite>(*m_Engine, state, i));
-				}
+				continue;
 			}
+
+			if (sprite->GetType() == SpriteType::Player)
+			{
+				m_Player = sprite->GetHandle();
+				m_PlayerSprite = dynamic_cast<PlayerSprite*>(sprite.get());
+			}
+
+			m_Sprites.push_back(std::move(sprite));
 		}
+
 		return MODWIN_RESULT_OK;
 	}
 
