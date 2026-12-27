@@ -274,11 +274,13 @@
   </object>
   <object id="17" name="slime" type="enemy" x="1202" y="615">
    <properties>
-    <property name="hit_sfx" value="sword_hit_entity"/>
-    <property name="hp" value="3"/>
-    <property name="sfx" value="slime"/>
-    <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="hp" value="3"/>
+    <property name="speed" value="70"/>
+    <property name="anim_frames" value="3"/>
+    <property name="anim_ms" value="120"/>
+    <property name="aggro_radius" value="180"/>
+    <property name="hit_sfx" value="sword_hit_entity"/>
    </properties>
   </object>
  </objectgroup>
