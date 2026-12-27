@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.11" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="50" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="18">
+<map version="1.11" tiledversion="1.11.0" orientation="orthogonal" renderorder="right-down" width="80" height="50" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="22">
  <editorsettings>
   <export format="tmx"/>
  </editorsettings>
@@ -274,13 +274,57 @@
   </object>
   <object id="17" name="slime" type="enemy" x="1202" y="615">
    <properties>
-    <property name="texture" value="slime"/>
-    <property name="hp" value="3"/>
-    <property name="speed" value="70"/>
+    <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="aggro_radius" value="180"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
+    <property name="hp" value="4"/>
+    <property name="speed" value="70"/>
+    <property name="texture" value="slime"/>
+   </properties>
+  </object>
+  <object id="18" name="slime" type="enemy" x="189.364" y="619.667">
+   <properties>
+    <property name="aggro_radius" value="180"/>
+    <property name="anim_frames" value="3"/>
+    <property name="anim_ms" value="120"/>
+    <property name="hit_sfx" value="sword_hit_entity"/>
+    <property name="hp" value="4"/>
+    <property name="speed" value="70"/>
+    <property name="texture" value="slime"/>
+   </properties>
+  </object>
+  <object id="19" name="slime" type="enemy" x="790.583" y="123.083">
+   <properties>
+    <property name="aggro_radius" value="180"/>
+    <property name="anim_frames" value="3"/>
+    <property name="anim_ms" value="120"/>
+    <property name="hit_sfx" value="sword_hit_entity"/>
+    <property name="hp" value="4"/>
+    <property name="speed" value="70"/>
+    <property name="texture" value="slime"/>
+   </properties>
+  </object>
+  <object id="20" name="slime" type="enemy" x="718.667" y="494">
+   <properties>
+    <property name="aggro_radius" value="180"/>
+    <property name="anim_frames" value="3"/>
+    <property name="anim_ms" value="120"/>
+    <property name="hit_sfx" value="sword_hit_entity"/>
+    <property name="hp" value="4"/>
+    <property name="speed" value="70"/>
+    <property name="texture" value="slime"/>
+   </properties>
+  </object>
+  <object id="21" name="slime" type="enemy" x="492.333" y="238.417">
+   <properties>
+    <property name="aggro_radius" value="180"/>
+    <property name="anim_frames" value="3"/>
+    <property name="anim_ms" value="120"/>
+    <property name="hit_sfx" value="sword_hit_entity"/>
+    <property name="hp" value="4"/>
+    <property name="speed" value="70"/>
+    <property name="texture" value="slime"/>
    </properties>
   </object>
  </objectgroup>
