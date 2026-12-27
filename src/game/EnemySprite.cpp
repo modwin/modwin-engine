@@ -10,6 +10,19 @@ namespace Modwin
 			const float dy = b.y - a.y;
 			return std::sqrt(dx * dx + dy * dy);
 		}
+
+		std::uint32_t DirectionToRow(ModwinVec2 dir, std::uint32_t fallbackRow) noexcept
+		{
+			if (dir.x * dir.x + dir.y * dir.y <= 1e-6F)
+			{
+				return fallbackRow;
+			}
+			if (std::abs(dir.x) > std::abs(dir.y))
+			{
+				return dir.x > 0.0F ? 3U : 1U;
+			}
+			return dir.y < 0.0F ? 0U : 2U;
+		}
 	}
 
 	EnemySprite::EnemySprite(
