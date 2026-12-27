@@ -49,23 +49,32 @@ namespace Modwin
 		switch (currentState)
 		{
 		case NpcState::Idle:
+		{
 			if (CanAggro(obs, config))
 			{
-				return {NpcState::Chase, DirectionTo(obs.selfPosition, obs.targetPosition), false, false};
+				return { NpcState::Chase, DirectionTo(obs.selfPosition, obs.targetPosition), false, false };
 			}
 			if (obs.timeInState >= config.idleDuration)
 			{
-				return {NpcState::Patrol, {0.0F, 0.0F}, false, false};
+				return { NpcState::Patrol, { 0.0F, 0.0F }, false, false };
 			}
-			return {NpcState::Idle, {0.0F, 0.0F}, false, false};
+			return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
+		}
 		case NpcState::Patrol:
+		{
 			break;
+		}
 		case NpcState::Chase:
+		{
 			break;
+		}
 		case NpcState::Attack:
-			break;
+		{
+		}
 		case NpcState::Dead:
+		{
 			break;
+		}
 		}
 
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
