@@ -14,5 +14,8 @@ namespace Modwin
 
 		private:
 			ModwinRect m_Bounds;
+			bool m_Activated = false;
+			std::string m_TextId;
+			std::string m_SfxId;
 	};
 }
