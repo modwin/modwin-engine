@@ -6,7 +6,6 @@
 
 namespace Modwin
 {
-	struct Vector2D;
 
 	enum class NpcState : std::uint8_t
 	{
@@ -65,7 +64,7 @@ namespace Modwin
 			[[nodiscard]] virtual NpcIntent Decide(const NpcObservation& obs, NpcState currentState,
 				const NpcConfig& config) = 0;
 
-			virtual void Update(float deltaTime, Vector2D position) = 0;
+			virtual void Update(float deltaTime, ModwinVec2 position) = 0;
 
 		private:
 			NpcState m_State = NpcState::Patrol;
@@ -79,7 +78,7 @@ namespace Modwin
 				NpcState currentState,
 				const NpcConfig& config) override;
 
-			void Update(float deltaTime, Vector2D position) override;
+			void Update(float deltaTime, ModwinVec2 position) override;
 
 		private:
 			float m_PatrolAngle = 0.0F;
