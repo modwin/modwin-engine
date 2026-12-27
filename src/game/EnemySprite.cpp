@@ -15,6 +15,18 @@ namespace Modwin
 		  m_MaxHp(std::max(1, GetIntProperty(def, "hp", state.hp))),
 		  m_PrimarySfxId(GetProperty(def, "sfx"))
 	{
+		const std::string factionProp = GetProperty(def, "faction");
+		if (factionProp == "friendly")
+		{
+			m_Config.faction = Faction::Friendly;
+		}
+		m_Config.aggroRadius = GetFloatProperty(def, "aggro_radius", m_Config.aggroRadius);
+		m_Config.leashRadius = GetFloatProperty(def, "leash_radius", m_Config.leashRadius);
+		m_Config.attackRadius = GetFloatProperty(def, "attack_radius", m_Config.attackRadius);
+		m_Config.patrolRadius = GetFloatProperty(def, "patrol_radius", m_Config.patrolRadius);
+		m_Config.idleDuration = GetFloatProperty(def, "idle_duration", m_Config.idleDuration);
+		m_Config.attackCooldown = GetFloatProperty(def, "attack_cooldown", m_Config.attackCooldown);
+
 		const std::string textureId = GetProperty(def, "texture");
 		if (textureId.empty())
 		{
