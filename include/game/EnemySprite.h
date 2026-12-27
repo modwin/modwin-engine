@@ -5,7 +5,6 @@
 #include "MapEntityDefinition.h"
 #include "NpcBrain.h"
 #include "Sprite.h"
-#include "physics/Vector2D.h"
 
 namespace Modwin
 {
@@ -40,10 +39,17 @@ namespace Modwin
 			NpcState m_State = NpcState::Idle;
 			NpcConfig m_Config;
 			std::unique_ptr<INpcBrain> m_Brain;
+
+			ModwinVec2 m_HomePosition{};
+			ModwinVec2 m_TargetPosition{};
+			bool m_HasTarget = false;
+
 			float m_TimeInState = 0.0F;
 			float m_AttackCooldownRemaining = 0.0F;
-			int m_Hp;
-			Vector2D m_SpawnPoint;
+			int m_Hp = 1;
+			int m_MaxHp = 1;
+			std::uint32_t m_FacingRow = 2U;
+			std::string m_PrimarySfxId;
 	};
 }
 #endif //MODWIN_ENGINE_NPCSPRITE_H
