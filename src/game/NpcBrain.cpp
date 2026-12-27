@@ -66,8 +66,14 @@ namespace Modwin
 			{
 				return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 			}
-		}
 
+			m_PatrolAngle = std::fmod(m_PatrolAngle + kPatrolAngularSpeed * obs.deltaSeconds, kTwoPi);
+			const ModwinVec2 waypoint{
+				obs.homePosition.x + std::cos(m_PatrolAngle) * config.patrolRadius,
+				obs.homePosition.y + std::sin(m_PatrolAngle) * config.patrolRadius
+			};
+			return { NpcState::Patrol, DirectionTo(obs.selfPosition, waypoint), false, false };
+		}
 
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 	}
