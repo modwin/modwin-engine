@@ -123,7 +123,7 @@ namespace Modwin
 
 			static ModwinResult MODWIN_ABI_CALL ApiSetCameraZoom(void* context, float targetZoom);
 
-			static uint32_t MODWIN_ABI_CALL ApiGetMapObjectCount(void* engine_context);
+			static uint32_t MODWIN_ABI_CALL ApiGetMapObjectCount(void* engine_context) noexcept;
 
 			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperties(void* engine_context, uint32_t index,
 				const char* key,
@@ -131,7 +131,7 @@ namespace Modwin
 				uint32_t out_capacity);
 
 			static ModwinResult MODWIN_ABI_CALL ApiGetMapObject(void* engine_context, uint32_t index,
-				ModwinMapObject* out_object);
+				ModwinMapObject* out_object) noexcept;
 
 			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectProperty(void* engine_context, uint32_t index,
 				const char* key,
