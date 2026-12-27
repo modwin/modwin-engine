@@ -4,7 +4,7 @@ namespace Modwin
 {
 	EnemySprite::EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
 		const SavedEntityState& state, std::size_t index) : Sprite(SpriteType::Enemy, index), m_Hp(state.hp),
-		                                                    m_SpawnPoint(def.authoredPosition.x, def.authoredPosition.y)
+		                                                    m_HomePosition(def.authoredPosition)
 	{
 		constexpr EnemySpecs specs;
 		const std::string textureId = GetProperty(def, "texture");
@@ -53,23 +53,23 @@ namespace Modwin
 
 	void EnemySprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
-		// Increment attack cooldown.
+		const ModwinEntityHandle handle = GetHandle();
+		if (handle == MODWIN_INVALID_ENTITY_HANDLE || m_Brain == nullptr ||
+			engine.get_entity_position == nullptr || engine.submit_entity_commands == nullptr)
+		{
+			return;
+		}
+
 		m_AttackCooldownRemaining = std::max(0.0F, m_AttackCooldownRemaining - deltaSeconds);
 
-		// Get entity position.
-		ModwinVec2 entityPos{};
-		engine.get_entity_position(engine.engine_context, GetHandle(), &entityPos);
-		// Build Npc observation.
-		NpcObservation obs{ entityPos, { m_SpawnPoint.X, m_SpawnPoint.Y }, {} };
-		if (m_Intent.nextState != m_State)
+		ModwinVec2 selfPos{};
+		if (engine.get_entity_position(engine.engine_context, handle, &selfPos) != MODWIN_RESULT_OK)
 		{
-			m_State = m_Intent.nextState;
-			m_TimeInState = 0.0F;
+			return;
 		}
-		else
-		{
-			m_TimeInState += deltaSeconds;
-		}
+
+		m_TargetPosition = selfPos;
+		m_HasTarget = false;
 	}
 
 	void EnemySprite::SetTarget(const ModwinVec2& target, bool hasTarget)
