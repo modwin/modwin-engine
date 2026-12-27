@@ -5,7 +5,6 @@
 
 namespace Modwin
 {
-
 }
 
 #endif // MODWIN_ENGINE_EDITORCAMERA_H

@@ -7,34 +7,40 @@ namespace Modwin
 {
 	class Transform
 	{
-	public:
-		constexpr Transform() noexcept = default;
-		constexpr Transform(float x, float y) noexcept : m_Position(x, y) {}
-		explicit constexpr Transform(Vector2D position) noexcept : m_Position(position) {}
+		public:
+			constexpr Transform() noexcept = default;
 
-		[[nodiscard]] constexpr const Vector2D& GetPosition() const noexcept
-		{
-			return m_Position;
-		}
+			constexpr Transform(float x, float y) noexcept : m_Position(x, y)
+			{
+			}
 
-		[[nodiscard]] constexpr float GetX() const noexcept { return m_Position.X; }
-		[[nodiscard]] constexpr float GetY() const noexcept { return m_Position.Y; }
+			explicit constexpr Transform(Vector2D position) noexcept : m_Position(position)
+			{
+			}
 
-		constexpr void SetPosition(const Vector2D position) noexcept
-		{
-			m_Position = position;
-		}
+			[[nodiscard]] constexpr const Vector2D& GetPosition() const noexcept
+			{
+				return m_Position;
+			}
 
-		constexpr void Translate(const Vector2D offset) noexcept
-		{
-			m_Position += offset;
-		}
+			[[nodiscard]] constexpr float GetX() const noexcept { return m_Position.X; }
+			[[nodiscard]] constexpr float GetY() const noexcept { return m_Position.Y; }
 
-		constexpr void TranslateX(const float x) noexcept { m_Position.X += x; }
-		constexpr void TranslateY(const float y) noexcept { m_Position.Y += y; }
+			constexpr void SetPosition(const Vector2D position) noexcept
+			{
+				m_Position = position;
+			}
 
-	private:
-		Vector2D m_Position{};
+			constexpr void Translate(const Vector2D offset) noexcept
+			{
+				m_Position += offset;
+			}
+
+			constexpr void TranslateX(const float x) noexcept { m_Position.X += x; }
+			constexpr void TranslateY(const float y) noexcept { m_Position.Y += y; }
+
+		private:
+			Vector2D m_Position{};
 	};
 }
 

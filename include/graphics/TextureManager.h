@@ -11,6 +11,7 @@ namespace Modwin
 	{
 		public:
 			static TextureManager* GetInstance();
+
 			void SetRenderer(SDL_Renderer* renderer) noexcept { m_Renderer = renderer; }
 
 			bool Load(const std::string& name, const std::string& directory);

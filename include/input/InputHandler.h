@@ -10,23 +10,27 @@ namespace Modwin
 {
 	class InputHandler
 	{
-	public:
-		static InputHandler* GetInstance();
+		public:
+			static InputHandler* GetInstance();
 
-		void ProcessEvents();
-		[[nodiscard]] bool ConsumeQuitRequest() noexcept;
-		[[nodiscard]] bool IsKeyDown(SDL_Scancode key) const noexcept;
-		[[nodiscard]] bool WasKeyPressed(SDL_Scancode key) const noexcept;
-		[[nodiscard]] bool WasKeyReleased(SDL_Scancode key) const noexcept;
+			void ProcessEvents();
 
-	private:
-		InputHandler() = default;
+			[[nodiscard]] bool ConsumeQuitRequest() noexcept;
 
-		[[nodiscard]] bool IsValidKey(SDL_Scancode key) const noexcept;
+			[[nodiscard]] bool IsKeyDown(SDL_Scancode key) const noexcept;
 
-		std::vector<std::uint8_t> m_CurrentKeys;
-		std::vector<std::uint8_t> m_PreviousKeys;
-		bool m_QuitRequested = false;
+			[[nodiscard]] bool WasKeyPressed(SDL_Scancode key) const noexcept;
+
+			[[nodiscard]] bool WasKeyReleased(SDL_Scancode key) const noexcept;
+
+		private:
+			InputHandler() = default;
+
+			[[nodiscard]] bool IsValidKey(SDL_Scancode key) const noexcept;
+
+			std::vector<std::uint8_t> m_CurrentKeys;
+			std::vector<std::uint8_t> m_PreviousKeys;
+			bool m_QuitRequested = false;
 	};
 }
 
