@@ -33,6 +33,8 @@ namespace Modwin
 
 			ModwinResult Shutdown() noexcept;
 
+			void SweepDestroyedEntities() noexcept;
+
 			void GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out,
 				char* data_out) const;
 
