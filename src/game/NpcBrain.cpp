@@ -11,25 +11,31 @@ namespace Modwin
 		constexpr float kPatrolAngularSpeed = 0.7F;
 		constexpr float kPatrolDuration = 3.0F;
 
-		ModwinVec2 DirectionTo(ModwinVec2 from, ModwinVec2 to)
+		ModwinVec2 DirectionTo(ModwinVec2 from, ModwinVec2 to, float scale = 1.0F) noexcept
 		{
 			const float dx = to.x - from.x;
 			const float dy = to.y - from.y;
 			const float lenSq = dx * dx + dy * dy;
-			if (lenSq <= kEpsilon * kEpsilon)
+			if (!std::isfinite(lenSq) || lenSq <= kEpsilon * kEpsilon)
 			{
 				return { 0.0F, 0.0F };
 			}
-			const float invLen = 1.0F / std::sqrt(lenSq);
-			return { dx * invLen, dy * invLen };
+			const float invLen = scale / std::sqrt(lenSq);
+			const float outX = dx * invLen;
+			const float outY = dy * invLen;
+			if (!std::isfinite(outX) || !std::isfinite(outY))
+			{
+				return { 0.0F, 0.0F };
+			}
+			return { outX, outY };
 		}
 
 		bool CanAggro(const NpcObservation& obs, const NpcConfig& config) noexcept
 		{
 			return config.faction == Faction::Hostile &&
-				   obs.hasTarget &&
-				   obs.distanceToTarget <= config.aggroRadius &&
-				   obs.distanceFromHome <= config.leashRadius;
+			       obs.hasTarget &&
+			       obs.distanceToTarget <= config.aggroRadius &&
+			       obs.distanceFromHome <= config.leashRadius;
 		}
 	}
 
