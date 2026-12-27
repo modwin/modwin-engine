@@ -809,15 +809,14 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyCount(void* engine_context, uint32_t object_index,
-		uint32_t* out_count) noexcept
+	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyCount(
+		void* engine_context, uint32_t object_index, uint32_t* out_count) noexcept
 	{
 		if (engine_context == nullptr || out_count == nullptr)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-
-		*out_count = 0;
+		*out_count = 0U;
 
 		const auto* engine = static_cast<const Engine*>(engine_context);
 		if (!engine->m_ActiveDocument)
@@ -825,19 +824,19 @@ namespace Modwin
 			return MODWIN_RESULT_NOT_FOUND;
 		}
 
-		const auto& mapObjects = engine->m_ActiveDocument->map.GetMapObjects();
-		if (object_index >= mapObjects.size())
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+		if (object_index >= objects.size())
 		{
 			return MODWIN_RESULT_NOT_FOUND;
 		}
 
-		const std::size_t propertyCount = mapObjects[object_index].properties.size();
-		if (propertyCount > std::numeric_limits<uint32_t>::max())
+		const std::size_t count = objects[object_index].properties.size();
+		if (count > std::numeric_limits<uint32_t>::max())
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 
-		*out_count = static_cast<uint32_t>(propertyCount);
+		*out_count = static_cast<uint32_t>(count);
 		return MODWIN_RESULT_OK;
 	}
 
@@ -886,7 +885,6 @@ namespace Modwin
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-
 		const auto& props = objects[index].properties;
 		auto it = props.find(key);
 		if (it == props.end())
