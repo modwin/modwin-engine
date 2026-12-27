@@ -2,10 +2,9 @@
 
 #include <cmath>
 
-namespace
-{
-
-}
+// namespace
+// {
+// }
 
 namespace Modwin
 {
@@ -30,6 +29,11 @@ namespace Modwin
 
 		const auto handle = engine.create_entity(engine.engine_context, &info);
 		engine.set_camera_target(engine.engine_context, handle);
+		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
+		{
+			std::string msg = "Error creating PlayerSprite = " + state.name;
+			engine.log(engine.engine_context, MODWIN_LOG_ERROR, msg.c_str());
+		}
 		SetHandle(handle);
 	}
 
@@ -101,6 +105,6 @@ namespace Modwin
 	void PlayerSprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
 	{
 		Sprite::SaveState(engine, outState);
-		outState.weaponType = WeaponTypeToString(m_Weapon.GetType());
+		outState.equippedWeapon = std::string(WeaponTypeToString(m_Weapon.GetType()));
 	}
 }
