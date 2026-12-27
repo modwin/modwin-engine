@@ -40,7 +40,9 @@ namespace Modwin
 		  m_Hp(state.hp),
 		  m_MaxHp(std::max(1, GetIntProperty(def, "hp", state.hp))),
 		  m_PrimarySfxId(GetProperty(def, "sfx")),
-		  m_HitSfxId(GetProperty(def, "hit_sfx"))
+		  m_HitSfxId(GetProperty(def, "hit_sfx")),
+		  m_MoveFrameCount(std::max(1, GetIntProperty(def, "anim_frames", 3))),
+		  m_MoveFrameMs(std::max(1, GetIntProperty(def, "anim_ms", 120)))
 	{
 		const std::string factionProp = GetProperty(def, "faction");
 		if (factionProp == "friendly")
@@ -77,6 +79,7 @@ namespace Modwin
 		info.texture_id = textureId.c_str();
 		info.collision_offset = EnemySpecs::COLLISION_OFFSET;
 		info.collision_size = EnemySpecs::COLLISION_SIZE;
+
 
 		const ModwinEntityHandle handle = engine.create_entity(engine.engine_context, &info);
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
@@ -148,8 +151,8 @@ namespace Modwin
 			MakeAnimationCommand(
 				handle,
 				m_FacingRow,
-				moving ? 4U : 1U,
-				moving ? 120U : 250U)
+				moving ? m_MoveFrameCount : 1U,
+				moving ? m_MoveFrameMs : 250U)
 		};
 		engine.submit_entity_commands(engine.engine_context, commands, 2U);
 
