@@ -25,11 +25,14 @@ namespace Modwin
 	class EnemySprite : public Sprite
 	{
 		public:
-			EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state, std::size_t index);
+			EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state,
+				std::size_t index);
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
+			
+			void SetConfig(const NpcConfig& config) { m_Config = config; }
 
 		private:
 			NpcConfig m_Config;
