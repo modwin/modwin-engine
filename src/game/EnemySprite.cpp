@@ -138,8 +138,8 @@ namespace Modwin
 
 		// Translate intention to action.
 		const bool moving =
-			intent.moveDirection.x * intent.moveDirection.x +
-			intent.moveDirection.y * intent.moveDirection.y > 1e-6F;
+				intent.moveDirection.x * intent.moveDirection.x +
+				intent.moveDirection.y * intent.moveDirection.y > 1e-6F;
 		m_FacingRow = DirectionToRow(intent.moveDirection, m_FacingRow);
 
 		const ModwinEntityCommand commands[2] = {
@@ -157,7 +157,7 @@ namespace Modwin
 			m_AttackCooldownRemaining = m_Config.attackCooldown;
 			// TODO: emit damage / attack hitbox when player health/OnHit is wired.
 		}
-		
+
 		if (intent.wantPlayPrimarySfx && !m_PrimarySfxId.empty() && engine.play_sfx != nullptr)
 		{
 			engine.play_sfx(engine.engine_context, m_PrimarySfxId.c_str(), 1.0F);

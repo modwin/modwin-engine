@@ -46,6 +46,7 @@ namespace Modwin
 		    engineApi->load_texture == nullptr ||
 		    engineApi->create_entity == nullptr ||
 		    engineApi->destroy_entity == nullptr ||
+		    engineApi->get_entity_position == nullptr ||
 		    engineApi->input_key_down == nullptr ||
 		    engineApi->input_key_pressed == nullptr ||
 		    engineApi->submit_entity_commands == nullptr ||
