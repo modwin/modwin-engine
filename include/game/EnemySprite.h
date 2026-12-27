@@ -1,5 +1,6 @@
 #ifndef MODWIN_ENGINE_NPCSPRITE_H
 #define MODWIN_ENGINE_NPCSPRITE_H
+#include "MapEntityDefinition.h"
 #include "Sprite.h"
 #include "physics/Vector2D.h"
 
@@ -21,7 +22,7 @@ namespace Modwin
 	class EnemySprite : public Sprite
 	{
 		public:
-			EnemySprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index);
+			EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state, std::size_t index);
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
