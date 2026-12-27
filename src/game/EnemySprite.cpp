@@ -3,7 +3,8 @@
 namespace Modwin
 {
 	EnemySprite::EnemySprite(const ModwinEngineApi& engine, const SavedEntityState& state,
-		size_t index) : Sprite(SpriteType::Enemy, index), m_SpawnPoint(state.position.x, state.position.y), m_Hp(state.hp)
+		size_t index) : Sprite(SpriteType::Enemy, index), m_SpawnPoint(state.position.x, state.position.y),
+		                m_Hp(state.hp)
 	{
 		constexpr EnemySpecs specs;
 		ModwinEntityCreateInfo info;
@@ -22,10 +23,16 @@ namespace Modwin
 		const auto handle = engine.create_entity(engine.engine_context, &info);
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
-			std::string msg = "Error creating EnemySprite = " + state.name;
+			std::string msg = "Error creating EnemySprite = ";
 			engine.log(engine.engine_context, MODWIN_LOG_ERROR, msg.c_str());
 		}
 		SetHandle(handle);
+	}
+
+	void EnemySprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
+	{
+		Sprite::SaveState(engine, outState);
+		outState.hp = m_Hp;
 	}
 
 	void EnemySprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
