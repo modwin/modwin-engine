@@ -853,6 +853,7 @@ namespace Modwin
 		out_object->position.y = object.position.Y;
 		out_object->size.x = object.size.X;
 		out_object->size.y = object.size.Y;
+		out_object->map_object_id = object.id;
 
 		return MODWIN_RESULT_OK;
 	}
