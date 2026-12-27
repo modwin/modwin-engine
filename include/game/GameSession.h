@@ -77,6 +77,7 @@ namespace Modwin
 			std::vector<std::unique_ptr<Sprite> > m_Sprites;
 			bool m_HasSavedWorldState = false;
 			std::vector<SavedEntityState> m_SavedStates;
+			std::vector<MapEntityDefinition> m_Definitions;
 	};
 }
 
