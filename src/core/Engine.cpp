@@ -809,10 +809,22 @@ namespace Modwin
 		*out_count = 0;
 
 		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
 
 		const auto& mapObjects = engine->m_ActiveDocument->map.GetMapObjects();
+		if (object_index >= mapObjects.size())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
 
 		const std::size_t propertyCount = mapObjects[object_index].properties.size();
+		if (propertyCount > std::numeric_limits<uint32_t>::max())
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
 
 		*out_count = static_cast<uint32_t>(propertyCount);
 		return MODWIN_RESULT_OK;
