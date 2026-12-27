@@ -31,10 +31,11 @@ namespace Modwin
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
-			
+
 			void SetConfig(const NpcConfig& config) { m_Config = config; }
 
 		private:
+			NpcState m_State = NpcState::Idle;
 			NpcConfig m_Config;
 			std::unique_ptr<INpcBrain> m_Brain;
 			int m_Hp;
