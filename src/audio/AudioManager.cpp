@@ -1,6 +1,6 @@
 #include "audio/AudioManager.h"
 
-#include "Log.h"
+#include "util/Log.h"
 #include <algorithm>
 
 namespace Modwin
@@ -26,7 +26,8 @@ namespace Modwin
 			m_SfxChannels[i] = SDL_CreateAudioStream(nullptr, nullptr);
 			if (!m_SfxChannels[i] || !SDL_BindAudioStream(m_DeviceId, m_SfxChannels[i]))
 			{
-				Log::GetCoreLogger()->error("Failed to bind SFX channel {} to device {}: {}", i, m_DeviceId, SDL_GetError());
+				Log::GetCoreLogger()->error("Failed to bind SFX channel {} to device {}: {}", i, m_DeviceId,
+					SDL_GetError());
 				return false;
 			}
 		}
@@ -68,7 +69,7 @@ namespace Modwin
 			m_MusicStream = nullptr;
 		}
 
-		for (SDL_AudioStream*& stream : m_SfxChannels)
+		for (SDL_AudioStream*& stream: m_SfxChannels)
 		{
 			if (stream)
 			{
@@ -128,9 +129,9 @@ namespace Modwin
 				return false;
 			}
 			if (!SDL_PutAudioStreamData(
-					m_MusicStream,
-					m_MusicTrack->GetBuffer(),
-					static_cast<int>(m_MusicTrack->GetLength())))
+				m_MusicStream,
+				m_MusicTrack->GetBuffer(),
+				static_cast<int>(m_MusicTrack->GetLength())))
 			{
 				Log::GetCoreLogger()->error("SDL_PutAudioStreamData failed: {}", SDL_GetError());
 				return false;
@@ -182,7 +183,7 @@ namespace Modwin
 		const SoundClip& clip = iter->second;
 		SDL_AudioStream* allocStream = nullptr;
 
-		for (SDL_AudioStream* stream : m_SfxChannels)
+		for (SDL_AudioStream* stream: m_SfxChannels)
 		{
 			if (stream && SDL_GetAudioStreamQueued(stream) == 0)
 			{
@@ -205,8 +206,8 @@ namespace Modwin
 
 		const float finalVolume = std::clamp(volume * m_SfxVolume, 0.0F, 1.0F);
 		if (!SDL_SetAudioStreamGain(allocStream, finalVolume) ||
-			!SDL_SetAudioStreamFormat(allocStream, &clip.GetSpec(), nullptr) ||
-			!SDL_PutAudioStreamData(allocStream, clip.GetBuffer(), static_cast<int>(clip.GetLength())))
+		    !SDL_SetAudioStreamFormat(allocStream, &clip.GetSpec(), nullptr) ||
+		    !SDL_PutAudioStreamData(allocStream, clip.GetBuffer(), static_cast<int>(clip.GetLength())))
 		{
 			Log::GetCoreLogger()->error("Failed to play SFX '{}': {}", soundId, SDL_GetError());
 		}
@@ -222,7 +223,8 @@ namespace Modwin
 		SoundClip clip(path);
 		if (!clip.IsValid())
 		{
-			Log::GetCoreLogger()->error("Unable to load sound effect '{}' at {}: {}", soundId, path.string(), SDL_GetError());
+			Log::GetCoreLogger()->error("Unable to load sound effect '{}' at {}: {}", soundId, path.string(),
+				SDL_GetError());
 			return false;
 		}
 		if (!m_SoundClips.emplace(soundId, std::move(clip)).second)
