@@ -32,6 +32,20 @@ namespace Modwin
 			return { NpcState::Dead, { 0.0F, 0.0F }, false, false };
 		}
 
+		if (config.faction == Faction::Hostile && obs.hasTarget)
+		{
+			const bool tooFarFromHome = obs.distanceFromHome > config.leashRadius;
+			if (!tooFarFromHome)
+			{
+				if (obs.distanceToTarget <= config.attackRadius)
+				{
+					const bool canAttack = obs.attackCooldownRemaining <= 0.0F;
+					return { NpcState::Attack, { 0.0F, 0.0F }, canAttack, canAttack };
+				}
+				
+			}
+		}
+
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 	}
 
