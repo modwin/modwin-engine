@@ -20,4 +20,8 @@ namespace Modwin
 			return;
 		}
 	}
+
+	void TriggerSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
+	{
+	}
 }
