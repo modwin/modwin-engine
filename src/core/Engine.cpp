@@ -760,14 +760,24 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	uint32_t Engine::ApiGetMapObjectCount(void* engine_context)
+	uint32_t MODWIN_ABI_CALL Engine::ApiGetMapObjectCount(void* engine_context) noexcept
 	{
 		if (engine_context == nullptr)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
+			return 0U;
 		}
-		auto* engine = static_cast<Engine*>(engine_context);
-		return engine->m_ActiveDocument->map.GetMapObjects().size();
+
+		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
+		{
+			return 0U;
+		}
+
+		const std::size_t count = engine->m_ActiveDocument->map.GetMapObjects().size();
+
+		return count > std::numeric_limits<uint32_t>::max()
+			       ? std::numeric_limits<uint32_t>::max()
+			       : static_cast<uint32_t>(count);
 	}
 
 	ModwinResult Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
