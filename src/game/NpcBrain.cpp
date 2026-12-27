@@ -42,7 +42,16 @@ namespace Modwin
 					const bool canAttack = obs.attackCooldownRemaining <= 0.0F;
 					return { NpcState::Attack, { 0.0F, 0.0F }, canAttack, canAttack };
 				}
-				
+
+				if (obs.distanceToTarget <= config.aggroRadius)
+				{
+					return {
+						NpcState::Chase,
+						DirectionTo(obs.selfPosition, obs.targetPosition),
+						false,
+						currentState != NpcState::Chase
+					};
+				}
 			}
 		}
 
