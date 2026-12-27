@@ -82,6 +82,7 @@ add_library(modwin_gameplay STATIC
         src/game/CollectibleSprite.cpp
         src/game/Sprite.cpp
         src/game/SpriteFactory.cpp
+        src/game/NpcBrain.cpp
 )
 
 add_library(modwin::gameplay ALIAS modwin_gameplay)
