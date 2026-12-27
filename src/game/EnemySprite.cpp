@@ -75,7 +75,7 @@ namespace Modwin
 	{
 		const ModwinEntityHandle handle = GetHandle();
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE || m_Brain == nullptr ||
-			engine.get_entity_position == nullptr || engine.submit_entity_commands == nullptr)
+		    engine.get_entity_position == nullptr || engine.submit_entity_commands == nullptr)
 		{
 			return;
 		}
@@ -92,7 +92,9 @@ namespace Modwin
 		m_HasTarget = false;
 	}
 
-	void EnemySprite::SetTarget(const ModwinVec2& target, bool hasTarget)
+	void EnemySprite::SetTarget(ModwinVec2 target, bool hasTarget) noexcept
 	{
+		m_TargetPosition = target;
+		m_HasTarget = hasTarget;
 	}
 }
