@@ -51,6 +51,8 @@ namespace Modwin
 				return m_Weapon.RegisterHit(engine);
 			}
 
+			[[nodiscard]] int GetAttackDamage() const noexcept { return m_Weapon.GetDamage(); }
+
 		private:
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
