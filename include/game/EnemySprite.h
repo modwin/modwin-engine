@@ -32,6 +32,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
+			NpcConfig m_Config;
 			std::unique_ptr<INpcBrain> m_Brain;
 			int m_Hp;
 			Vector2D m_SpawnPoint;
