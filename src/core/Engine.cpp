@@ -16,6 +16,7 @@
 #include <cmath>
 #include <limits>
 #include <utility>
+#include <iterator>
 
 namespace Modwin
 {
@@ -781,7 +782,7 @@ namespace Modwin
 	}
 
 	ModwinResult Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
-		uint32_t out_capacity)
+		uint32_t out_capacity) noexcept
 	{
 		if (engine_context == nullptr)
 		{
@@ -798,7 +799,7 @@ namespace Modwin
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyAt(void* engine_context, uint32_t object_index,
-		uint32_t property_index, char* out_key, uint32_t key_capacity, char* out_value, uint32_t value_capacity)
+		uint32_t property_index, char* out_key, uint32_t key_capacity, char* out_value, uint32_t value_capacity) noexcept
 	{
 		if (engine_context == nullptr)
 		{
@@ -809,7 +810,7 @@ namespace Modwin
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyCount(void* engine_context, uint32_t object_index,
-		uint32_t* out_count)
+		uint32_t* out_count) noexcept
 	{
 		if (engine_context == nullptr || out_count == nullptr)
 		{
@@ -871,7 +872,7 @@ namespace Modwin
 	}
 
 	ModwinResult Engine::ApiGetMapObjectProperties(void* engine_context, uint32_t index, const char* key,
-		char* out_value, uint32_t out_capacity)
+		char* out_value, uint32_t out_capacity) noexcept
 	{
 		if (!engine_context || !key || !out_value || out_capacity == 0)
 		{
