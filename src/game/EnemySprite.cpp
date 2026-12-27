@@ -39,7 +39,8 @@ namespace Modwin
 		  m_HomePosition(def.authoredPosition),
 		  m_Hp(state.hp),
 		  m_MaxHp(std::max(1, GetIntProperty(def, "hp", state.hp))),
-		  m_PrimarySfxId(GetProperty(def, "sfx"))
+		  m_PrimarySfxId(GetProperty(def, "sfx")),
+		  m_HitSfxId(GetProperty(def, "hit_sfx"))
 	{
 		const std::string factionProp = GetProperty(def, "faction");
 		if (factionProp == "friendly")
