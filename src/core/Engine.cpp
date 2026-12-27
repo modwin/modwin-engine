@@ -806,21 +806,34 @@ namespace Modwin
 			       : static_cast<uint32_t>(count);
 	}
 
-	ModwinResult Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key, char* out_value,
-		uint32_t out_capacity) noexcept
+	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectProperty(void* engine_context, uint32_t index, const char* key,
+		char* out_value, uint32_t out_capacity) noexcept
 	{
-		if (engine_context == nullptr)
+		if (engine_context == nullptr || key == nullptr || out_value == nullptr || out_capacity == 0U)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-		auto* engine = static_cast<Engine*>(engine_context);
-		auto objects = engine->m_ActiveDocument->map.GetMapObjects().at(index);
-		if (objects.properties.empty())
+
+		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
+			return MODWIN_RESULT_NOT_FOUND;
 		}
-		out_value = objects.properties[key].data();
-		return MODWIN_RESULT_OK;
+
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+		if (index >= objects.size())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		const auto& props = objects[index].properties;
+		const auto it = props.find(key);
+		if (it == props.end())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		return CopyStringToBuffer(it->second, out_value, out_capacity);
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyAt(void* engine_context, uint32_t object_index,
