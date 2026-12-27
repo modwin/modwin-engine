@@ -1,5 +1,6 @@
-#ifndef MODWIN_ENGINE_WEAPONSPRITE_H
-#define MODWIN_ENGINE_WEAPONSPRITE_H
+#pragma once
+
+#include "MapEntityDefinition.h"
 #include "Sprite.h"
 #include "physics/Vector2D.h"
 
@@ -8,8 +9,8 @@ namespace Modwin
 	class CollectibleSprite : public Sprite
 	{
 		public:
-			CollectibleSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
-				size_t index);
+			CollectibleSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+				const SavedEntityState& state, std::size_t index);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
@@ -17,4 +18,3 @@ namespace Modwin
 			Vector2D m_SpawnPoint;
 	};
 }
-#endif //MODWIN_ENGINE_WEAPONSPRITE_H
