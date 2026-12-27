@@ -2,6 +2,16 @@
 
 namespace Modwin
 {
+	namespace
+	{
+		float Distance(ModwinVec2 a, ModwinVec2 b) noexcept
+		{
+			const float dx = b.x - a.x;
+			const float dy = b.y - a.y;
+			return std::sqrt(dx * dx + dy * dy);
+		}
+	}
+
 	EnemySprite::EnemySprite(
 		const ModwinEngineApi& engine,
 		const MapEntityDefinition& def,
