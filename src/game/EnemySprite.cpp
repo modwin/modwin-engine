@@ -170,4 +170,24 @@ namespace Modwin
 		m_TargetPosition = target;
 		m_HasTarget = hasTarget;
 	}
+
+	void EnemySprite::TakeDamage(int amount, const ModwinEngineApi& engine)
+	{
+		if (amount <= 0 || m_State == NpcState::Dead || IsPendingDestroy())
+		{
+			return;
+		}
+
+		m_Hp = std::max(0, m_Hp - amount);
+		if (!m_HitSfxId.empty() && engine.play_sfx != nullptr)
+		{
+			engine.play_sfx(engine.engine_context, m_HitSfxId.c_str(), 1.0F);
+		}
+
+		if (m_Hp <= 0)
+		{
+			m_State = NpcState::Dead;
+			MarkDestroy();
+		}
+	}
 }
