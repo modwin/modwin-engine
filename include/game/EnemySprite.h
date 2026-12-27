@@ -58,9 +58,12 @@ namespace Modwin
 			float m_AttackCooldownRemaining = 0.0F;
 			int m_Hp = 1;
 			int m_MaxHp = 1;
+
 			std::uint32_t m_FacingRow = 2U;
 			std::string m_PrimarySfxId;
 			std::string m_HitSfxId;
+			int m_MoveFrameCount = 3;
+			int m_MoveFrameMs = 120;
 	};
 }
 #endif //MODWIN_ENGINE_NPCSPRITE_H
