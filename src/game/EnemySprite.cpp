@@ -53,7 +53,24 @@ namespace Modwin
 
 	void EnemySprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
+		// Increment attack cooldown.
 		m_AttackCooldownRemaining = std::max(0.0F, m_AttackCooldownRemaining - deltaSeconds);
+
+		// Get entity position.
+		ModwinVec2 entityPos{};
+		engine.get_entity_position(engine.engine_context, GetHandle(), &entityPos);
+		// Build Npc observation.
+		NpcObservation obs{entityPos, {m_SpawnPoint.X, m_SpawnPoint.Y}, {}};
+		if (m_Intent.nextState != m_State)
+		{
+			m_State = m_Intent.nextState;
+			m_TimeInState = 0.0F;
+		}
+		else
+		{
+			m_TimeInState += deltaSeconds;
+		}
+
 	}
 
 	void EnemySprite::SetTarget(const ModwinVec2& target, bool hasTarget)
