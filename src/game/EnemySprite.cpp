@@ -2,11 +2,19 @@
 
 namespace Modwin
 {
-	EnemySprite::EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
-		const SavedEntityState& state, std::size_t index) : Sprite(SpriteType::Enemy, index), m_Hp(state.hp),
-		                                                    m_HomePosition(def.authoredPosition)
+	EnemySprite::EnemySprite(
+		const ModwinEngineApi& engine,
+		const MapEntityDefinition& def,
+		const SavedEntityState& state,
+		std::size_t index,
+		std::unique_ptr<INpcBrain> brain)
+		: Sprite(SpriteType::Enemy, index),
+		  m_Brain(brain != nullptr ? std::move(brain) : std::make_unique<SimpleFsmBrain>()),
+		  m_HomePosition(def.authoredPosition),
+		  m_Hp(state.hp),
+		  m_MaxHp(std::max(1, GetIntProperty(def, "hp", state.hp))),
+		  m_PrimarySfxId(GetProperty(def, "sfx"))
 	{
-		constexpr EnemySpecs specs;
 		const std::string textureId = GetProperty(def, "texture");
 		if (textureId.empty())
 		{
