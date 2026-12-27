@@ -60,6 +60,15 @@ namespace Modwin
 			return { NpcState::Patrol, DirectionTo(obs.selfPosition, obs.homePosition), false, false };
 		}
 
+		if (currentState == NpcState::Patrol)
+		{
+			if (obs.timeInState >= kPatrolDuration)
+			{
+				return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
+			}
+		}
+
+
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 	}
 
