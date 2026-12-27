@@ -7,6 +7,7 @@
 #include <string_view>
 #include <unordered_map>
 #include <charconv>
+#include <cstdlib>
 
 namespace Modwin
 {
@@ -43,5 +44,17 @@ namespace Modwin
 		const char* end = begin + it->second.size();
 		auto [ptr, ec] = std::from_chars(begin, end, value);
 		return ec == std::errc{} ? value : fallback;
+	}
+
+	[[nodiscard]] inline float GetFloatProperty(
+		const MapEntityDefinition& def,
+		const std::string& key,
+		float fallback = 0.0F) noexcept
+	{
+		const auto it = def.properties.find(key);
+		if (it == def.properties.end()) return fallback;
+		char* endPtr = nullptr;
+		const float value = std::strtof(it->second.c_str(), &endPtr);
+		return (endPtr != it->second.c_str()) ? value : fallback;
 	}
 }
