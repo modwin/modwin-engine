@@ -23,6 +23,17 @@ namespace Modwin
 		Hostile
 	};
 
+	struct NpcConfig
+	{
+		Faction faction = Faction::Hostile;
+		float aggroRadius = 180.0F;
+		float leashRadius = 320.0F;
+		float attackRadius = 36.0F;
+		float patrolRadius = 96.0F;
+		float idleDuration = 1.5F;
+		float attackCooldown = 0.8F;
+	};
+
 	class NpcBrain
 	{
 		public:
