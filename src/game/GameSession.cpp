@@ -64,46 +64,55 @@ namespace Modwin
 		return exitResult;
 	}
 
-	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* mapInfo) noexcept
+	ModwinResult GameSession::EnterPlay(const ModwinMapInfo* /*mapInfo*/) noexcept
 	{
+		if (m_Engine == nullptr)
+		{
+			return MODWIN_RESULT_INTERNAL_ERROR;
+		}
+
 		if (!m_HasSavedWorldState)
 		{
+			m_Definitions.clear();
 			m_SavedStates.clear();
-			const uint32_t count = m_Engine->get_map_object_count(m_Engine->engine_context);
-			for (uint32_t i = 0; i < count; ++i)
+
+			if (m_Engine->get_map_object_count != nullptr && m_Engine->get_map_object != nullptr)
 			{
-				ModwinMapObject obj{};
-				if (m_Engine->get_map_object == nullptr || m_Engine->get_map_object(m_Engine->engine_context, i, &obj)
-				    != MODWIN_RESULT_OK)
-				{
-					continue;
-				}
-				SavedEntityState state{};
-				state.type = obj.type ? obj.type : "";
-				state.name = obj.name ? obj.name : "";
-				state.position = obj.position;
-				state.size = obj.size;
-				char keyBuffer[256]{};
-				char dataBuffer[256]{};
-				uint32_t propertyCount[256]{};
+				const uint32_t count = m_Engine->get_map_object_count(m_Engine->engine_context);
+				m_Definitions.reserve(count);
+				m_SavedStates.reserve(count);
 
-				ModwinResult result = m_Engine->get_map_object_property_count(m_Engine->engine_context, i,propertyCount);
-				if (result == MODWIN_RESULT_OK)
+				for (uint32_t i = 0U; i < count; ++i)
 				{
-					GetMapObjectProperties(i, propertyCount, keyBuffer, dataBuffer);
-				}
-				else
-				{
-					m_Engine->log(m_Engine->engine_context, MODWIN_LOG_ERROR,"Failed to get map object property count");
-				}
+					ModwinMapObject obj{};
+					if (m_Engine->get_map_object(m_Engine->engine_context, i, &obj) != MODWIN_RESULT_OK)
+					{
+						continue;
+					}
 
-				m_SavedStates.push_back(std::move(state));
+					MapEntityDefinition def{};
+					def.mapObjectId = obj.map_object_id;
+					def.name = obj.name ? obj.name : "";
+					def.archetype = obj.type ? obj.type : "";
+					def.authoredPosition = obj.position;
+					def.size = obj.size;
+					LoadMapObjectProperties(i, def.properties);
+
+					SavedEntityState state{};
+					state.mapObjectId = def.mapObjectId;
+					state.position = def.authoredPosition;
+					state.hp = GetIntProperty(def, "hp", 1);
+					state.equippedWeapon = GetProperty(def, "weapon", "none");
+					state.alive = true;
+
+					m_Definitions.push_back(std::move(def));
+					m_SavedStates.push_back(std::move(state));
+				}
 			}
 			m_HasSavedWorldState = true;
 		}
 
-		SpawnFromSavedStates();
-		return MODWIN_RESULT_OK;
+		return SpawnFromSavedStates();
 	}
 
 	ModwinResult GameSession::ExitPlay() noexcept
@@ -180,7 +189,7 @@ namespace Modwin
 		{
 			ModwinRect playerBounds{};
 			if (m_Engine->get_entity_collision_bounds(
-				m_Engine->engine_context, m_Player, &playerBounds) == MODWIN_RESULT_OK)
+				    m_Engine->engine_context, m_Player, &playerBounds) == MODWIN_RESULT_OK)
 			{
 				ModwinRect attackHitbox{};
 				if (m_PlayerSprite->GetAttackHitbox(playerBounds, attackHitbox))
@@ -196,7 +205,7 @@ namespace Modwin
 
 						ModwinRect targetBounds{};
 						if (m_Engine->get_entity_collision_bounds(
-							m_Engine->engine_context, entityHandle, &targetBounds) != MODWIN_RESULT_OK ||
+							    m_Engine->engine_context, entityHandle, &targetBounds) != MODWIN_RESULT_OK ||
 						    !Overlaps(attackHitbox, targetBounds))
 						{
 							continue;
@@ -259,12 +268,53 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	void GameSession::GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out, char* data_out) const
+	void GameSession::GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out,
+		char* data_out) const
 	{
 		for (uint32_t i = 0; i < *property_count; ++i)
 		{
 			m_Engine->get_map_object_property_at(m_Engine->engine_context, obj_index, i,
 				key_out, sizeof(key_out), data_out, sizeof(data_out));
+		}
+	}
+
+	void GameSession::LoadMapObjectProperties(uint32_t objectIndex, PropertyBag& outProperties) const
+	{
+		if (m_Engine->get_map_object_property_count == nullptr ||
+		    m_Engine->get_map_object_property_at == nullptr)
+		{
+			return;
+		}
+
+		uint32_t propertyCount = 0U;
+		if (m_Engine->get_map_object_property_count(
+			    m_Engine->engine_context, objectIndex, &propertyCount) != MODWIN_RESULT_OK)
+		{
+			return;
+		}
+
+		char keyBuffer[256]{};
+		char valueBuffer[256]{};
+		for (uint32_t propIndex = 0U; propIndex < propertyCount; ++propIndex)
+		{
+			const ModwinResult res = m_Engine->get_map_object_property_at(
+				m_Engine->engine_context,
+				objectIndex,
+				propIndex,
+				keyBuffer,
+				static_cast<uint32_t>(sizeof(keyBuffer)),
+				valueBuffer,
+				static_cast<uint32_t>(sizeof(valueBuffer)));
+
+			if (res == MODWIN_RESULT_OK)
+			{
+				outProperties.emplace(keyBuffer, valueBuffer);
+			}
+			else if (m_Engine->log != nullptr)
+			{
+				m_Engine->log(m_Engine->engine_context, MODWIN_LOG_WARNING,
+					"Failed to read map object property.");
+			}
 		}
 	}
 
