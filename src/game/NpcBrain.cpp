@@ -75,11 +75,16 @@ namespace Modwin
 			return { NpcState::Patrol, DirectionTo(obs.selfPosition, waypoint), false, false };
 		}
 
+		if (obs.timeInState >= config.idleDuration)
+		{
+			return { NpcState::Patrol, { 0.0F, 0.0F }, false, false };
+		}
+
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 	}
 
 	void SimpleFsmBrain::Reset()
 	{
-		m_PatrolAngle = 0.0F;
+		INpcBrain::Reset();
 	}
 }
