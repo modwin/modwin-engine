@@ -131,8 +131,8 @@ namespace Modwin
 
 		out_bounds->minimum.x = slot->transform.GetPosition().X + slot->collisionShape.offset.X;
 		out_bounds->minimum.y = slot->transform.GetPosition().Y + slot->collisionShape.offset.Y;
-		out_bounds->maximum.x = out_bounds->minimum.x + slot->collisionShape.offset.X;
-		out_bounds->maximum.y = out_bounds->minimum.y + slot->collisionShape.offset.Y;
+		out_bounds->maximum.x = out_bounds->minimum.x + slot->collisionShape.size.X;
+		out_bounds->maximum.y = out_bounds->minimum.y + slot->collisionShape.size.Y;
 		return true;
 	}
 
