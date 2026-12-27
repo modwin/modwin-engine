@@ -87,6 +87,7 @@ typedef struct ModwinVec2
 
 typedef struct ModwinMapObject
 {
+	uint32_t map_object_id;
 	const char* name;
 	const char* type;
 	ModwinVec2 position;

@@ -801,11 +801,20 @@ namespace Modwin
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyCount(void* engine_context, uint32_t object_index,
 		uint32_t* out_count)
 	{
-		if (engine_context == nullptr)
+		if (engine_context == nullptr || out_count == nullptr)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-		auto* engine = static_cast<Engine*>(engine_context);
+
+		*out_count = 0;
+
+		const auto* engine = static_cast<const Engine*>(engine_context);
+
+		const auto& mapObjects = engine->m_ActiveDocument->map.GetMapObjects();
+
+		const std::size_t propertyCount = mapObjects[object_index].properties.size();
+
+		*out_count = static_cast<uint32_t>(propertyCount);
 		return MODWIN_RESULT_OK;
 	}
 
