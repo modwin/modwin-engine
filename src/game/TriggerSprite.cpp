@@ -14,5 +14,10 @@ namespace Modwin
 		                                                    m_TextId(GetProperty(def, "text")),
 		                                                    m_SfxId(GetProperty(def, "sfx"))
 	{
+		const std::string textureId = GetProperty(def, "texture");
+		if (textureId.empty())
+		{
+			return;
+		}
 	}
 }
