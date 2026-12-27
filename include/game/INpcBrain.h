@@ -23,10 +23,10 @@ namespace Modwin
 		Hostile
 	};
 
-	class NPC
+	class INpcBrain
 	{
 		public:
-			NPC();
+			INpcBrain();
 
 			void Update(float deltaTime, Vector2D position);
 
