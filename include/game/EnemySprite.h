@@ -1,6 +1,9 @@
 #ifndef MODWIN_ENGINE_NPCSPRITE_H
 #define MODWIN_ENGINE_NPCSPRITE_H
+#include <memory>
+
 #include "MapEntityDefinition.h"
+#include "NpcBrain.h"
 #include "Sprite.h"
 #include "physics/Vector2D.h"
 
@@ -29,6 +32,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
+			std::unique_ptr<INpcBrain> m_Brain;
 			int m_Hp;
 			Vector2D m_SpawnPoint;
 	};
