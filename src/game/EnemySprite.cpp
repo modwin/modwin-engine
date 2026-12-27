@@ -2,30 +2,46 @@
 
 namespace Modwin
 {
-	EnemySprite::EnemySprite(const ModwinEngineApi& engine, const SavedEntityState& state,
-		size_t index) : Sprite(SpriteType::Enemy, index), m_SpawnPoint(state.position.x, state.position.y),
-		                m_Hp(state.hp)
+	EnemySprite::EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+		const SavedEntityState& state, std::size_t index) : Sprite(SpriteType::Enemy, index), m_Hp(state.hp),
+		                                                    m_SpawnPoint(def.authoredPosition.x, def.authoredPosition.y)
 	{
 		constexpr EnemySpecs specs;
-		ModwinEntityCreateInfo info;
-		info.position = state.position;
-		info.texture_id = state.textureId.c_str();
+		const std::string textureId = GetProperty(def, "texture");
+		if (textureId.empty())
+		{
+			if (engine.log != nullptr)
+			{
+				const std::string msg = "EnemySprite missing 'texture' property: " + def.name;
+				engine.log(engine.engine_context, MODWIN_LOG_ERROR, msg.c_str());
+			}
+			return;
+		}
+
+		ModwinEntityCreateInfo info{};
 		info.struct_size = specs.STRUCT_SIZE;
+		info.flags = specs.ENTITY_FLAG;
+		info.position = state.position;
+		info.sprite_size = (def.size.x > 0.0F && def.size.y > 0.0F) ? def.size : specs.SPRITE_SIZE;
+		info.maximum_speed = GetFloatProperty(def, "speed", specs.MAXIMUM_SPEED);
 		info.acceleration = specs.ACCELERATION;
 		info.deceleration = specs.DECELERATION;
+		info.flip_mode = specs.FLIP_MODE;
+		info.texture_id = textureId.c_str();
 		info.collision_offset = specs.COLLISION_OFFSET;
 		info.collision_size = specs.COLLISION_SIZE;
-		info.maximum_speed = specs.MAXIMUM_SPEED;
-		info.flags = specs.ENTITY_FLAG;
-		info.sprite_size = specs.SPRITE_SIZE;
-		info.flip_mode = specs.FLIP_MODE;
 
-		const auto handle = engine.create_entity(engine.engine_context, &info);
+		const ModwinEntityHandle handle = engine.create_entity(engine.engine_context, &info);
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
-			std::string msg = "Error creating EnemySprite = ";
-			engine.log(engine.engine_context, MODWIN_LOG_ERROR, msg.c_str());
+			if (engine.log != nullptr)
+			{
+				const std::string msg = "Error creating EnemySprite: " + def.name;
+				engine.log(engine.engine_context, MODWIN_LOG_ERROR, msg.c_str());
+			}
+			return;
 		}
+
 		SetHandle(handle);
 	}
 
