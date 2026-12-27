@@ -47,6 +47,14 @@ namespace Modwin
 		float attackCooldownRemaining = 0.0F;
 	};
 
+	struct NpcIntent
+	{
+		NpcState nextState = NpcState::Idle;
+		ModwinVec2 moveDirection{};
+		bool wantAttack = false;
+		bool wantPlayPrimarySfx = false;
+	};
+
 	class NpcBrain
 	{
 		public:
