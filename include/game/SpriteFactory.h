@@ -1,23 +1,19 @@
-#ifndef MODWIN_ENGINE_SPRITEFACTORY_H
-#define MODWIN_ENGINE_SPRITEFACTORY_H
-#include <memory>
+#pragma once
 
-
-#include "MapEntityDefinition.h"
-#include "SavedEntityState.h"
-#include "Sprite.h"
 #include "modwin/abi/ModwinGameApi.h"
+
+#include <cstddef>
+#include <memory>
 
 namespace Modwin
 {
-	class SpriteFactory
-	{
-		public:
-			std::unique_ptr<Sprite> CreateSpriteFromDefinition(
-				const ModwinEngineApi& engine,
-				const MapEntityDefinition& def,
-				const SavedEntityState& state,
-				size_t savedIndex);
-	};
+	class Sprite;
+	struct MapEntityDefinition;
+	struct SavedEntityState;
+
+	[[nodiscard]] std::unique_ptr<Sprite> CreateSpriteFromDefinition(
+		const ModwinEngineApi& engine,
+		const MapEntityDefinition& def,
+		const SavedEntityState& state,
+		std::size_t savedIndex);
 }
-#endif //MODWIN_ENGINE_SPRITEFACTORY_H
