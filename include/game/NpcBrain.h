@@ -62,6 +62,9 @@ namespace Modwin
 
 			virtual ~NpcBrain() = default;
 
+			[[nodiscard]] virtual NpcIntent Decide(const NpcObservation& obs, NpcState currentState,
+				const NpcConfig& config) = 0;
+
 			void Update(float deltaTime, Vector2D position);
 
 		private:
