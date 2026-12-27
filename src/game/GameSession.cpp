@@ -246,6 +246,7 @@ namespace Modwin
 				}
 			}
 		}
+		SweepDestroyedEntities();
 		return MODWIN_RESULT_OK;
 	}
 
@@ -254,6 +255,31 @@ namespace Modwin
 		return std::isfinite(deltaSeconds) && deltaSeconds >= 0.0F
 			       ? MODWIN_RESULT_OK
 			       : MODWIN_RESULT_INVALID_ARGUMENT;
+	}
+
+	void GameSession::SweepDestroyedEntities() noexcept
+	{
+		auto it = m_Sprites.begin();
+		while (it != m_Sprites.end())
+		{
+			if (!(*it)->IsPendingDestroy())
+			{
+				++it;
+				continue;
+			}
+
+			const std::size_t idx = (*it)->GetSavedStateIndex();
+			if (idx < m_SavedStates.size())
+			{
+				(*it)->SaveState(*m_Engine, m_SavedStates[idx]);
+			}
+			const ModwinEntityHandle handle = (*it)->GetHandle();
+			if (handle != MODWIN_INVALID_ENTITY_HANDLE)
+			{
+				m_Engine->destroy_entity(m_Engine->engine_context, handle);
+			}
+			it = m_Sprites.erase(it);
+		}
 	}
 
 	ModwinResult GameSession::SpawnFromSavedStates()
