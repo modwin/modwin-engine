@@ -6,8 +6,5 @@ namespace Modwin
 	{
 		return NpcIntent{};
 	}
-
-	void SimpleFsmBrain::Update(float deltaTime, ModwinVec2 position)
-	{
-	}
+	
 }
