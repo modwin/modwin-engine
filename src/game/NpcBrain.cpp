@@ -1,10 +1,38 @@
 #include "game/NpcBrain.h"
 
+#include <cmath>
+
 namespace Modwin
 {
+	namespace
+	{
+		constexpr float kEpsilon = 1e-4F;
+		constexpr float kTwoPi = 6.2831853F;
+		constexpr float kPatrolAngularSpeed = 0.7F;
+		constexpr float kPatrolDuration = 3.0F;
+
+		ModwinVec2 DirectionTo(ModwinVec2 from, ModwinVec2 to)
+		{
+			const float dx = to.x - from.x;
+			const float dy = to.y - from.y;
+			const float lenSq = dx * dx + dy * dy;
+			if (lenSq <= kEpsilon * kEpsilon)
+			{
+				return { 0.0F, 0.0F };
+			}
+			const float invLen = 1.0F / std::sqrt(lenSq);
+			return { dx * invLen, dy * invLen };
+		}
+	}
+
 	NpcIntent SimpleFsmBrain::Decide(const NpcObservation& obs, NpcState currentState, const NpcConfig& config)
 	{
-		return NpcIntent{};
+		if (obs.hpRatio <= 0.0F || currentState == NpcState::Dead)
+		{
+			return { NpcState::Dead, { 0.0F, 0.0F }, false, false };
+		}
+
+		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
 	}
-	
+
 }
