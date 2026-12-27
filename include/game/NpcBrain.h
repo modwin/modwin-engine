@@ -44,6 +44,7 @@ namespace Modwin
 		float hpRatio = 1.0F;
 		float timeInState = 0.0F;
 		float attackCooldownRemaining = 0.0F;
+		float deltaSeconds = 0.0F;
 	};
 
 	struct NpcIntent
