@@ -11,6 +11,12 @@ namespace Modwin
 		Attack,
 	};
 
+	enum class Faction : uint8_t
+	{
+		Friendly,
+		Hostile,
+	};
+
 	class NPC
 	{
 		public:
