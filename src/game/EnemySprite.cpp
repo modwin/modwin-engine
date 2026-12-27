@@ -53,6 +53,7 @@ namespace Modwin
 
 	void EnemySprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
+		m_AttackCooldownRemaining = std::max(0.0F, m_AttackCooldownRemaining - deltaSeconds);
 	}
 
 	void EnemySprite::SetTarget(const ModwinVec2& target, bool hasTarget)
