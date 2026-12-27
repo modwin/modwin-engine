@@ -75,6 +75,8 @@ namespace Modwin
 
 			[[nodiscard]] WeaponType GetType() const noexcept { return m_Type; };
 
+			[[nodiscard]] int GetDamage() const noexcept { return m_Damage; }
+
 			void Cancel(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle = MODWIN_INVALID_ENTITY_HANDLE);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
@@ -85,6 +87,7 @@ namespace Modwin
 			uint32_t m_AttackFacingRow = 2U;
 			WeaponType m_Type = WeaponType::None;
 			ModwinEntityHandle m_OverlayHandle = MODWIN_INVALID_ENTITY_HANDLE;
+			int m_Damage = 0;
 	};
 }
 
