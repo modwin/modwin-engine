@@ -1,24 +1,19 @@
-#ifndef MODWIN_ENGINE_SAVEDENTITYSTATE_H
-#define MODWIN_ENGINE_SAVEDENTITYSTATE_H
+#pragma once
+
 #include "modwin/abi/ModwinGameApi.h"
+
+#include <cstdint>
 #include <string>
 
 namespace Modwin
 {
 	struct SavedEntityState
 	{
-		int mapObjectId = 0;
-		int windupFrames = 0;
-		std::string type;
-		std::string name;
+		std::uint32_t mapObjectId = 0;
 		ModwinVec2 position{};
-		ModwinVec2 size{};
-		std::string textureId;
-		std::string sfxId;
-		std::string weaponType;
 		int hp = 0;
 		bool alive = true;
+		bool activated = false;
+		std::string equippedWeapon;
 	};
 }
-
-#endif //MODWIN_ENGINE_SAVEDENTITYSTATE_H
