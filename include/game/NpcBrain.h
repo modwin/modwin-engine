@@ -31,6 +31,6 @@ namespace Modwin
 			void Update(float deltaTime, Vector2D position);
 
 		private:
-			NPCState m_State;
+			NpcState m_State = NpcState::Patrol;
 	};
 }
