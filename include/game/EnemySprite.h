@@ -39,6 +39,8 @@ namespace Modwin
 
 			void SetConfig(const NpcConfig& config) { m_Config = config; }
 
+			void SetBrain(std::unique_ptr<INpcBrain> brain) noexcept { m_Brain = std::move(brain); }
+
 		private:
 			NpcState m_State = NpcState::Idle;
 			NpcConfig m_Config;
