@@ -36,6 +36,8 @@ namespace Modwin
 			void GetMapObjectProperties(uint32_t obj_index, const uint32_t* property_count, char* key_out,
 				char* data_out) const;
 
+			void LoadMapObjectProperties(uint32_t objectIndex, PropertyBag& outProperties) const;
+
 			ModwinResult EnterPlay(const ModwinMapInfo* mapInfo) noexcept;
 
 			ModwinResult ExitPlay() noexcept;
