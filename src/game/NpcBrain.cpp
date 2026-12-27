@@ -76,8 +76,7 @@ namespace Modwin
 			break;
 		}
 		}
-
-		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
+		return {NpcState::Dead, {0.0F, 0.0F}, false, false};
 	}
 
 	void SimpleFsmBrain::Reset()
