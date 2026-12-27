@@ -1,5 +1,6 @@
 #ifndef MODWIN_ENGINE_ENTITYSPRITE_H
 #define MODWIN_ENGINE_ENTITYSPRITE_H
+#include "MapEntityDefinition.h"
 #include "Sprite.h"
 #include "Weapon.h"
 #include "physics/Vector2D.h"
@@ -22,7 +23,8 @@ namespace Modwin
 	class PlayerSprite : public Sprite
 	{
 		public:
-			PlayerSprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index);
+			PlayerSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state,
+				std::size_t index);
 
 			void SetInput(float movementX, float movementY, bool attackPressed);
 
