@@ -55,7 +55,13 @@ namespace Modwin
 			}
 		}
 
+
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
+	}
+
+	void SimpleFsmBrain::Reset()
+	{
+		m_PatrolAngle = 0.0F;
 	}
 
 }
