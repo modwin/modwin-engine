@@ -1,11 +1,11 @@
-#ifndef MODWIN_ENGINE_MAPENTITYDEFINITION_H
-#define MODWIN_ENGINE_MAPENTITYDEFINITION_H
+#pragma once
+
+#include "modwin/abi/ModwinGameApi.h"
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <unordered_map>
-
-#include "modwin/abi/ModwinGameApi.h"
 
 namespace Modwin
 {
@@ -13,13 +13,20 @@ namespace Modwin
 
 	struct MapEntityDefinition
 	{
-		uint32_t mapObjectId{};
+		std::uint32_t mapObjectId = 0;
 		std::string archetype;
 		std::string name;
 		ModwinVec2 authoredPosition{};
 		ModwinVec2 size{};
 		PropertyBag properties;
 	};
-}
 
-#endif //MODWIN_ENGINE_MAPENTITYDEFINITION_H
+	[[nodiscard]] inline std::string GetProperty(
+		const MapEntityDefinition& def,
+		const std::string& key,
+		std::string_view fallback = {})
+	{
+		const auto it = def.properties.find(key);
+		return it != def.properties.end() ? it->second : std::string(fallback);
+	}
+}
