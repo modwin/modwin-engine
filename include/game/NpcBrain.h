@@ -65,7 +65,7 @@ namespace Modwin
 			[[nodiscard]] virtual NpcIntent Decide(const NpcObservation& obs, NpcState currentState,
 				const NpcConfig& config) = 0;
 
-			void Update(float deltaTime, Vector2D position);
+			virtual void Update(float deltaTime, Vector2D position) = 0;
 
 		private:
 			NpcState m_State = NpcState::Patrol;
