@@ -23,6 +23,14 @@ namespace Modwin
 			const float invLen = 1.0F / std::sqrt(lenSq);
 			return { dx * invLen, dy * invLen };
 		}
+
+		bool CanAggro(const NpcObservation& obs, const NpcConfig& config) noexcept
+		{
+			return config.faction == Faction::Hostile &&
+				   obs.hasTarget &&
+				   obs.distanceToTarget <= config.aggroRadius &&
+				   obs.distanceFromHome <= config.leashRadius;
+		}
 	}
 
 	NpcIntent SimpleFsmBrain::Decide(const NpcObservation& obs, NpcState currentState, const NpcConfig& config)
