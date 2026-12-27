@@ -840,12 +840,38 @@ namespace Modwin
 		uint32_t property_index, char* out_key, uint32_t key_capacity, char* out_value,
 		uint32_t value_capacity) noexcept
 	{
-		if (engine_context == nullptr)
+		if (engine_context == nullptr ||
+		    out_key == nullptr || key_capacity == 0U ||
+		    out_value == nullptr || value_capacity == 0U)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
-		auto* engine = static_cast<Engine*>(engine_context);
-		return MODWIN_RESULT_OK;
+
+		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+		if (object_index >= objects.size())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		const auto& props = objects[object_index].properties;
+		if (property_index >= props.size())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+
+		const auto it = std::next(props.begin(), static_cast<std::ptrdiff_t>(property_index));
+		const ModwinResult keyResult = CopyStringToBuffer(it->first, out_key, key_capacity);
+		if (keyResult != MODWIN_RESULT_OK)
+		{
+			return keyResult;
+		}
+		return CopyStringToBuffer(it->second, out_value, value_capacity);
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObjectPropertyCount(
