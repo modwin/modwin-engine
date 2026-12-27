@@ -43,7 +43,7 @@ namespace Modwin
 
 			[[nodiscard]] NpcState GetState() const noexcept { return m_State; }
 
-			void EnemySprite::TakeDamage(int amount, const ModwinEngineApi& engine);
+			void TakeDamage(int amount, const ModwinEngineApi& engine);
 
 		private:
 			NpcState m_State = NpcState::Idle;
