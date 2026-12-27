@@ -32,6 +32,8 @@ namespace Modwin
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
+			void SetTarget(const ModwinVec2& target, bool hasTarget);
+
 			void SetConfig(const NpcConfig& config) { m_Config = config; }
 
 		private:

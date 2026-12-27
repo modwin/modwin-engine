@@ -54,4 +54,8 @@ namespace Modwin
 	void EnemySprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
 	}
+
+	void EnemySprite::SetTarget(const ModwinVec2& target, bool hasTarget)
+	{
+	}
 }
