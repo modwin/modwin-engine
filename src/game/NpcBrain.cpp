@@ -45,53 +45,18 @@ namespace Modwin
 		{
 			return { NpcState::Dead, { 0.0F, 0.0F }, false, false };
 		}
-
-		if (config.faction == Faction::Hostile && obs.hasTarget)
+		switch (currentState)
 		{
-			const bool tooFarFromHome = obs.distanceFromHome > config.leashRadius;
-			if (!tooFarFromHome)
-			{
-				if (obs.distanceToTarget <= config.attackRadius)
-				{
-					const bool canAttack = obs.attackCooldownRemaining <= 0.0F;
-					return { NpcState::Attack, { 0.0F, 0.0F }, canAttack, canAttack };
-				}
-
-				if (obs.distanceToTarget <= config.aggroRadius)
-				{
-					return {
-						NpcState::Chase,
-						DirectionTo(obs.selfPosition, obs.targetPosition),
-						false,
-						currentState != NpcState::Chase
-					};
-				}
-			}
-		}
-
-		if (currentState == NpcState::Chase && obs.distanceFromHome > config.patrolRadius)
-		{
-			return { NpcState::Patrol, DirectionTo(obs.selfPosition, obs.homePosition), false, false };
-		}
-
-		if (currentState == NpcState::Patrol)
-		{
-			if (obs.timeInState >= kPatrolDuration)
-			{
-				return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
-			}
-
-			m_PatrolAngle = std::fmod(m_PatrolAngle + kPatrolAngularSpeed * obs.deltaSeconds, kTwoPi);
-			const ModwinVec2 waypoint{
-				obs.homePosition.x + std::cos(m_PatrolAngle) * config.patrolRadius,
-				obs.homePosition.y + std::sin(m_PatrolAngle) * config.patrolRadius
-			};
-			return { NpcState::Patrol, DirectionTo(obs.selfPosition, waypoint), false, false };
-		}
-
-		if (obs.timeInState >= config.idleDuration)
-		{
-			return { NpcState::Patrol, { 0.0F, 0.0F }, false, false };
+		case NpcState::Idle:
+			break;
+		case NpcState::Patrol:
+			break;
+		case NpcState::Chase:
+			break;
+		case NpcState::Attack:
+			break;
+		case NpcState::Dead:
+			break;
 		}
 
 		return { NpcState::Idle, { 0.0F, 0.0F }, false, false };
