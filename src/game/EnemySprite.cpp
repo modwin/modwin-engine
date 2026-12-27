@@ -1,5 +1,8 @@
 #include "game/EnemySprite.h"
 
+#include <algorithm>
+#include <cmath>
+
 namespace Modwin
 {
 	namespace
@@ -111,8 +114,54 @@ namespace Modwin
 			return;
 		}
 
-		m_TargetPosition = selfPos;
-		m_HasTarget = false;
+		// Build observation
+		NpcObservation observation{
+			selfPos, m_HomePosition, m_TargetPosition, m_HasTarget,
+			m_HasTarget ? Distance(selfPos, m_TargetPosition) : 0.0F,
+			Distance(selfPos, m_HomePosition),
+			std::clamp(static_cast<float>(m_Hp) / static_cast<float>(m_MaxHp), 0.0F, 1.0F),
+			m_TimeInState,
+			m_AttackCooldownRemaining,
+			deltaSeconds
+		};
+		// Translate obs to intention.
+		const NpcIntent intent = m_Brain->Decide(observation, m_State, m_Config);
+		if (intent.nextState != m_State)
+		{
+			m_State = intent.nextState;
+			m_TimeInState = 0.0F;
+		}
+		else
+		{
+			m_TimeInState += deltaSeconds;
+		}
+
+		// Translate intention to action.
+		const bool moving =
+			intent.moveDirection.x * intent.moveDirection.x +
+			intent.moveDirection.y * intent.moveDirection.y > 1e-6F;
+		m_FacingRow = DirectionToRow(intent.moveDirection, m_FacingRow);
+
+		const ModwinEntityCommand commands[2] = {
+			MakeKinematicCommand(handle, intent.moveDirection.x, intent.moveDirection.y),
+			MakeAnimationCommand(
+				handle,
+				m_FacingRow,
+				moving ? 4U : 1U,
+				moving ? 120U : 250U)
+		};
+		engine.submit_entity_commands(engine.engine_context, commands, 2U);
+
+		if (intent.wantAttack)
+		{
+			m_AttackCooldownRemaining = m_Config.attackCooldown;
+			// TODO: emit damage / attack hitbox when player health/OnHit is wired.
+		}
+		
+		if (intent.wantPlayPrimarySfx && !m_PrimarySfxId.empty() && engine.play_sfx != nullptr)
+		{
+			engine.play_sfx(engine.engine_context, m_PrimarySfxId.c_str(), 1.0F);
+		}
 	}
 
 	void EnemySprite::SetTarget(ModwinVec2 target, bool hasTarget) noexcept

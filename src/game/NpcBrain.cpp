@@ -131,6 +131,6 @@ namespace Modwin
 
 	void SimpleFsmBrain::Reset()
 	{
-		INpcBrain::Reset();
+		m_PatrolAngle = 0.0F;
 	}
 }
