@@ -62,20 +62,20 @@ namespace Modwin
 			[[nodiscard]] virtual NpcIntent Decide(const NpcObservation& obs, NpcState currentState,
 				const NpcConfig& config) = 0;
 
-			virtual void Reset()
-			{
-			}
+			virtual void Reset() = 0;
 	};
 
 	class SimpleFsmBrain final : public INpcBrain
 	{
 		public:
+			SimpleFsmBrain() = default;
+
 			[[nodiscard]] NpcIntent Decide(
 				const NpcObservation& obs,
 				NpcState currentState,
 				const NpcConfig& config) override;
 
-			// void Update(float deltaTime, ModwinVec2 position) override;
+			void Reset() override;
 
 		private:
 			float m_PatrolAngle = 0.0F;
