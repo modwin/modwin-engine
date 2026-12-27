@@ -840,30 +840,32 @@ namespace Modwin
 		return MODWIN_RESULT_OK;
 	}
 
-	ModwinResult Engine::ApiGetMapObject(void* engine_context, uint32_t index, ModwinMapObject* out_object)
+	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObject(void* engine_context, uint32_t index,
+		ModwinMapObject* out_object) noexcept
 	{
 		if (engine_context == nullptr || out_object == nullptr)
 		{
 			return MODWIN_RESULT_INVALID_ARGUMENT;
 		}
 
-		auto* engine = static_cast<Engine*>(engine_context);
-		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
-
-		if (index >= objects.size())
+		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
 		{
-			return MODWIN_RESULT_INVALID_ARGUMENT;
+			return MODWIN_RESULT_NOT_FOUND;
 		}
 
-		const auto& object = objects[index];
+		const auto& objects = engine->m_ActiveDocument->map.GetMapObjects();
+		if (index >= objects.size())
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
 
+		const MapObject& object = objects[index];
+		out_object->map_object_id = object.id;
 		out_object->name = object.name.c_str();
 		out_object->type = object.type.c_str();
-		out_object->position.x = object.position.X;
-		out_object->position.y = object.position.Y;
-		out_object->size.x = object.size.X;
-		out_object->size.y = object.size.Y;
-		out_object->map_object_id = object.id;
+		out_object->position = { object.position.X, object.position.Y };
+		out_object->size = { object.size.X, object.size.Y };
 
 		return MODWIN_RESULT_OK;
 	}
