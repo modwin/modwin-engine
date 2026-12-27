@@ -24,8 +24,12 @@ namespace Modwin
 	class EnemySprite : public Sprite
 	{
 		public:
-			EnemySprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state,
-				std::size_t index);
+			EnemySprite(
+				const ModwinEngineApi& engine,
+				const MapEntityDefinition& def,
+				const SavedEntityState& state,
+				std::size_t index,
+				std::unique_ptr<INpcBrain> brain = std::make_unique<SimpleFsmBrain>());
 
 			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
 
