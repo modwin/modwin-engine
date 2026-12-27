@@ -28,6 +28,7 @@ namespace Modwin
 		float reach = 0.0F;
 		float hitWidth = 28.0F;
 		bool isRanged = false;
+		int damage = 0;
 	};
 
 	const WeaponSpec& GetWeaponSpec(WeaponType type) noexcept;
