@@ -58,7 +58,9 @@ namespace Modwin
 	class NpcBrain
 	{
 		public:
-			NpcBrain();
+			NpcBrain() = default;
+
+			virtual ~NpcBrain() = default;
 
 			void Update(float deltaTime, Vector2D position);
 
