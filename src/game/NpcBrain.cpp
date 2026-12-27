@@ -8,8 +8,9 @@ namespace Modwin
 	{
 		constexpr float kEpsilon = 1e-4F;
 		constexpr float kTwoPi = 6.2831853F;
-		constexpr float kPatrolAngularSpeed = 0.7F;
-		constexpr float kPatrolDuration = 3.0F;
+		constexpr float kPatrolAngularSpeed = 1.2F;
+		constexpr float kPatrolMoveScale = 0.6F;
+		constexpr float kAttackExitHysteresis = 1.2F;
 
 		ModwinVec2 DirectionTo(ModwinVec2 from, ModwinVec2 to, float scale = 1.0F) noexcept
 		{
