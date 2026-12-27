@@ -62,7 +62,30 @@ namespace Modwin
 		}
 		case NpcState::Patrol:
 		{
-			break;
+			if (CanAggro(obs, config))
+			{
+				return { NpcState::Chase, DirectionTo(obs.selfPosition, obs.targetPosition), false, false };
+			}
+			if (obs.distanceFromHome > config.patrolRadius)
+			{
+				return {
+					NpcState::Patrol,
+					DirectionTo(obs.selfPosition, obs.homePosition, kPatrolMoveScale),
+					false,
+					false
+				};
+			}
+			m_PatrolAngle = std::fmod(m_PatrolAngle + obs.deltaSeconds * kPatrolAngularSpeed, kTwoPi);
+			const ModwinVec2 waypoint{
+				obs.homePosition.x + std::cos(m_PatrolAngle) * config.patrolRadius,
+				obs.homePosition.y + std::sin(m_PatrolAngle) * config.patrolRadius
+			};
+			return {
+				NpcState::Patrol,
+				DirectionTo(obs.selfPosition, waypoint, kPatrolMoveScale),
+				false,
+				false
+			};
 		}
 		case NpcState::Chase:
 		{
@@ -76,7 +99,7 @@ namespace Modwin
 			break;
 		}
 		}
-		return {NpcState::Dead, {0.0F, 0.0F}, false, false};
+		return { NpcState::Dead, { 0.0F, 0.0F }, false, false };
 	}
 
 	void SimpleFsmBrain::Reset()
