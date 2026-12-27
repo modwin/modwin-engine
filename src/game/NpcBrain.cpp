@@ -108,6 +108,18 @@ namespace Modwin
 		}
 		case NpcState::Attack:
 		{
+			if (config.faction != Faction::Hostile ||
+			    !obs.hasTarget ||
+			    obs.distanceFromHome > config.leashRadius)
+			{
+				return { NpcState::Patrol, { 0.0F, 0.0F }, false, false };
+			}
+			if (obs.distanceToTarget > config.attackRadius * kAttackExitHysteresis)
+			{
+				return { NpcState::Chase, DirectionTo(obs.selfPosition, obs.targetPosition), false, false };
+			}
+			const bool canAttack = obs.attackCooldownRemaining <= 0.0F;
+			return { NpcState::Attack, { 0.0F, 0.0F }, canAttack, canAttack };
 		}
 		case NpcState::Dead:
 		{
