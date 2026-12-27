@@ -23,6 +23,8 @@ namespace Modwin
 		public:
 			EnemySprite(const ModwinEngineApi& engine, const SavedEntityState& state, size_t index);
 
+			void SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const override;
+
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
