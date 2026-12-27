@@ -28,17 +28,17 @@ namespace Modwin
 		}
 
 		EntitySlot& slot = m_Slots[index];
-		slot.transform.SetPosition({createInfo.position.x, createInfo.position.y});
-		slot.spriteSize = {createInfo.sprite_size.x, createInfo.sprite_size.y};
+		slot.transform.SetPosition({ createInfo.position.x, createInfo.position.y });
+		slot.spriteSize = { createInfo.sprite_size.x, createInfo.sprite_size.y };
 		slot.textureId = std::move(textureId);
 		slot.flipMode = createInfo.flip_mode == MODWIN_FLIP_HORIZONTAL
-			? SDL_FLIP_HORIZONTAL
-			: createInfo.flip_mode == MODWIN_FLIP_VERTICAL
-				? SDL_FLIP_VERTICAL
-				: createInfo.flip_mode ==
-					(MODWIN_FLIP_HORIZONTAL | MODWIN_FLIP_VERTICAL)
-					? static_cast<SDL_FlipMode>(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL)
-					: SDL_FLIP_NONE;
+			                ? SDL_FLIP_HORIZONTAL
+			                : createInfo.flip_mode == MODWIN_FLIP_VERTICAL
+				                  ? SDL_FLIP_VERTICAL
+				                  : createInfo.flip_mode ==
+				                    (MODWIN_FLIP_HORIZONTAL | MODWIN_FLIP_VERTICAL)
+					                    ? static_cast<SDL_FlipMode>(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL)
+					                    : SDL_FLIP_NONE;
 		slot.desiredMovement = {};
 		slot.animation.reset();
 
@@ -191,7 +191,7 @@ namespace Modwin
 
 	void RuntimeWorld::FixedUpdate(const float deltaSeconds, CollisionWorld& collisionWorld) noexcept
 	{
-		for (EntitySlot& slot : m_Slots)
+		for (EntitySlot& slot: m_Slots)
 		{
 			if (slot.alive && slot.kinematicBody.has_value())
 			{
@@ -208,7 +208,7 @@ namespace Modwin
 
 	void RuntimeWorld::Update(const float deltaSeconds) noexcept
 	{
-		for (EntitySlot& slot : m_Slots)
+		for (EntitySlot& slot: m_Slots)
 		{
 			if (slot.alive && slot.animation.has_value())
 			{
@@ -219,7 +219,7 @@ namespace Modwin
 
 	void RuntimeWorld::Render(float cameraX, float cameraY)
 	{
-		for (EntitySlot& slot : m_Slots)
+		for (EntitySlot& slot: m_Slots)
 		{
 			if (!slot.alive)
 			{
@@ -296,7 +296,7 @@ namespace Modwin
 		const std::uint32_t index, const std::uint32_t generation) noexcept
 	{
 		return (static_cast<std::uint64_t>(generation) << 32U) |
-			(static_cast<std::uint64_t>(index) + 1U);
+		       (static_cast<std::uint64_t>(index) + 1U);
 	}
 
 	void RuntimeWorld::IncrementGeneration(std::uint32_t& generation) noexcept
