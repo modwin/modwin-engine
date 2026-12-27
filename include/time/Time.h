@@ -7,16 +7,17 @@ namespace Modwin
 {
 	class FrameClock
 	{
-	public:
-		static constexpr float FixedDeltaSeconds = 1.0F / 60.0F;
-		static constexpr float MaximumFrameDeltaSeconds = 0.25F;
-		static constexpr int MaximumFixedStepsPerFrame = 8;
+		public:
+			static constexpr float FixedDeltaSeconds = 1.0F / 60.0F;
+			static constexpr float MaximumFrameDeltaSeconds = 0.25F;
+			static constexpr int MaximumFixedStepsPerFrame = 8;
 
-		void Reset() noexcept;
-		[[nodiscard]] float Tick() noexcept;
+			void Reset() noexcept;
 
-	private:
-		std::uint64_t m_PreviousTicks = 0;
+			[[nodiscard]] float Tick() noexcept;
+
+		private:
+			std::uint64_t m_PreviousTicks = 0;
 	};
 }
 
