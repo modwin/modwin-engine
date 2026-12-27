@@ -41,6 +41,8 @@ namespace Modwin
 
 			void SetBrain(std::unique_ptr<INpcBrain> brain) noexcept { m_Brain = std::move(brain); }
 
+			[[nodiscard]] NpcState GetState() const noexcept { return m_State; }
+
 		private:
 			NpcState m_State = NpcState::Idle;
 			NpcConfig m_Config;
