@@ -213,6 +213,7 @@ namespace Modwin
 		{
 			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
 		}
+		m_SwingHasHit = false;
 	}
 
 	void Weapon::Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
