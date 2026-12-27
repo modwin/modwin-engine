@@ -10,8 +10,8 @@
 int main(int argc, char** argv)
 {
 	Modwin::ProjectContext projectContext = argc > 1
-		? Modwin::CreateProjectContext(argv[1])
-		: Modwin::CreateDefaultProjectContext();
+		                                        ? Modwin::CreateProjectContext(argv[1])
+		                                        : Modwin::CreateDefaultProjectContext();
 
 	auto* engine = Modwin::Engine::GetInstance();
 	Modwin::GameSession gameSession;

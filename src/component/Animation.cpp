@@ -16,10 +16,10 @@ namespace Modwin
 	{
 		const int validFrameCount = std::max(1, frameCount);
 		const float validFrameDuration =
-			static_cast<float>(std::max(1, frameDurationMilliseconds)) / 1000.0F;
+				static_cast<float>(std::max(1, frameDurationMilliseconds)) / 1000.0F;
 		const bool changed = m_TextureId != textureId || m_SpriteRow != spriteRow ||
-			m_FrameCount != validFrameCount || m_FrameDurationSeconds != validFrameDuration ||
-			m_FlipMode != flipMode;
+		                     m_FrameCount != validFrameCount || m_FrameDurationSeconds != validFrameDuration ||
+		                     m_FlipMode != flipMode;
 
 		m_TextureId = std::move(textureId);
 		m_SpriteRow = spriteRow;

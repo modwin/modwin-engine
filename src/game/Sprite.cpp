@@ -1,4 +1,5 @@
 #include "game/Sprite.h"
+
 namespace Modwin
 {
 	ModwinEntityCommand Sprite::MakeKinematicCommand(ModwinEntityHandle entity, float x, float y) noexcept

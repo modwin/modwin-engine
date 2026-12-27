@@ -7,7 +7,7 @@ namespace Modwin
 	Aabb Aabb::MakeWorldAabb(Vector2D position, const CollisionShape& shape) noexcept
 	{
 		const Vector2D min = position + shape.offset;
-		return {min, min + shape.size};
+		return { min, min + shape.size };
 	}
 
 	bool CollisionWorld::BuildFromMap(const TileMap& map)
@@ -15,7 +15,7 @@ namespace Modwin
 		const auto& layers = map.GetLayers();
 
 		const TileLayer* collisionLayer = nullptr;
-		for (const auto& layer : layers)
+		for (const auto& layer: layers)
 		{
 			if (layer.IsCollisionLayer())
 			{
@@ -48,15 +48,15 @@ namespace Modwin
 	bool CollisionWorld::IsSolidTile(int column, int row) const noexcept
 	{
 		if (column < 0 || column >= m_Width ||
-			row < 0 || row >= m_Height)
+		    row < 0 || row >= m_Height)
 		{
 			return true;
 		}
 
 		const std::size_t index =
-			static_cast<std::size_t>(row) *
-			static_cast<std::size_t>(m_Width) +
-			static_cast<std::size_t>(column);
+				static_cast<std::size_t>(row) *
+				static_cast<std::size_t>(m_Width) +
+				static_cast<std::size_t>(column);
 
 		return m_SolidTiles[index] != 0;
 	}
@@ -69,14 +69,14 @@ namespace Modwin
 		}
 
 		const int firstColumn =
-			static_cast<int>(std::floor(box.minimum.X / m_TileWidth));
+				static_cast<int>(std::floor(box.minimum.X / m_TileWidth));
 		const int lastColumn =
-			static_cast<int>(std::ceil(box.maximum.X / m_TileWidth)) - 1;
+				static_cast<int>(std::ceil(box.maximum.X / m_TileWidth)) - 1;
 
 		const int firstRow =
-			static_cast<int>(std::floor(box.minimum.Y / m_TileHeight));
+				static_cast<int>(std::floor(box.minimum.Y / m_TileHeight));
 		const int lastRow =
-			static_cast<int>(std::ceil(box.maximum.Y / m_TileHeight)) - 1;
+				static_cast<int>(std::ceil(box.maximum.Y / m_TileHeight)) - 1;
 
 		for (int row = firstRow; row <= lastRow; ++row)
 		{
@@ -94,8 +94,8 @@ namespace Modwin
 	bool CollisionWorld::Intersects(const Aabb& a, const Aabb& b) const noexcept
 	{
 		return a.minimum.X < b.maximum.X &&
-			   a.maximum.X > b.minimum.X &&
-			   a.minimum.Y < b.maximum.Y &&
-			   a.maximum.Y > b.minimum.Y;
+		       a.maximum.X > b.minimum.X &&
+		       a.minimum.Y < b.maximum.Y &&
+		       a.maximum.Y > b.minimum.Y;
 	}
 }

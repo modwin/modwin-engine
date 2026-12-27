@@ -17,6 +17,7 @@ namespace Modwin
 		std::vector<TileGid> tiles)
 		: m_Name(std::move(name)),
 		  m_TileWidth(tileWidth),
+		  m_TileHeight(height),
 		  m_Width(width),
 		  m_Height(height),
 		  m_ShouldRender(shouldRender),
@@ -28,7 +29,7 @@ namespace Modwin
 		}
 
 		const auto expectedSize =
-			static_cast<std::size_t>(m_Width) * static_cast<std::size_t>(m_Height);
+				static_cast<std::size_t>(m_Width) * static_cast<std::size_t>(m_Height);
 		if (m_Tiles.size() != expectedSize)
 		{
 			throw std::invalid_argument("TileLayer tile count does not match its dimensions.");
@@ -89,9 +90,7 @@ namespace Modwin
 						static_cast<SDL_FlipMode>(flipFlags));
 				}
 			}
-
 		}
-
 	}
 
 	void TileLayer::Update()
@@ -145,6 +144,6 @@ namespace Modwin
 	std::size_t TileLayer::GetIndex(const int column, const int row) const noexcept
 	{
 		return static_cast<std::size_t>(row) * static_cast<std::size_t>(m_Width) +
-			static_cast<std::size_t>(column);
+		       static_cast<std::size_t>(column);
 	}
 }

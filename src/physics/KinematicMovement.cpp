@@ -5,7 +5,6 @@
 
 namespace Modwin
 {
-
 	Vector2D MoveTowards(
 		const Vector2D current, const Vector2D target, const float maximumDelta) noexcept
 	{
@@ -60,7 +59,7 @@ namespace Modwin
 
 
 		if (collisionWorld.OverlapsSolidTiles(
-				Aabb::MakeWorldAabb(candidate, shape)))
+			Aabb::MakeWorldAabb(candidate, shape)))
 		{
 			body.velocity.X = 0.0F;
 		}
@@ -73,7 +72,7 @@ namespace Modwin
 		candidate.Y += delta.Y;
 
 		if (collisionWorld.OverlapsSolidTiles(
-				Aabb::MakeWorldAabb(candidate, shape)))
+			Aabb::MakeWorldAabb(candidate, shape)))
 		{
 			body.velocity.Y = 0.0F;
 		}
