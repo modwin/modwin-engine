@@ -1,9 +1,11 @@
 #pragma once
-#include "game/EnemySprite.h"
+#include <cstdint>
 
 namespace Modwin
 {
-	enum class NPCState : uint8_t
+	struct Vector2D;
+
+	enum class NPCState : std::uint8_t
 	{
 		Idle,
 		Patrol,
