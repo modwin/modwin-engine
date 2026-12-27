@@ -9,15 +9,15 @@ namespace Modwin
 		static constexpr WeaponSpec kNone{};
 		static constexpr WeaponSpec kSword{
 			"longsword", "player_slash", "sword_attack", "sword_hit_entity", 2, 4, 6, 70,
-			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 38.0F, 40.0F, false
+			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 38.0F, 40.0F, false, 2
 		};
 		static constexpr WeaponSpec kSpear{
 			"spear", "player_thrust", "sword_attack", "sword_hit_entity", 3, 5, 8, 65,
-			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false
+			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false, 3
 		};
 		static constexpr WeaponSpec kBow{
 			"bow", "player_bow", "sword_attack", "sword_hit_entity", 4, 9, 13, 55,
-			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true
+			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true, 1
 		};
 
 		switch (type)
@@ -95,6 +95,7 @@ namespace Modwin
 		commands[1].data0 = facingRow;
 		commands[1].data1 = spec.frameCount;
 		commands[1].data2 = spec.frameDurationMs;
+		m_Damage = spec.damage;
 
 		result = engine.submit_entity_commands(
 			engine.engine_context, commands, 2U);
