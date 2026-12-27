@@ -2,8 +2,9 @@
 
 namespace Modwin
 {
-	CollectibleSprite::CollectibleSprite(const ModwinEngineApi& engine, const SavedEntityState& state,
-		size_t index) : Sprite(SpriteType::Collectible, index), m_SpawnPoint(state.position.x, state.position.y)
+	CollectibleSprite::CollectibleSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+		const SavedEntityState& state, std::size_t index) : Sprite(SpriteType::Collectible, index),
+		                                                    m_SpawnPoint(def.authoredPosition.x, def.authoredPosition.y)
 	{
 	}
 
