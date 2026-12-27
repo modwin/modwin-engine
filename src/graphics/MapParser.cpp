@@ -295,7 +295,15 @@ namespace Modwin
 		objElement->QueryFloatAttribute("y", &obj.position.Y);
 		objElement->QueryFloatAttribute("width", &obj.size.X);
 		objElement->QueryFloatAttribute("height", &obj.size.Y);
-		objElement->IntAttribute("id") ? objElement->QueryIntAttribute("id", &obj.id) : 0;
+		int parsedId = 0;
+		if (objElement->QueryIntAttribute("id", &parsedId) == tinyxml2::XML_SUCCESS && parsedId >= 0)
+		{
+			obj.id = static_cast<uint32_t>(parsedId);
+		}
+		else
+		{
+			obj.id = 0;
+		}
 
 		if (const auto* props = objElement->FirstChildElement("properties"))
 		{
