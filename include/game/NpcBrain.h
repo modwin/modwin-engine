@@ -34,6 +34,19 @@ namespace Modwin
 		float attackCooldown = 0.8F;
 	};
 
+	struct NpcObservation
+	{
+		ModwinVec2 selfPosition{};
+		ModwinVec2 homePosition{};
+		ModwinVec2 targetPosition{};
+		bool hasTarget = false;
+		float distanceToTarget = 0.0F;
+		float distanceFromHome = 0.0F;
+		float hpRatio = 1.0F;
+		float timeInState = 0.0F;
+		float attackCooldownRemaining = 0.0F;
+	};
+
 	class NpcBrain
 	{
 		public:
