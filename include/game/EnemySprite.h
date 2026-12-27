@@ -9,6 +9,19 @@
 
 namespace Modwin
 {
+	struct EnemySpecs
+	{
+		static constexpr float ACCELERATION = 1200.0F;
+		static constexpr float DECELERATION = 1600.0F;
+		static constexpr ModwinVec2 COLLISION_OFFSET = { 15.0F, 20.0F };
+		static constexpr ModwinVec2 COLLISION_SIZE = { 24.0F, 24.0F };
+		static constexpr float MAXIMUM_SPEED = 180.0F;
+		static constexpr std::uint32_t FLIP_MODE = MODWIN_FLIP_NONE;
+		static constexpr ModwinVec2 SPRITE_SIZE = { 32.0F, 32.0F };
+		static constexpr std::uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
+		static constexpr std::uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
+	};
+
 	class EnemySprite : public Sprite
 	{
 		public:
