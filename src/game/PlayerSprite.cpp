@@ -18,21 +18,20 @@ namespace Modwin
 				  : GetProperty(def, "weapon", "none"))),
 		  m_SpawnPoint(def.authoredPosition.x, def.authoredPosition.y)
 	{
-		constexpr PlayerSpecs specs;
 		const std::string textureId = GetProperty(def, "texture", "player");
 
 		ModwinEntityCreateInfo info{};
-		info.struct_size = specs.STRUCT_SIZE;
-		info.flags = specs.ENTITY_FLAG;
+		info.struct_size = PlayerSpecs::STRUCT_SIZE;
+		info.flags = PlayerSpecs::ENTITY_FLAG;
+		info.sprite_size = PlayerSpecs::SPRITE_SIZE;
+		info.acceleration = PlayerSpecs::ACCELERATION;
+		info.deceleration = PlayerSpecs::DECELERATION;
+		info.flip_mode = PlayerSpecs::FLIP_MODE;
+		info.collision_offset = PlayerSpecs::COLLISION_OFFSET;
+		info.collision_size = PlayerSpecs::COLLISION_SIZE;
 		info.position = state.position;
-		info.sprite_size = specs.SPRITE_SIZE;
-		info.maximum_speed = GetFloatProperty(def, "speed", specs.MAXIMUM_SPEED);
-		info.acceleration = specs.ACCELERATION;
-		info.deceleration = specs.DECELERATION;
-		info.flip_mode = specs.FLIP_MODE;
+		info.maximum_speed = GetFloatProperty(def, "speed", PlayerSpecs::MAXIMUM_SPEED);
 		info.texture_id = textureId.c_str();
-		info.collision_offset = specs.COLLISION_OFFSET;
-		info.collision_size = specs.COLLISION_SIZE;
 
 		const ModwinEntityHandle handle = engine.create_entity(engine.engine_context, &info);
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
