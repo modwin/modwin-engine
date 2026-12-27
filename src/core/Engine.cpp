@@ -491,7 +491,7 @@ namespace Modwin
 		m_EngineApi.get_map_object_property = &Engine::ApiGetMapObjectProperty;
 		m_EngineApi.get_map_object_count = &Engine::ApiGetMapObjectCount;
 		m_EngineApi.set_entity_texture = &Engine::ApiSetEntityTexture;
-		// m_EngineApi.get_map_object_properties = &Engine::ApiGetMapObjectProperties;
+		m_EngineApi.get_map_object_properties = &Engine::ApiGetMapObjectProperties;
 		m_EngineApi.get_entity_collision_bounds = &Engine::ApiGetEntityCollisionBounds;
 		m_EngineApi.get_map_object_property_at = &Engine::ApiGetMapObjectPropertyAt;
 		m_EngineApi.get_map_object_property_count = &Engine::ApiGetMapObjectPropertyCount;
