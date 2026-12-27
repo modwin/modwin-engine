@@ -183,44 +183,65 @@ namespace Modwin
 		}
 		m_PlayerSprite->SetInput(m_PendingInput.movementX, m_PendingInput.movementY, m_PendingInput.attackPressed);
 		m_PendingInput.attackPressed = false;
+
+		ModwinVec2 playerPos{};
+		const bool hasPlayerPos =
+				m_Engine->get_entity_position(m_Engine->engine_context, m_Player, &playerPos) == MODWIN_RESULT_OK;
+
 		for (auto& sprite: m_Sprites)
 		{
-			sprite.get()->Update(deltaSeconds, *m_Engine);
+			if (sprite->GetType() == SpriteType::Enemy)
+			{
+				static_cast<EnemySprite*>(sprite.get())->SetTarget(playerPos, hasPlayerPos);
+			}
 		}
+
+		for (auto& sprite: m_Sprites)
+		{
+			if (!sprite->IsPendingDestroy())
+			{
+				sprite->Update(deltaSeconds, *m_Engine);
+			}
+		}
+
 		if (m_PlayerSprite->HasActiveHitbox())
 		{
 			ModwinRect playerBounds{};
+			ModwinRect attackHitbox{};
 			if (m_Engine->get_entity_collision_bounds(
-				    m_Engine->engine_context, m_Player, &playerBounds) == MODWIN_RESULT_OK)
+				    m_Engine->engine_context, m_Player, &playerBounds) == MODWIN_RESULT_OK &&
+			    m_PlayerSprite->GetAttackHitbox(playerBounds, attackHitbox))
 			{
-				ModwinRect attackHitbox{};
-				if (m_PlayerSprite->GetAttackHitbox(playerBounds, attackHitbox))
+				for (const auto& sprite: m_Sprites)
 				{
-					for (const auto& sprite: m_Sprites)
+					const ModwinEntityHandle entityHandle = sprite->GetHandle();
+					if (entityHandle == m_Player || entityHandle == MODWIN_INVALID_ENTITY_HANDLE ||
+					    sprite->IsPendingDestroy())
 					{
-						const ModwinEntityHandle entityHandle = sprite->GetHandle();
-						if (entityHandle == m_Player || entityHandle == MODWIN_INVALID_ENTITY_HANDLE ||
-						    sprite->IsPendingDestroy())
+						continue;
+					}
+
+					ModwinRect targetBounds{};
+					if (m_Engine->get_entity_collision_bounds(
+						    m_Engine->engine_context, entityHandle, &targetBounds) != MODWIN_RESULT_OK ||
+					    !Overlaps(attackHitbox, targetBounds))
+					{
+						continue;
+					}
+
+					if (m_PlayerSprite->RegisterAttackHit(*m_Engine))
+					{
+						auto* enemy = dynamic_cast<EnemySprite*>(sprite.get());
+						if (enemy != nullptr)
 						{
-							continue;
+							enemy->TakeDamage(m_PlayerSprite->GetAttackDamage(), *m_Engine);
 						}
 
-						ModwinRect targetBounds{};
-						if (m_Engine->get_entity_collision_bounds(
-							    m_Engine->engine_context, entityHandle, &targetBounds) != MODWIN_RESULT_OK ||
-						    !Overlaps(attackHitbox, targetBounds))
+						if (m_Engine->log != nullptr)
 						{
-							continue;
+							m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, "Player hit entity!");
 						}
-
-						if (m_PlayerSprite->RegisterAttackHit(*m_Engine))
-						{
-							if (m_Engine->log != nullptr)
-							{
-								m_Engine->log(m_Engine->engine_context, MODWIN_LOG_INFO, "Player hit entity!!");
-							}
-							break;
-						}
+						break;
 					}
 				}
 			}
