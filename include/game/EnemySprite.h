@@ -38,6 +38,7 @@ namespace Modwin
 			NpcState m_State = NpcState::Idle;
 			NpcConfig m_Config;
 			std::unique_ptr<INpcBrain> m_Brain;
+			float m_TimeInState = 0.0F;
 			int m_Hp;
 			Vector2D m_SpawnPoint;
 	};
