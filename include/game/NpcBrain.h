@@ -55,12 +55,12 @@ namespace Modwin
 		bool wantPlayPrimarySfx = false;
 	};
 
-	class NpcBrain
+	class INpcBrain
 	{
 		public:
-			NpcBrain() = default;
+			INpcBrain() = default;
 
-			virtual ~NpcBrain() = default;
+			virtual ~INpcBrain() = default;
 
 			[[nodiscard]] virtual NpcIntent Decide(const NpcObservation& obs, NpcState currentState,
 				const NpcConfig& config) = 0;
@@ -69,5 +69,19 @@ namespace Modwin
 
 		private:
 			NpcState m_State = NpcState::Patrol;
+	};
+
+	class SimpleFsmBrain final : public INpcBrain
+	{
+		public:
+			[[nodiscard]] NpcIntent Decide(
+				const NpcObservation& obs,
+				NpcState currentState,
+				const NpcConfig& config) override;
+
+			void Update(float deltaTime, Vector2D position) override;
+
+		private:
+			float m_PatrolAngle = 0.0F;
 	};
 }

@@ -1,13 +1,12 @@
-#include "game/INpcBrain.h"
+#include "game/NpcBrain.h"
 
 namespace Modwin
 {
-	NpcIntent INpcBrain::Decide(const NpcObservation& obs, NpcState currentState, const NpcConfig& config)
+	NpcIntent SimpleFsmBrain::Decide(const NpcObservation& obs, NpcState currentState, const NpcConfig& config)
 	{
-		return NpcIntent{};
 	}
 
-	void INpcBrain::Update(float deltaTime, Vector2D position)
+	void SimpleFsmBrain::Update(float deltaTime, Vector2D position)
 	{
 	}
 }
