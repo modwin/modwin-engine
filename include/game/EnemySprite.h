@@ -19,6 +19,7 @@ namespace Modwin
 		static constexpr ModwinVec2 SPRITE_SIZE = { 32.0F, 32.0F };
 		static constexpr std::uint32_t STRUCT_SIZE = sizeof(ModwinEntityCreateInfo);
 		static constexpr std::uint32_t ENTITY_FLAG = MODWIN_ENTITY_HAS_KINEMATIC_BODY;
+		static constexpr float HURT_FLASH_DURATION = 0.15F;
 	};
 
 	class EnemySprite : public Sprite
@@ -43,7 +44,7 @@ namespace Modwin
 
 			[[nodiscard]] NpcState GetState() const noexcept { return m_State; }
 
-			void TakeDamage(int amount, const ModwinEngineApi& engine);
+			void TakeDamage(int amount, const ModwinEngineApi& engine, float deltaSeconds);
 
 		private:
 			NpcState m_State = NpcState::Idle;
@@ -57,6 +58,7 @@ namespace Modwin
 			float m_TimeInState = 0.0F;
 			float m_AttackCooldownRemaining = 0.0F;
 			int m_Hp = 1;
+			float m_HurtFlashTimer = 0.0F;
 			int m_MaxHp = 1;
 
 			std::uint32_t m_FacingRow = 2U;

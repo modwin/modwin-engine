@@ -58,7 +58,7 @@ namespace Modwin
 
 		const std::string textureId = GetProperty(def, "texture");
 		const std::string hurtTextureId = GetProperty(def, "texture_hurt");
-		if (textureId.empty() || hurtTextureId.empty())
+		if (textureId.empty())
 		{
 			if (engine.log != nullptr)
 			{
@@ -112,7 +112,14 @@ namespace Modwin
 		{
 			return;
 		}
-
+		if (m_HurtFlashTimer > 0.0F)
+		{
+			m_HurtFlashTimer = std::max(0.0F, m_HurtFlashTimer - deltaSeconds);
+			if (m_HurtFlashTimer <= 0.0F && !m_HurtTextureId.empty() && engine.set_entity_texture != nullptr)
+			{
+				engine.set_entity_texture(engine.engine_context, handle, m_TextureId.c_str());
+			}
+		}
 		m_AttackCooldownRemaining = std::max(0.0F, m_AttackCooldownRemaining - deltaSeconds);
 
 		ModwinVec2 selfPos{};
@@ -177,19 +184,23 @@ namespace Modwin
 		m_HasTarget = hasTarget;
 	}
 
-	void EnemySprite::TakeDamage(int amount, const ModwinEngineApi& engine)
+	void EnemySprite::TakeDamage(int amount, const ModwinEngineApi& engine, float /*deltaSeconds*/)
 	{
 		if (amount <= 0 || m_State == NpcState::Dead || IsPendingDestroy())
 		{
 			return;
 		}
-
 		m_Hp = std::max(0, m_Hp - amount);
 		if (!m_HitSfxId.empty() && engine.play_sfx != nullptr)
 		{
 			engine.play_sfx(engine.engine_context, m_HitSfxId.c_str(), 1.0F);
 		}
 
+		if (!m_HurtTextureId.empty() && engine.set_entity_texture != nullptr &&
+		    engine.set_entity_texture(engine.engine_context, GetHandle(), m_HurtTextureId.c_str()) == MODWIN_RESULT_OK)
+		{
+			m_HurtFlashTimer = EnemySpecs::HURT_FLASH_DURATION;
+		}
 		if (m_Hp <= 0)
 		{
 			m_State = NpcState::Dead;
