@@ -98,6 +98,8 @@ namespace Modwin
 		}
 		m_AttackPressed = false;
 
+		m_WalkSfxCooldown = std::max(0.0F, m_WalkSfxCooldown - deltaSeconds);
+
 		const bool attacking = m_Weapon.IsAttacking();
 		ModwinEntityCommand commands[2] = {
 			MakeKinematicCommand(
@@ -107,14 +109,49 @@ namespace Modwin
 			MakeAnimationCommand(
 				GetHandle(),
 				facingRow,
-				moving ? 9U : 1U,
-				moving ? 80U : 250U)
+				moving ? kWalkFrameCount : 1U,
+				moving ? kWalkFrameDurationMs : kIdleFrameDurationMs)
 		};
 
 		engine.submit_entity_commands(
 			engine.engine_context,
 			commands,
 			attacking ? 1U : 2U);
+
+		if (attacking || !moving)
+		{
+			m_WalkAnimElapsed = 0.0F;
+			m_LastWalkFrame = -1;
+			return;
+		}
+
+		if (facingRow != m_LastWalkRow)
+		{
+			m_WalkAnimElapsed = 0.0F;
+			m_LastWalkFrame = -1;
+			m_LastWalkRow = facingRow;
+		}
+
+		constexpr float kFrameDurationSec = static_cast<float>(kWalkFrameDurationMs) / 1000.0F;
+		constexpr float kCycleDurationSec = static_cast<float>(kWalkFrameCount) * kFrameDurationSec;
+
+		m_WalkAnimElapsed = std::fmod(m_WalkAnimElapsed + deltaSeconds, kCycleDurationSec);
+		const int walkFrame = static_cast<int>(m_WalkAnimElapsed / kFrameDurationSec) %
+			static_cast<int>(kWalkFrameCount);
+
+		if (walkFrame != m_LastWalkFrame)
+		{
+			m_LastWalkFrame = walkFrame;
+			const bool isFootstepFrame = (walkFrame == kStepFrameA || walkFrame == kStepFrameB);
+			if (isFootstepFrame &&
+				m_WalkSfxCooldown <= 0.0F &&
+				!m_WalkSfxId.empty() &&
+				engine.play_sfx != nullptr)
+			{
+				engine.play_sfx(engine.engine_context, m_WalkSfxId.c_str(), 1.0F);
+				m_WalkSfxCooldown = kMinStepSfxInterval;
+			}
+		}
 	}
 
 	void PlayerSprite::SaveState(const ModwinEngineApi& engine, SavedEntityState& outState) const
