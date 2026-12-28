@@ -69,7 +69,7 @@ namespace Modwin
 		}
 		m_TextureId = textureId;
 		m_HurtTextureId = hurtTextureId;
-
+		
 		ModwinEntityCreateInfo info{};
 		info.struct_size = EnemySpecs::STRUCT_SIZE;
 		info.flags = EnemySpecs::ENTITY_FLAG;
@@ -82,6 +82,7 @@ namespace Modwin
 		info.texture_id = textureId.c_str();
 		info.collision_offset = EnemySpecs::COLLISION_OFFSET;
 		info.collision_size = EnemySpecs::COLLISION_SIZE;
+		m_AttackDamage = GetIntProperty(def, "attack_damage", 0);
 
 
 		const ModwinEntityHandle handle = engine.create_entity(engine.engine_context, &info);
