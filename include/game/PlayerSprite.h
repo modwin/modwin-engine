@@ -54,6 +54,7 @@ namespace Modwin
 			[[nodiscard]] int GetAttackDamage() const noexcept { return m_Weapon.GetDamage(); }
 
 		private:
+			std::string m_WalkSfxId;
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
 			float m_MovementY = 0.0F;
