@@ -8,15 +8,15 @@ namespace Modwin
 	{
 		static constexpr WeaponSpec kNone{};
 		static constexpr WeaponSpec kSword{
-			"longsword", "player_slash", "sword_attack", "sword_hit_entity", 2, 4, 6, 70,
+			"longsword", "player_slash", "sword_miss", "sword_hit_entity","sword_hit_object", 2, 4, 6, 70,
 			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 38.0F, 40.0F, false, 2
 		};
 		static constexpr WeaponSpec kSpear{
-			"spear", "player_thrust", "sword_attack", "sword_hit_entity", 3, 5, 8, 65,
+			"spear", "player_thrust", "spear_miss", "spear_hit","sword_hit_object", 3, 5, 8, 65,
 			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false, 3
 		};
 		static constexpr WeaponSpec kBow{
-			"bow", "player_bow", "sword_attack", "sword_hit_entity", 4, 9, 13, 55,
+			"bow", "player_bow", "bow_attack_1", "bow_hit","", 4, 9, 13, 55,
 			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true, 1
 		};
 
@@ -195,9 +195,9 @@ namespace Modwin
 
 		m_SwingHasHit = true;
 		const auto& spec = GetWeaponSpec(m_Type);
-		if (engine.play_sfx != nullptr && spec.hitSfxId != nullptr && spec.hitSfxId[0] != '\0')
+		if (engine.play_sfx != nullptr && spec.hitEnemySfxId != nullptr && spec.hitEnemySfxId[0] != '\0')
 		{
-			engine.play_sfx(engine.engine_context, spec.hitSfxId, 0.8F);
+			engine.play_sfx(engine.engine_context, spec.hitEnemySfxId, 0.8F);
 		}
 		return true;
 	}
