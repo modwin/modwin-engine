@@ -281,6 +281,8 @@
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="texture_hurt" value="slime_hurt"/>
+    <property name="attack_dmg" value="5"/>
    </properties>
   </object>
   <object id="18" name="slime" type="enemy" x="189.364" y="619.667">
@@ -292,6 +294,7 @@
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="texture_hurt" value="slime_hurt"/>
     <property name="attack_dmg" value="5"/>
    </properties>
   </object>
@@ -304,6 +307,7 @@
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="texture_hurt" value="slime_hurt"/>
     <property name="attack_dmg" value="5"/>
    </properties>
   </object>
@@ -316,6 +320,7 @@
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="texture_hurt" value="slime_hurt"/>
     <property name="attack_dmg" value="5"/>
    </properties>
   </object>
@@ -328,6 +333,7 @@
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
     <property name="texture" value="slime"/>
+    <property name="texture_hurt" value="slime_hurt"/>
     <property name="attack_dmg" value="5"/>
    </properties>
   </object>
