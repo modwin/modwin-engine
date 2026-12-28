@@ -57,7 +57,8 @@ namespace Modwin
 		m_Config.attackCooldown = GetFloatProperty(def, "attack_cooldown", m_Config.attackCooldown);
 
 		const std::string textureId = GetProperty(def, "texture");
-		if (textureId.empty())
+		const std::string hurtTextureId = GetProperty(def, "texture_hurt");
+		if (textureId.empty() || hurtTextureId.empty())
 		{
 			if (engine.log != nullptr)
 			{
@@ -66,6 +67,8 @@ namespace Modwin
 			}
 			return;
 		}
+		m_TextureId = textureId;
+		m_HurtTextureId = hurtTextureId;
 
 		ModwinEntityCreateInfo info{};
 		info.struct_size = EnemySpecs::STRUCT_SIZE;
