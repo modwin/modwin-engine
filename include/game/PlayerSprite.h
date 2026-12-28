@@ -4,6 +4,7 @@
 #include "Sprite.h"
 #include "Weapon.h"
 #include "physics/Vector2D.h"
+#include <string>
 
 namespace Modwin
 {
@@ -54,7 +55,19 @@ namespace Modwin
 			[[nodiscard]] int GetAttackDamage() const noexcept { return m_Weapon.GetDamage(); }
 
 		private:
+			static constexpr uint32_t kWalkFrameCount = 9U;
+			static constexpr uint32_t kWalkFrameDurationMs = 80U;
+			static constexpr uint32_t kIdleFrameDurationMs = 250U;
+			static constexpr int kStepFrameA = 1;
+			static constexpr int kStepFrameB = 5;
+			static constexpr float kMinStepSfxInterval = 0.28F;
+
+			float m_WalkAnimElapsed = 0.0F;
+			int m_LastWalkFrame = -1;
+			uint32_t m_LastWalkRow = 2U;
+			float m_WalkSfxCooldown = 0.0F;
 			std::string m_WalkSfxId;
+
 			bool m_AttackPressed = false;
 			float m_MovementX = 0.0F;
 			float m_MovementY = 0.0F;
