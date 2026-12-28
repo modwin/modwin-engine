@@ -206,7 +206,7 @@
  <objectgroup id="8" name="objects">
   <object id="1" name="player_spawn" type="player" x="910" y="1033">
    <properties>
-    <property name="sfx" value="resources/audio/effects/player/walk_1.wav"/>
+    <property name="walk_sfx" value="player_walk.wav" variants="3"/>
     <property name="texture" value="player"/>
     <property name="weapon" value="bow"/>
    </properties>
