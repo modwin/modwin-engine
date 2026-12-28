@@ -64,6 +64,8 @@ namespace Modwin
 			std::string m_HitSfxId;
 			int m_MoveFrameCount = 3;
 			int m_MoveFrameMs = 120;
+			std::string m_TextureId;
+			std::string m_HurtTextureId;
 	};
 }
 #endif //MODWIN_ENGINE_NPCSPRITE_H
