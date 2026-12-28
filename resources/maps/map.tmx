@@ -208,7 +208,7 @@
    <properties>
     <property name="sfx" value="resources/audio/effects/player/walk_1.wav"/>
     <property name="texture" value="player"/>
-    <property name="weapon" value="longsword"/>
+    <property name="weapon" value="bow"/>
    </properties>
   </object>
   <object id="8" name="door_1" type="house_door" x="224.333" y="253.667" width="32" height="32">
@@ -237,7 +237,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
@@ -250,7 +250,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
@@ -263,7 +263,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
@@ -276,7 +276,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
@@ -289,7 +289,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="4"/>
     <property name="speed" value="70"/>
@@ -302,7 +302,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="8"/>
     <property name="speed" value="70"/>
@@ -315,7 +315,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="8"/>
     <property name="speed" value="70"/>
@@ -328,7 +328,7 @@
     <property name="aggro_radius" value="180"/>
     <property name="anim_frames" value="3"/>
     <property name="anim_ms" value="120"/>
-    <property name="attack_dmg" value="5"/>
+    <property name="attack_damage" value="5"/>
     <property name="hit_sfx" value="sword_hit_entity"/>
     <property name="hp" value="8"/>
     <property name="speed" value="70"/>
