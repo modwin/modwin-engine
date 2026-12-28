@@ -18,7 +18,8 @@ namespace Modwin
 		const char* weaponTexture = "";
 		const char* playerTexture = "player";
 		const char* attackSfxId = "";
-		const char* hitSfxId = "";
+		const char* hitEnemySfx = "";
+		const char* hitObjectSfxId = "";
 		int windupFrames = 0;
 		int activeFrames = 0;
 		int frameCount = 1;
