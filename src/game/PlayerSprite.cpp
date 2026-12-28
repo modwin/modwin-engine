@@ -32,6 +32,7 @@ namespace Modwin
 		info.position = state.position;
 		info.maximum_speed = GetFloatProperty(def, "speed", PlayerSpecs::MAXIMUM_SPEED);
 		info.texture_id = textureId.c_str();
+		m_WalkSfxId = GetProperty(def, "walk_sfx", "player_walk_1");
 
 		const ModwinEntityHandle handle = engine.create_entity(engine.engine_context, &info);
 		if (handle == MODWIN_INVALID_ENTITY_HANDLE)
