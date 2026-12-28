@@ -61,6 +61,7 @@ namespace Modwin
 			float m_FacingY = 1.0F;
 			Weapon m_Weapon;
 			Vector2D m_SpawnPoint;
+			int m_Health = 100;
 	};
 }
 #endif //MODWIN_ENGINE_ENTITYSPRITE_H
