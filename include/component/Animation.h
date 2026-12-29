@@ -21,6 +21,8 @@ namespace Modwin
 				int frameDurationMilliseconds,
 				SDL_FlipMode flipMode = SDL_FLIP_NONE);
 
+			void SetRotation(double angleDegrees) noexcept { m_RotationDegrees = angleDegrees; }
+
 			[[nodiscard]] int GetCurrentFrame() const noexcept { return m_SpriteFrame; }
 
 		private:
@@ -31,6 +33,7 @@ namespace Modwin
 			float m_ElapsedSeconds = 0.0F;
 			std::string m_TextureId;
 			SDL_FlipMode m_FlipMode = SDL_FLIP_NONE;
+			double m_RotationDegrees = 0.0;
 	};
 }
 
