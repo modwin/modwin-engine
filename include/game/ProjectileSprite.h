@@ -45,7 +45,7 @@ namespace Modwin
 			ModwinEntityHandle m_Instigator = MODWIN_INVALID_ENTITY_HANDLE;
 			bool m_HasLanded = false;
 
-			ProjectileSpec m_ProjectileSpec{};
+			ProjectileSpec m_Spec{};
 			float m_DistanceTraveled = 0.0F;
 			ModwinVec2 m_Direction{};
 			ModwinVec2 m_Position{};
