@@ -8,15 +8,15 @@ namespace Modwin
 	{
 		static constexpr WeaponSpec kNone{};
 		static constexpr WeaponSpec kSword{
-			"longsword", "player_slash", "sword_miss", "sword_hit_entity","sword_hit_object", 2, 4, 6, 70,
+			"longsword", "player_slash", "sword_miss", "sword_hit_entity", "sword_hit_object", 2, 4, 6, 70,
 			{ 192.0F, 192.0F }, { -64.0F, -64.0F }, 38.0F, 40.0F, false, 2
 		};
 		static constexpr WeaponSpec kSpear{
-			"spear", "player_thrust", "spear_miss", "spear_hit","sword_hit_object", 3, 5, 8, 65,
+			"spear", "player_thrust", "spear_miss", "spear_hit", "sword_hit_object", 3, 5, 8, 65,
 			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 64.0F, 24.0F, false, 3
 		};
 		static constexpr WeaponSpec kBow{
-			"bow", "player_bow", "bow_attack_1", "bow_hit","", 4, 9, 13, 55,
+			"bow", "player_bow", "bow_attack_1", "bow_hit", "", 4, 9, 13, 55,
 			{ 64.0F, 64.0F }, { 0.0F, 0.0F }, 0.0F, 0.0F, true, 1
 		};
 
