@@ -709,6 +709,13 @@ namespace Modwin
 					applied = engine.m_RuntimeWorld.SetPosition(
 						command.entity, { command.value0, command.value1 });
 					break;
+				case MODWIN_COMMAND_SET_ROTATION:
+					if (!std::isfinite(command.value0))
+					{
+						return MODWIN_RESULT_INVALID_ARGUMENT;
+					}
+					applied = engine.m_RuntimeWorld.SetRotation(command.entity, command.value0);
+					break;
 				default:
 					return MODWIN_RESULT_INVALID_ARGUMENT;
 				}

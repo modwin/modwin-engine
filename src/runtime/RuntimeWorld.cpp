@@ -40,6 +40,7 @@ namespace Modwin
 					                    ? static_cast<SDL_FlipMode>(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL)
 					                    : SDL_FLIP_NONE;
 		slot.desiredMovement = {};
+		slot.rotationDegrees = 0.0F;
 		slot.animation.reset();
 
 		if ((createInfo.flags & MODWIN_ENTITY_HAS_KINEMATIC_BODY) != 0U)
@@ -79,6 +80,7 @@ namespace Modwin
 		const auto index = static_cast<std::uint32_t>((handle & UINT64_C(0xFFFFFFFF)) - 1U);
 		slot->alive = false;
 		slot->textureId.clear();
+		slot->rotationDegrees = 0.0F;
 		slot->kinematicBody.reset();
 		slot->animation.reset();
 		IncrementGeneration(slot->generation);
@@ -169,6 +171,7 @@ namespace Modwin
 			frameCount,
 			frameDurationMilliseconds,
 			slot->flipMode);
+		slot->animation->SetRotation(static_cast<double>(slot->rotationDegrees));
 		return true;
 	}
 
@@ -192,6 +195,21 @@ namespace Modwin
 			return false;
 		}
 		slot->textureId = textureId;
+		return true;
+	}
+
+	bool RuntimeWorld::SetRotation(const ModwinEntityHandle handle, const float angleDegrees) noexcept
+	{
+		EntitySlot* slot = Resolve(handle);
+		if (slot == nullptr)
+		{
+			return false;
+		}
+		slot->rotationDegrees = angleDegrees;
+		if (slot->animation.has_value())
+		{
+			slot->animation->SetRotation(static_cast<double>(angleDegrees));
+		}
 		return true;
 	}
 
@@ -247,7 +265,8 @@ namespace Modwin
 					slot.transform.GetY() - cameraY,
 					slot.spriteSize.X,
 					slot.spriteSize.Y,
-					slot.flipMode);
+					slot.flipMode,
+					static_cast<double>(slot.rotationDegrees));
 			}
 		}
 	}
@@ -264,6 +283,7 @@ namespace Modwin
 				IncrementGeneration(slot.generation);
 			}
 			slot.textureId.clear();
+			slot.rotationDegrees = 0.0F;
 			slot.kinematicBody.reset();
 			slot.animation.reset();
 			m_FreeIndices.push_back(index);

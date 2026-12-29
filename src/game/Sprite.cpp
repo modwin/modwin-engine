@@ -25,4 +25,15 @@ namespace Modwin
 		cmd.data2 = durationMs;
 		return cmd;
 	}
+
+	ModwinEntityCommand Sprite::MakeRotationCommand(
+		ModwinEntityHandle entity, float angleDegrees) noexcept
+	{
+		ModwinEntityCommand cmd{};
+		cmd.struct_size = static_cast<uint32_t>(sizeof(ModwinEntityCommand));
+		cmd.type = MODWIN_COMMAND_SET_ROTATION;
+		cmd.entity = entity;
+		cmd.value0 = angleDegrees;
+		return cmd;
+	}
 }
