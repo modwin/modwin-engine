@@ -1,13 +1,11 @@
-#include "Log.h"
+#include "util/Log.h"
 #include <spdlog/spdlog.h>
 #include "spdlog/sinks/stdout_color_sinks.h"
 #include "spdlog/sinks/ansicolor_sink.h"
-#include <string>
 
 
 namespace Modwin
 {
-
 	Log::Log() = default;
 
 	std::shared_ptr<spdlog::logger> Log::s_ClientLogger;
@@ -32,5 +30,4 @@ namespace Modwin
 		s_CoreLogger = nullptr;
 		s_ClientLogger = nullptr;
 	}
-
 }
