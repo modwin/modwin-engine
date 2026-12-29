@@ -48,7 +48,8 @@ namespace Modwin
 			spriteHeight,
 			m_SpriteRow,
 			m_SpriteFrame,
-			m_FlipMode);
+			m_FlipMode,
+			m_RotationDegrees);
 	}
 
 	void Animation::Update(const float deltaSeconds) noexcept

@@ -101,7 +101,7 @@ namespace Modwin
 	}
 
 	void TextureManager::Draw(const std::string& textureId, float x, float y, float width, float height,
-		SDL_FlipMode flipMode)
+		SDL_FlipMode flipMode, double angleDegrees)
 	{
 		SDL_Texture* texture = FindTexture(textureId);
 		if (texture == nullptr)
@@ -111,11 +111,11 @@ namespace Modwin
 
 		const SDL_FRect source = { 0, 0, width, height };
 		const SDL_FRect destination = { x, y, width, height };
-		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, 0, nullptr, flipMode);
+		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, angleDegrees, nullptr, flipMode);
 	}
 
 	void TextureManager::DrawFrame(const std::string& textureId, float x, float y, float width, float height,
-		int spriteRow, int frame, SDL_FlipMode flipMode)
+		int spriteRow, int frame, SDL_FlipMode flipMode, double angleDegrees)
 	{
 		SDL_Texture* texture = FindTexture(textureId);
 		if (texture == nullptr)
@@ -125,7 +125,7 @@ namespace Modwin
 
 		const SDL_FRect source = { width * frame, height * spriteRow, width, height };
 		const SDL_FRect destination = { x, y, width, height };
-		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, 0, nullptr, flipMode);
+		SDL_RenderTextureRotated(m_Renderer, texture, &source, &destination, angleDegrees, nullptr, flipMode);
 	}
 
 	void TextureManager::DrawTile(const std::string& textureId, int tileWidth, float x, float y, int row, int frame,
