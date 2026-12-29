@@ -32,14 +32,15 @@ namespace Modwin
 		int damage = 0;
 	};
 
+	const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept;
+
 	class ProjectileSprite : public Sprite
 	{
 		public:
-			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, ModwinEntityHandle instigator);
+			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+				ModwinEntityHandle instigator);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
-
-			const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept;
 
 		private:
 			ModwinEntityHandle m_Instigator = MODWIN_INVALID_ENTITY_HANDLE;
