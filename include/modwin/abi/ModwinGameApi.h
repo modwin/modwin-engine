@@ -226,6 +226,9 @@ typedef struct ModwinEngineApi
 
 	ModwinResult (MODWIN_ABI_CALL * get_map_object_properties)(void* engine_context, uint32_t index,
 		const char* key, char* out_value, uint32_t out_capacity);
+
+	uint8_t (MODWIN_ABI_CALL * is_rect_solid)(
+		void* engine_context, ModwinRect world_rect);
 } ModwinEngineApi;
 
 typedef struct ModwinGameApi
