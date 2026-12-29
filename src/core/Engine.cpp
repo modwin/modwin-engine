@@ -908,6 +908,22 @@ namespace Modwin
 
 	uint8_t __cdecl Engine::ApiIsRectSolid(void* engine_context, ModwinRect world_rect)
 	{
+		if (engine_context == nullptr)
+		{
+			return MODWIN_RESULT_INVALID_ARGUMENT;
+		}
+
+		const auto* engine = static_cast<const Engine*>(engine_context);
+		if (!engine->m_ActiveDocument)
+		{
+			return MODWIN_RESULT_NOT_FOUND;
+		}
+		Aabb rect{
+			{ world_rect.minimum.x, world_rect.minimum.y },
+			{ world_rect.maximum.x, world_rect.maximum.y }
+		};
+		bool result = engine->m_GameState.collisionWorld.OverlapsSolidTiles(rect);
+		return result ? MODWIN_RESULT_RECT_IS_SOLID : MODWIN_RESULT_NOT_FOUND;
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObject(void* engine_context, uint32_t index,
