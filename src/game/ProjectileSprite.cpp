@@ -8,7 +8,6 @@ namespace Modwin
 		static constexpr ProjectileSpec kNone = {};
 		static constexpr ProjectileSpec kArrow = {};
 		static constexpr ProjectileSpec kLootDrop = {};
-		static constexpr ProjectileSpec kBow = {};
 		static constexpr ProjectileSpec kSpell = {};
 
 		switch (projectileType)
