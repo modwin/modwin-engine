@@ -25,10 +25,10 @@ namespace Modwin
 			[[nodiscard]] SDL_Texture* GetTexture(const std::string& id) const noexcept;
 
 			void Draw(const std::string& textureId, float x, float y, float width, float height,
-				SDL_FlipMode flipMode = SDL_FLIP_NONE);
+				SDL_FlipMode flipMode = SDL_FLIP_NONE, double angleDegrees = 0.0);
 
 			void DrawFrame(const std::string& textureId, float x, float y, float width, float height,
-				int spriteRow, int frame, SDL_FlipMode flipMode);
+				int spriteRow, int frame, SDL_FlipMode flipMode, double angleDegrees = 0.0);
 
 			void DrawTile(const std::string& textureId, int tileWidth, float x, float y, int row, int frame,
 				SDL_FlipMode flipMode = SDL_FLIP_NONE);
