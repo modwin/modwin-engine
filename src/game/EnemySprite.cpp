@@ -69,12 +69,15 @@ namespace Modwin
 		}
 		m_TextureId = textureId;
 		m_HurtTextureId = hurtTextureId;
-		
+
 		ModwinEntityCreateInfo info{};
 		info.struct_size = EnemySpecs::STRUCT_SIZE;
 		info.flags = EnemySpecs::ENTITY_FLAG;
 		info.position = state.position;
-		info.sprite_size = (def.size.x > 0.0F && def.size.y > 0.0F) ? def.size : EnemySpecs::SPRITE_SIZE;
+		info.sprite_size = {
+			static_cast<float>(GetIntProperty(def, "sprite_size_x", EnemySpecs::SPRITE_SIZE.x)),
+			static_cast<float>(GetIntProperty(def, "sprite_size_y", EnemySpecs::SPRITE_SIZE.y))
+		};
 		info.maximum_speed = GetFloatProperty(def, "speed", EnemySpecs::MAXIMUM_SPEED);
 		info.acceleration = EnemySpecs::ACCELERATION;
 		info.deceleration = EnemySpecs::DECELERATION;
