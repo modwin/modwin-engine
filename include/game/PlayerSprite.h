@@ -52,6 +52,11 @@ namespace Modwin
 				return m_Weapon.RegisterHit(engine);
 			}
 
+			[[nodiscard]] bool ConsumePendingProjectile(ProjectileSpawnInfo& outSpawnInfo) noexcept
+			{
+				return m_Weapon.ConsumePendingProjectile(outSpawnInfo);
+			}
+
 			[[nodiscard]] int GetAttackDamage() const noexcept { return m_Weapon.GetDamage(); }
 
 		private:
