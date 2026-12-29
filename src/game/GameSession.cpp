@@ -5,6 +5,7 @@
 
 #include "game/EnemySprite.h"
 #include "game/PlayerSprite.h"
+#include "game/ProjectileSprite.h"
 #include "game/SpriteFactory.h"
 
 namespace
@@ -204,6 +205,20 @@ namespace Modwin
 			}
 		}
 
+		ProjectileSpawnInfo pendingProjectile{};
+		if (m_PlayerSprite->ConsumePendingProjectile(pendingProjectile))
+		{
+			auto projectile = std::make_unique<ProjectileSprite>(*m_Engine, pendingProjectile);
+			if (projectile->GetHandle() != MODWIN_INVALID_ENTITY_HANDLE && !projectile->IsPendingDestroy())
+			{
+				m_Sprites.push_back(std::move(projectile));
+			}
+			else if (projectile->GetHandle() != MODWIN_INVALID_ENTITY_HANDLE)
+			{
+				m_Engine->destroy_entity(m_Engine->engine_context, projectile->GetHandle());
+			}
+		}
+
 		if (m_PlayerSprite->HasActiveHitbox())
 		{
 			ModwinRect playerBounds{};
@@ -215,7 +230,8 @@ namespace Modwin
 				for (const auto& sprite: m_Sprites)
 				{
 					const ModwinEntityHandle entityHandle = sprite->GetHandle();
-					if (entityHandle == m_Player || entityHandle == MODWIN_INVALID_ENTITY_HANDLE ||
+					if (sprite->GetType() != SpriteType::Enemy ||
+					    entityHandle == m_Player || entityHandle == MODWIN_INVALID_ENTITY_HANDLE ||
 					    sprite->IsPendingDestroy())
 					{
 						continue;
@@ -231,11 +247,8 @@ namespace Modwin
 
 					if (m_PlayerSprite->RegisterAttackHit(*m_Engine))
 					{
-						auto* enemy = dynamic_cast<EnemySprite*>(sprite.get());
-						if (enemy != nullptr)
-						{
-							enemy->TakeDamage(m_PlayerSprite->GetAttackDamage(), *m_Engine, deltaSeconds);
-						}
+						static_cast<EnemySprite*>(sprite.get())->TakeDamage(
+							m_PlayerSprite->GetAttackDamage(), *m_Engine, deltaSeconds);
 
 						if (m_Engine->log != nullptr)
 						{
@@ -246,6 +259,57 @@ namespace Modwin
 				}
 			}
 		}
+
+		for (const auto& sprite: m_Sprites)
+		{
+			if (sprite->GetType() != SpriteType::Projectile || sprite->IsPendingDestroy())
+			{
+				continue;
+			}
+
+			auto* projectile = static_cast<ProjectileSprite*>(sprite.get());
+			const ModwinEntityHandle projHandle = projectile->GetHandle();
+			if (projHandle == MODWIN_INVALID_ENTITY_HANDLE)
+			{
+				continue;
+			}
+
+			ModwinRect projBounds{};
+			if (m_Engine->get_entity_collision_bounds(
+				    m_Engine->engine_context, projHandle, &projBounds) != MODWIN_RESULT_OK)
+			{
+				continue;
+			}
+
+			for (const auto& target: m_Sprites)
+			{
+				if (target->GetType() != SpriteType::Enemy || target->IsPendingDestroy())
+				{
+					continue;
+				}
+
+				const ModwinEntityHandle targetHandle = target->GetHandle();
+				if (targetHandle == MODWIN_INVALID_ENTITY_HANDLE ||
+				    targetHandle == projectile->GetInstigator())
+				{
+					continue;
+				}
+
+				ModwinRect targetBounds{};
+				if (m_Engine->get_entity_collision_bounds(
+					    m_Engine->engine_context, targetHandle, &targetBounds) != MODWIN_RESULT_OK ||
+				    !Overlaps(projBounds, targetBounds))
+				{
+					continue;
+				}
+
+				static_cast<EnemySprite*>(target.get())->TakeDamage(
+					projectile->GetDamage(), *m_Engine, deltaSeconds);
+				projectile->OnHitEntity(*m_Engine);
+				break;
+			}
+		}
+
 		SweepDestroyedEntities();
 		return MODWIN_RESULT_OK;
 	}
