@@ -234,7 +234,7 @@ namespace Modwin
 						auto* enemy = dynamic_cast<EnemySprite*>(sprite.get());
 						if (enemy != nullptr)
 						{
-							enemy->TakeDamage(m_PlayerSprite->GetAttackDamage(), *m_Engine);
+							enemy->TakeDamage(m_PlayerSprite->GetAttackDamage(), *m_Engine, deltaSeconds);
 						}
 
 						if (m_Engine->log != nullptr)
