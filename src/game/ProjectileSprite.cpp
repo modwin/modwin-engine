@@ -6,4 +6,8 @@ namespace Modwin
 		const SavedEntityState& state, std::size_t index) : Sprite(SpriteType::Projectile, index)
 	{
 	}
+
+	void ProjectileSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
+	{
+	}
 }
