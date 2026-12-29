@@ -34,6 +34,17 @@ namespace Modwin
 
 	const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept;
 
+	[[nodiscard]] inline std::string_view ProjectileTypeToString(ProjectileType weapon) noexcept
+	{
+		switch (weapon)
+		{
+		case ProjectileType::Arrow: return "arrow";
+		case ProjectileType::LootDrop: return "loot_drop";
+		case ProjectileType::Spell: return "spell";
+		default: return "none";
+		}
+	}
+
 	class ProjectileSprite : public Sprite
 	{
 		public:
