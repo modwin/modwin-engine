@@ -5,6 +5,13 @@
 
 namespace Modwin
 {
+	enum class ProjectileType
+	{
+		Arrow,
+		Spell,
+		Item,
+	};
+
 	struct ProjectileSpec
 	{
 		const char* projectileTexture = "";
@@ -24,7 +31,8 @@ namespace Modwin
 	class ProjectileSprite : public Sprite
 	{
 		public:
-			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state,
+			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+				const SavedEntityState& state,
 				std::size_t index);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
