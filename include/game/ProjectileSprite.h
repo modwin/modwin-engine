@@ -45,6 +45,14 @@ namespace Modwin
 		}
 	}
 
+	[[nodiscard]] inline ProjectileType StringToProjectileType(std::string_view str) noexcept
+	{
+		if (str == "arrow") return ProjectileType::Arrow;
+		if (str == "loot_drop") return ProjectileType::LootDrop;
+		if (str == "spell") return ProjectileType::Spell;
+		return ProjectileType::None;
+	}
+
 	class ProjectileSprite : public Sprite
 	{
 		public:
