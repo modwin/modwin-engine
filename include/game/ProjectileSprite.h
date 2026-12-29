@@ -8,6 +8,17 @@
 
 namespace Modwin
 {
+	constexpr ModwinVec2 FacingRowToDirection(uint32_t facingRow) noexcept
+	{
+		constexpr ModwinVec2 kDirections[4] = {
+			{ 0.0F, 1.0F },
+			{ -1.0F, 0.0F },
+			{ 0.0F, -1.0F },
+			{ 1.0F, 0.0F }
+		};
+		return (facingRow < 4U) ? kDirections[facingRow] : ModwinVec2{ 0.0F, -1.0F };
+	}
+
 	enum class ProjectileType
 	{
 		None,
