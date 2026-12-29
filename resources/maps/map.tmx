@@ -206,9 +206,9 @@
  <objectgroup id="8" name="objects">
   <object id="1" name="player_spawn" type="player" x="910" y="1033">
    <properties>
-    <property name="walk_sfx" value="player_walk.wav" variants="3"/>
+    <property name="walk_sfx" value="player_walk_1"/>
     <property name="texture" value="player"/>
-    <property name="weapon" value="bow"/>
+    <property name="weapon" value="sword"/>
    </properties>
   </object>
   <object id="8" name="door_1" type="house_door" x="224.333" y="253.667" width="32" height="32">
