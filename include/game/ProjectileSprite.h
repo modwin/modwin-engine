@@ -16,6 +16,16 @@ namespace Modwin
 		LootDrop
 	};
 
+	struct ProjectileSpawnInfo
+	{
+		ProjectileType type = ProjectileType::None;
+		ModwinVec2 position{};
+		ModwinVec2 direction{};
+		ModwinEntityHandle instigator = MODWIN_INVALID_ENTITY_HANDLE;
+		Faction faction = Faction::Friendly;
+		int damageOverride = -1;
+	};
+
 	struct ProjectileSpec
 	{
 		const char* textureId = "";
