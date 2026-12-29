@@ -21,4 +21,8 @@ namespace Modwin
 			return;
 		}
 	}
+
+	const ProjectileSpec& ProjectileSprite::GetProjectileSpec(ProjectileType projectileType) noexcept
+	{
+	}
 }
