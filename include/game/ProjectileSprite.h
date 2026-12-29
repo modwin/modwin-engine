@@ -1,22 +1,22 @@
 #pragma once
 
-#include "MapEntityDefinition.h"
 #include "Sprite.h"
 #include "NpcBrain.h"
 
-#include <cstddef>
+#include <cstdint>
+#include <string_view>
 
 namespace Modwin
 {
 	constexpr ModwinVec2 FacingRowToDirection(uint32_t facingRow) noexcept
 	{
 		constexpr ModwinVec2 kDirections[4] = {
-			{ 0.0F, 1.0F },
-			{ -1.0F, 0.0F },
 			{ 0.0F, -1.0F },
+			{ -1.0F, 0.0F },
+			{ 0.0F, 1.0F },
 			{ 1.0F, 0.0F }
 		};
-		return (facingRow < 4U) ? kDirections[facingRow] : ModwinVec2{ 0.0F, -1.0F };
+		return (facingRow < 4U) ? kDirections[facingRow] : ModwinVec2{ 0.0F, 1.0F };
 	}
 
 	enum class ProjectileType
@@ -86,14 +86,24 @@ namespace Modwin
 	class ProjectileSprite : public Sprite
 	{
 		public:
-			ProjectileSprite(const ModwinEngineApi& engine, const ProjectileSpawnInfo& pSpawnInfo,
-				ModwinEntityHandle instigator);
+			ProjectileSprite(const ModwinEngineApi& engine, const ProjectileSpawnInfo& spawnInfo);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
+
+			void OnHitEntity(const ModwinEngineApi& engine) noexcept;
+
+			[[nodiscard]] ModwinEntityHandle GetInstigator() const noexcept { return m_Instigator; }
+
+			[[nodiscard]] Faction GetFaction() const noexcept { return m_Faction; }
+
+			[[nodiscard]] int GetDamage() const noexcept { return m_Damage; }
+
+			[[nodiscard]] ProjectileSpec::ProjectileImpact GetImpact() const noexcept { return m_Spec.impact; }
 
 		private:
 			ModwinEntityHandle m_Instigator = MODWIN_INVALID_ENTITY_HANDLE;
 			bool m_HasLanded = false;
+			bool m_HasPreviousPosition = false;
 
 			ProjectileSpec m_Spec{};
 			float m_DistanceTraveled = 0.0F;
@@ -101,5 +111,6 @@ namespace Modwin
 			ModwinVec2 m_Position{};
 			ProjectileType m_ProjectileType = ProjectileType::None;
 			Faction m_Faction = Faction::Friendly;
+			int m_Damage = 0;
 	};
 }
