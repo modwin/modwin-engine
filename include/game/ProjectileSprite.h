@@ -18,13 +18,13 @@ namespace Modwin
 		const char* attackSfxId = "";
 		const char* hitEnemySfxId = "";
 		const char* hitObjectSfxId = "";
+		const float maxSpeed = 320.0F;
+		const ModwinVec2 spriteSize{ 32.0F, 32.0F };
+		const ModwinVec2 visualOffset{ 0.0F, 0.0F };
 		int frameCount = 1;
 		int frameDurationMs = 80;
-		ModwinVec2 spriteSize{ 64.0F, 64.0F };
-		ModwinVec2 visualOffset{ 0.0F, 0.0F };
 		float reach = 0.0F;
 		float hitWidth = 28.0F;
-		bool isRanged = false;
 		int damage = 0;
 	};
 
