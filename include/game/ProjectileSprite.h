@@ -38,6 +38,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
+			ModwinEntityHandle m_Instigator = MODWIN_INVALID_ENTITY_HANDLE;
 			bool m_HasLanded = false;
 			int m_Damage = 0;
 			ProjectileType m_ProjectileType = ProjectileType::None;
