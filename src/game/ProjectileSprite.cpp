@@ -3,7 +3,8 @@
 namespace Modwin
 {
 	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
-		const SavedEntityState& state, std::size_t index, ModwinEntityHandle entityHandle, ModwinEntityHandle weaponHandle) : Sprite(SpriteType::Projectile, index)
+		const SavedEntityState& state, std::size_t index, ModwinEntityHandle entityHandle,
+		ModwinEntityHandle weaponHandle) : Sprite(SpriteType::Projectile, index)
 	{
 		if (entityHandle && weaponHandle == MODWIN_INVALID_ENTITY_HANDLE)
 		{
@@ -28,5 +29,14 @@ namespace Modwin
 
 	void ProjectileSprite::Update(float deltaSeconds, const ModwinEngineApi& engine)
 	{
+		const ModwinEntityHandle handle = GetHandle();
+		if (handle == MODWIN_INVALID_ENTITY_HANDLE || engine.get_entity_position == nullptr)
+		{
+			return;
+		}
+		if (!m_HasLanded)
+		{
+			return;
+		}
 	}
 }
