@@ -6,6 +6,8 @@
 #include <string>
 #include <cstdint>
 
+#include "ProjectileSprite.h"
+
 namespace Modwin
 {
 	enum class WeaponType
@@ -67,7 +69,7 @@ namespace Modwin
 			bool TryAttack(const ModwinEngineApi& engine, ModwinEntityHandle playerHandle,
 				ModwinVec2 playerPos, uint32_t facingRow);
 
-			[[nodiscard]] bool ConsumeProjectile(const ModwinEngineApi& engine) const noexcept;
+			[[nodiscard]] bool ConsumePendingProjectile(ProjectileSpawnInfo& outSpawnInfo) noexcept;
 
 			[[nodiscard]] bool IsAttacking() const noexcept { return m_AttackTimer > 0.0F; }
 
@@ -87,6 +89,9 @@ namespace Modwin
 
 		private:
 			bool m_ProjectileSpawned = false;
+			bool m_HasPendingProjectile = false;
+			ProjectileSpawnInfo m_PendingProjectile{};
+			ModwinVec2 m_AttackStartPos{};
 			bool m_SwingHasHit = false;
 			float m_AttackTimer = 0.0F;
 			uint32_t m_AttackFacingRow = 2U;
