@@ -1,6 +1,7 @@
 #include "game/Weapon.h"
 
 #include <cmath>
+#include "game/ProjectileSprite.h"
 
 namespace Modwin
 {
@@ -58,6 +59,10 @@ namespace Modwin
 			return false;
 		}
 		m_SwingHasHit = false;
+		m_ProjectileSpawned = false;
+		m_HasPendingProjectile = false;
+		m_PendingProjectile = {};
+		m_AttackStartPos = playerPos;
 		m_AttackFacingRow = facingRow;
 
 		ModwinEntityCreateInfo createInfo{};
@@ -114,6 +119,18 @@ namespace Modwin
 			engine.play_sfx(engine.engine_context, spec.attackSfxId, 0.8F);
 		}
 
+		return true;
+	}
+
+	bool Weapon::ConsumePendingProjectile(ProjectileSpawnInfo& outSpawnInfo) noexcept
+	{
+		if (!m_HasPendingProjectile)
+		{
+			return false;
+		}
+		outSpawnInfo = m_PendingProjectile;
+		m_PendingProjectile = {};
+		m_HasPendingProjectile = false;
 		return true;
 	}
 
@@ -215,12 +232,42 @@ namespace Modwin
 			engine.set_entity_texture(engine.engine_context, playerHandle, "player");
 		}
 		m_SwingHasHit = false;
+		m_ProjectileSpawned = false;
+		m_HasPendingProjectile = false;
+		m_PendingProjectile = {};
 	}
 
 	void Weapon::Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle)
 	{
 		if (!IsAttacking()) return;
 		m_AttackTimer -= deltaSeconds;
-		if (m_AttackTimer <= 0.0F) Cancel(engine, playerHandle);
+		if (m_AttackTimer <= 0.0F)
+		{
+			Cancel(engine, playerHandle);
+			return;
+		}
+
+		const auto& spec = GetWeaponSpec(m_Type);
+		if (spec.isRanged && !m_ProjectileSpawned && m_Type == WeaponType::Bow)
+		{
+			const float frameSeconds = static_cast<float>(spec.frameDurationMs) / 1000.0F;
+			const float totalSeconds = static_cast<float>(spec.frameCount) * frameSeconds;
+			const float elapsedSeconds = totalSeconds - m_AttackTimer;
+			const float releaseSeconds = static_cast<float>(spec.windupFrames) * frameSeconds;
+
+			if (elapsedSeconds >= releaseSeconds)
+			{
+				m_PendingProjectile = ProjectileSpawnInfo{
+					ProjectileType::Arrow,
+					m_AttackStartPos,
+					FacingRowToDirection(m_AttackFacingRow),
+					playerHandle,
+					Faction::Friendly,
+					spec.damage
+				};
+				m_HasPendingProjectile = true;
+				m_ProjectileSpawned = true;
+			}
+		}
 	}
 }
