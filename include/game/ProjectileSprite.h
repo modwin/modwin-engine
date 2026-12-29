@@ -1,5 +1,5 @@
-#ifndef MODWIN_ENGINE_PROJECTILESPRITE_H
-#define MODWIN_ENGINE_PROJECTILESPRITE_H
+#pragma once
+
 #include "MapEntityDefinition.h"
 #include "Sprite.h"
 
@@ -32,7 +32,7 @@ namespace Modwin
 	{
 		public:
 			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
-				const SavedEntityState& state,
+				const SavedEntityState& state, ModwinEntityHandle entityHandle, ModwinEntityHandle weaponHandle,
 				std::size_t index);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
@@ -41,4 +41,3 @@ namespace Modwin
 			bool m_HasLanded = false;
 	};
 }
-#endif //MODWIN_ENGINE_PROJECTILESPRITE_H
