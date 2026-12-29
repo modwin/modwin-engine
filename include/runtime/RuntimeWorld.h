@@ -44,6 +44,8 @@ namespace Modwin
 
 			bool SetTexture(ModwinEntityHandle handle, const char* textureId);
 
+			[[nodiscard]] bool SetRotation(ModwinEntityHandle handle, float angleDegrees) noexcept;
+
 			void FixedUpdate(float deltaSeconds, CollisionWorld& collisionWorld) noexcept;
 
 			void Update(float deltaSeconds) noexcept;
@@ -64,6 +66,7 @@ namespace Modwin
 				Vector2D spriteSize{};
 				std::string textureId;
 				SDL_FlipMode flipMode = SDL_FLIP_NONE;
+				float rotationDegrees = 0.0F;
 				std::optional<KinematicBodyComponent> kinematicBody;
 				Vector2D desiredMovement{};
 				std::optional<Animation> animation;
