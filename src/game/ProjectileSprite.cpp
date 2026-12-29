@@ -6,7 +6,11 @@ namespace Modwin
 	const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept
 	{
 		static constexpr ProjectileSpec kNone = {};
-		static constexpr ProjectileSpec kArrow = {};
+		static constexpr ProjectileSpec kArrow = {
+			"arrow", "arrow_attack", "arrow_hit", "arrow_hit", 320.0F, 300.0F,
+{ 16.0F, 16.0F },{ 8.0F, 8.0F },{ 16.0F, 16.0F },1,80,
+			2, ProjectileSpec::ProjectileImpact::DamageAndDestroy
+		};
 		static constexpr ProjectileSpec kLootDrop = {};
 		static constexpr ProjectileSpec kSpell = {};
 
