@@ -2,6 +2,7 @@
 
 #include "MapEntityDefinition.h"
 #include "Sprite.h"
+#include <cstddef>
 
 namespace Modwin
 {
@@ -32,9 +33,7 @@ namespace Modwin
 	class ProjectileSprite : public Sprite
 	{
 		public:
-			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
-				const SavedEntityState& state, ModwinEntityHandle entityHandle, ModwinEntityHandle weaponHandle,
-				std::size_t index);
+			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
