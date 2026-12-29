@@ -44,6 +44,7 @@ namespace Modwin
 			bool m_HasLanded = false;
 
 			float m_DistanceTraveled = 0.0F;
+			ModwinVec2 m_Direction{};
 			ModwinVec2 m_Position{};
 			ProjectileType m_ProjectileType = ProjectileType::None;
 			Faction m_Faction = Faction::Friendly;
