@@ -26,6 +26,13 @@ namespace Modwin
 		int damageOverride = -1;
 	};
 
+	enum class ProjectileImpact
+	{
+		DamageAndDestroy,
+		StickThenExpire,
+		SpawnCollectible
+	};
+
 	struct ProjectileSpec
 	{
 		const char* textureId = "";
