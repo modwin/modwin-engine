@@ -11,7 +11,8 @@ namespace Modwin
 		Collectible,
 		Hazard,
 		Enemy,
-		Trigger
+		Trigger,
+		Projectile
 	};
 
 	class Sprite
