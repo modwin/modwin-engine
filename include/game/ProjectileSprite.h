@@ -10,6 +10,7 @@ namespace Modwin
 		Arrow,
 		Spell,
 		Object,
+		None
 	};
 
 	struct ProjectileSpec
@@ -39,5 +40,7 @@ namespace Modwin
 
 		private:
 			bool m_HasLanded = false;
+			int m_Damage = 0;
+			ProjectileType m_ProjectileType = ProjectileType::None;
 	};
 }
