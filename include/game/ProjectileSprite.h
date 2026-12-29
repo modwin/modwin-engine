@@ -16,17 +16,17 @@ namespace Modwin
 
 	struct ProjectileSpec
 	{
-		const char* projectileTexture = "";
-		const char* attackSfxId = "";
-		const char* hitEnemySfxId = "";
-		const char* hitObjectSfxId = "";
-		const float maxSpeed = 320.0F;
-		const ModwinVec2 spriteSize{ 32.0F, 32.0F };
-		const ModwinVec2 visualOffset{ 0.0F, 0.0F };
+		const char* textureId = "";
+		const char* spawnSfxId = "";
+		const char* hitEntitySfxId = "";
+		const char* hitWorldSfxId = "";
+		float speed = 320.0F;
+		float maxDistance = 360.0F;
+		ModwinVec2 spriteSize{ 32.0F, 32.0F };
+		ModwinVec2 collisionOffset{ 8.0F, 8.0F };
+		ModwinVec2 collisionSize{ 16.0F, 16.0F };
 		int frameCount = 1;
 		int frameDurationMs = 80;
-		float reach = 0.0F;
-		float hitWidth = 28.0F;
 		int damage = 0;
 	};
 
