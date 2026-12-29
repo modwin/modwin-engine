@@ -84,6 +84,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine, ModwinEntityHandle playerHandle);
 
 		private:
+			bool m_ProjectileSpawned = false;
 			bool m_SwingHasHit = false;
 			float m_AttackTimer = 0.0F;
 			uint32_t m_AttackFacingRow = 2U;
