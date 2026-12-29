@@ -47,6 +47,9 @@ namespace Modwin
 			static ModwinEntityCommand MakeAnimationCommand(
 				ModwinEntityHandle entity, uint32_t row, uint32_t frames, uint32_t durationMs) noexcept;
 
+			static ModwinEntityCommand MakeRotationCommand(
+				ModwinEntityHandle entity, float angleDegrees) noexcept;
+
 		private:
 			SpriteType m_Type;
 
