@@ -495,6 +495,7 @@ namespace Modwin
 		m_EngineApi.get_entity_collision_bounds = &Engine::ApiGetEntityCollisionBounds;
 		m_EngineApi.get_map_object_property_at = &Engine::ApiGetMapObjectPropertyAt;
 		m_EngineApi.get_map_object_property_count = &Engine::ApiGetMapObjectPropertyCount;
+		m_EngineApi.is_rect_solid = &Engine::ApiIsRectSolid;
 	}
 
 	bool Engine::HandleGameResult(const ModwinResult result, const char* operation)
@@ -903,6 +904,10 @@ namespace Modwin
 
 		*out_count = static_cast<uint32_t>(count);
 		return MODWIN_RESULT_OK;
+	}
+
+	uint8_t __cdecl Engine::ApiIsRectSolid(void* engine_context, ModwinRect world_rect)
+	{
 	}
 
 	ModwinResult MODWIN_ABI_CALL Engine::ApiGetMapObject(void* engine_context, uint32_t index,

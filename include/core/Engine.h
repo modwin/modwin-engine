@@ -139,6 +139,8 @@ namespace Modwin
 			static ModwinResult MODWIN_ABI_CALL ApiGetMapObjectPropertyCount(void* engine_context,
 				uint32_t object_index, uint32_t* out_count) noexcept;
 
+			static uint8_t MODWIN_ABI_CALL ApiIsRectSolid(void* engine_context, ModwinRect world_rect);
+
 			AudioManager m_AudioManager;
 			ModwinGameApi m_GameApi{};
 			ModwinEngineApi m_EngineApi{};
