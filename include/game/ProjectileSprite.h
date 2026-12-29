@@ -40,6 +40,8 @@ namespace Modwin
 		private:
 			ModwinEntityHandle m_Instigator = MODWIN_INVALID_ENTITY_HANDLE;
 			bool m_HasLanded = false;
+
+			float m_DistanceTraveled = 0.0F;
 			ModwinVec2 m_Position{};
 			ProjectileType m_ProjectileType = ProjectileType::None;
 	};
