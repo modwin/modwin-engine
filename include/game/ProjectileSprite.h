@@ -5,6 +5,22 @@
 
 namespace Modwin
 {
+	struct ProjectileSpec
+	{
+		const char* projectileTexture = "";
+		const char* attackSfxId = "";
+		const char* hitEnemySfxId = "";
+		const char* hitObjectSfxId = "";
+		int frameCount = 1;
+		int frameDurationMs = 80;
+		ModwinVec2 spriteSize{ 64.0F, 64.0F };
+		ModwinVec2 visualOffset{ 0.0F, 0.0F };
+		float reach = 0.0F;
+		float hitWidth = 28.0F;
+		bool isRanged = false;
+		int damage = 0;
+	};
+
 	class ProjectileSprite : public Sprite
 	{
 		public:
