@@ -30,7 +30,8 @@ namespace Modwin
 	{
 		DamageAndDestroy,
 		StickThenExpire,
-		SpawnCollectible
+		SpawnCollectible,
+		None,
 	};
 
 	struct ProjectileSpec
@@ -47,6 +48,7 @@ namespace Modwin
 		int frameCount = 1;
 		int frameDurationMs = 80;
 		int damage = 0;
+		ProjectileImpact impact = ProjectileImpact::None;
 	};
 
 	const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept;
