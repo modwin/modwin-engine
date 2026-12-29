@@ -17,6 +17,13 @@ namespace Modwin
 		{
 			return;
 		}
+
+		if (m_HasLanded || m_DistanceTraveled >= m_Spec.maxDistance)
+		{
+			MarkDestroy();
+			return;
+		}
+
 		if (!m_HasLanded && m_DistanceTraveled < m_Spec.maxDistance)
 		{
 			m_Position += m_Direction * m_Spec.speed * deltaSeconds;
