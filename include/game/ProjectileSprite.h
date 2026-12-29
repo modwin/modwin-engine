@@ -9,7 +9,7 @@ namespace Modwin
 	{
 		Arrow,
 		Spell,
-		Item,
+		Object,
 	};
 
 	struct ProjectileSpec
