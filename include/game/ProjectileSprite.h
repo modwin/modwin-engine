@@ -11,6 +11,8 @@ namespace Modwin
 			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, const SavedEntityState& state,
 				std::size_t index);
 
+			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
+
 		private:
 	};
 }
