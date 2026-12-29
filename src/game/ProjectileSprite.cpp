@@ -1,4 +1,5 @@
 #include "game/ProjectileSprite.h"
+#include "game/ModwinVec2Math.h"
 
 namespace Modwin
 {
@@ -16,9 +17,15 @@ namespace Modwin
 		{
 			return;
 		}
-		if (!m_HasLanded)
+		if (!m_HasLanded && m_DistanceTraveled < m_Spec.maxDistance)
 		{
-			return;
+			m_Position += m_Direction * m_Spec.speed * deltaSeconds;
+		}
+
+		if (m_DistanceTraveled >= m_Spec.maxDistance)
+		{
+			m_HasLanded = true;
+			MarkDestroy();
 		}
 	}
 
