@@ -3,8 +3,9 @@
 namespace Modwin
 {
 
-	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def):
-		Sprite(SpriteType::Projectile, kUnsavedIndex)
+	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, ModwinEntityHandle instigator):
+		Sprite(SpriteType::Projectile, kUnsavedIndex),
+		m_Instigator(instigator)
 	{
 	}
 
