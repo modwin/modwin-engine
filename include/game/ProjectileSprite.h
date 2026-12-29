@@ -38,6 +38,7 @@ namespace Modwin
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
 
 		private:
+			bool m_HasLanded = false;
 	};
 }
 #endif //MODWIN_ENGINE_PROJECTILESPRITE_H
