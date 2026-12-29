@@ -3,10 +3,26 @@
 
 namespace Modwin
 {
+	const ProjectileSpec& GetProjectileSpec(ProjectileType projectileType) noexcept
+	{
+		static constexpr ProjectileSpec kNone = {};
+		static constexpr ProjectileSpec kArrow = {};
+		static constexpr ProjectileSpec kLootDrop = {};
+		static constexpr ProjectileSpec kBow = {};
+		static constexpr ProjectileSpec kSpell = {};
 
-	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def, ModwinEntityHandle instigator):
-		Sprite(SpriteType::Projectile, kUnsavedIndex),
-		m_Instigator(instigator)
+		switch (projectileType)
+		{
+		case ProjectileType::Arrow: return kArrow;
+		case ProjectileType::LootDrop: return kLootDrop;
+		case ProjectileType::Spell: return kSpell;
+		default: return kNone;
+		}
+	}
+
+	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+		ModwinEntityHandle instigator) : Sprite(SpriteType::Projectile, kUnsavedIndex),
+		                                 m_Instigator(instigator)
 	{
 	}
 
@@ -33,23 +49,6 @@ namespace Modwin
 		{
 			m_HasLanded = true;
 			MarkDestroy();
-		}
-	}
-
-	const ProjectileSpec& ProjectileSprite::GetProjectileSpec(ProjectileType projectileType) noexcept
-	{
-		static constexpr ProjectileSpec kNone = {};
-		static constexpr ProjectileSpec kArrow = {};
-		static constexpr ProjectileSpec kLootDrop = {};
-		static constexpr ProjectileSpec kBow = {};
-		static constexpr ProjectileSpec kSpell = {};
-
-		switch (projectileType)
-		{
-		case ProjectileType::Arrow: return kArrow;
-		case ProjectileType::LootDrop: return kLootDrop;
-		case ProjectileType::Spell: return kSpell;
-		default: return kNone;
 		}
 	}
 }
