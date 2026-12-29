@@ -24,5 +24,18 @@ namespace Modwin
 
 	const ProjectileSpec& ProjectileSprite::GetProjectileSpec(ProjectileType projectileType) noexcept
 	{
+		static constexpr ProjectileSpec kNone = {};
+		static constexpr ProjectileSpec kArrow = {};
+		static constexpr ProjectileSpec kLootDrop = {};
+		static constexpr ProjectileSpec kBow = {};
+		static constexpr ProjectileSpec kSpell = {};
+
+		switch (projectileType)
+		{
+		case ProjectileType::Arrow: return kArrow;
+		case ProjectileType::LootDrop: return kLootDrop;
+		case ProjectileType::Spell: return kSpell;
+		default: return kNone;
+		}
 	}
 }
