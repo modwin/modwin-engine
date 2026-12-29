@@ -19,7 +19,7 @@ namespace Modwin
 		}
 	}
 
-	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+	ProjectileSprite::ProjectileSprite(const ModwinEngineApi& engine, const ProjectileSpawnInfo& pSpawnInfo,
 		ModwinEntityHandle instigator) : Sprite(SpriteType::Projectile, kUnsavedIndex),
 		                                 m_Instigator(instigator)
 	{

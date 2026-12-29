@@ -75,7 +75,7 @@ namespace Modwin
 	class ProjectileSprite : public Sprite
 	{
 		public:
-			ProjectileSprite(const ModwinEngineApi& engine, const MapEntityDefinition& def,
+			ProjectileSprite(const ModwinEngineApi& engine, const ProjectileSpawnInfo& pSpawnInfo,
 				ModwinEntityHandle instigator);
 
 			void Update(float deltaSeconds, const ModwinEngineApi& engine) override;
